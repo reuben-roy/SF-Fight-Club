@@ -17,13 +17,20 @@ export type Question = z.infer<typeof questionSchema>;
 
 export const replySchema = z.object({
   answer: z.string().min(1).max(700),
-  status: z.enum(["Supported", "Inference", "Unproven"]),
+  status: z.enum(["Supported", "Partial", "Inference", "Unproven", "Disputed"]),
+  verification: z.enum(["checked", "incomplete", "unavailable", "uncited"]).optional(),
   sources: z.array(
     z.object({
       title: z.string(),
       url: z.url({ protocol: /^https$/ }),
       snippet: z.string(),
       origin: z.enum(["File", "Web"]),
+      kind: z.string().optional(),
+      retrievedAt: z.iso.datetime().optional(),
+      check: z.object({
+        verdict: z.enum(["supported", "partial", "unsupported", "contradicted"]),
+        note: z.string(),
+      }).optional(),
     }),
   ),
   activity: z.array(z.string()),

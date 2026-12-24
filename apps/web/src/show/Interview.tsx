@@ -105,14 +105,23 @@ export function Interview({ ids, aired, suggested, initial, available, onOpen, p
               {fighter.name}　·　{last.status}
             </h2>
             <p className="spoken">{last.answer}</p>
-            {onAir && <button onClick={() => { onAir(last); dialog.current?.close(); }}>Show answer on stage</button>}
+            {last.verification && <p className="checked">{last.verification === "checked"
+              ? "A second agent checked the answer against the excerpts below."
+              : last.verification === "uncited" ? "No excerpt was cited for this answer."
+              : "The second agent could not verify this answer. Treat it as unconfirmed."}</p>}
+            {onAir && last.status !== "Disputed" && <button onClick={() => { onAir(last); dialog.current?.close(); }}>Show answer on stage</button>}
+            {last.status === "Disputed" && <p role="alert">A source contradicts this answer. Check the excerpt before asking a follow-up.</p>}
             <p className="checked">Checked　{last.activity.join("　/　")}</p>
+            {last.sources.length > 1 && new Set(last.sources.map((s) => new URL(s.url).hostname)).size === 1 &&
+              <p className="checked">These excerpts come from one site. Treat them as a single source.</p>}
             {last.sources.map((s) => (
               <details key={s.origin + s.url + s.title + s.snippet}>
                 <summary>
-                  {s.origin}　·　{new URL(s.url).hostname}　↗
+                  {s.origin}　·　{new URL(s.url).hostname}{s.check && "　·　" + s.check.verdict}　↗
                 </summary>
+                <small>{s.kind}{s.retrievedAt && "　·　" + s.retrievedAt.slice(0,10)}</small>
                 <p>{s.snippet}</p>
+                {s.check && <p><b>Source check</b>　{s.check.note}</p>}
                 <a href={s.url} target="_blank" rel="noreferrer">
                   {s.title} ↗
                 </a>

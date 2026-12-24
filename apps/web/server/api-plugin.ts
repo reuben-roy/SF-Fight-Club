@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { parseEnv } from "node:util";
 import {
   liveBuildHash, canonicalJson, computePromptHashes, createOpenCodeTransport, INVESTOR_ROSTER, loadPromptTemplates,
+  castIdentityTerms, scoringDossier,
   OPENCODE_GO_MODELS, runInvestorPanel, runLiveMatch, runSharkRebuttal, selectSpotlightSharks,
   type FighterInput, type LiveTransport, type MatchRun,
 } from "@sf-fight-club/orchestrator";
@@ -18,7 +19,6 @@ import { panelInputSchema, rebuttalInputSchema } from "../src/investors/contract
 import { rooms, addresses } from "./room.js";
 import { interview } from "./ringside.js";
 import { questionSchema } from "../src/show/contracts.js";
-import { castIdentityTerms, scoringDossier } from "./scoring-input.js";
 
 const hash = (value: unknown) => createHash("sha256").update(canonicalJson(value)).digest("hex");
 const paths = new Set(["/api/studio", "/api/ask-fighter", "/api/hn-cast", "/api/investor-panel", "/api/shark-rebuttal", "/api/run-live-bout"]);

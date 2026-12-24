@@ -12,6 +12,7 @@ export {
 } from "./demo/tapes.js";
 export { OrchestratorError, StepFailed } from "./errors.js";
 export { mergeFactChecks } from "./factcheck.js";
+export { guardPacket } from "./guard.js";
 export { createFixturePlayer, parseFixtureTape } from "./fixtures.js";
 export type { FixtureAttempt, FixturePlayer, FixtureStep, FixtureTape } from "./fixtures.js";
 export { buildHash, canonicalJson } from "./hash.js";

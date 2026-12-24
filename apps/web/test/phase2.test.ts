@@ -3,7 +3,7 @@ import { DEMO_AT_DEFAULT, INVESTOR_ROSTER, runDemoTournament } from "@sf-fight-c
 import { sampleCardTrack, videoManifestSchema } from "@sf-fight-club/video";
 
 import { build, rubric } from "../../../packages/orchestrator/test/helpers.js";
-import { castIdentityTerms, scoringDossier } from "../server/scoring-input.js";
+import { castIdentityTerms, scoringDossier } from "@sf-fight-club/orchestrator";
 import manifestJson from "../public/media/h3/manifest.json";
 import type { OutcomeCue } from "../src/arena/timeline.js";
 import { placardOpacity, selectH3Scene } from "../src/arena/H3MediaOverlay.js";
