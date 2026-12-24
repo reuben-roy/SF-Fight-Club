@@ -110,7 +110,9 @@ export function PromptCard({ episode, take, guest, rotate, suggested }: {
   </>;
 }
 
-export function HumanCalls({ people, episode, reveal }: { people: Member[]; episode: Episode; reveal: boolean }) {
+export function HumanCalls({ people, episode, reveal, spotlight, giveFloor }: {
+  people: Member[]; episode: Episode; reveal: boolean; spotlight?: string; giveFloor?: (name?: string) => void;
+}) {
   return <div className="fn-human">
     {people.filter((p) => p.role !== "audience").map((p) => (
       <div key={p.name}>
@@ -118,6 +120,10 @@ export function HumanCalls({ people, episode, reveal }: { people: Member[]; epis
         <small>{p.opening && callName(p.opening.pick,episode.names)} → {p.final && callName(p.final.pick,episode.names)}</small>
         {p.opening?.reason && <p>First　{p.opening.reason}</p>}
         {p.final?.reason && <p>Final　{p.final.reason}</p>}
+        {giveFloor && <button className="fn-text" aria-pressed={p.name === spotlight}
+          onClick={() => giveFloor(p.name === spotlight ? undefined : p.name)}>
+          {p.name === spotlight ? "Back to panel" : "Give " + p.name + " the floor"}
+        </button>}
       </div>
     ))}
   </div>;
@@ -130,15 +136,18 @@ function download(episode: Episode, take: Take) {
   link.href = url; link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export function After({ episode, take, running, seconds, toggle, reset, pivot, scores, history, test }: {
+export function After({ episode, take, running, seconds, toggle, reset, pivot, scores, history, test, spotlight, giveFloor }: {
   episode: Episode; take: Take; running: boolean; seconds: number; toggle: () => void; reset: () => void;
+  spotlight?: string; giveFloor: (name?: string) => void;
   pivot: (text: string) => void; scores: () => void; history: () => void; test: () => void;
 }) {
   const { scene, people } = take;
   const loser = episode.names[corner(opposite(episode.record.resolution.winner))];
   if (scene === "panel") return <><h3>Who switched?</h3>
-    <p>Ask one person to defend their final call before you open the scorecards. Every seat gets one vote. Check size only changes prediction points.</p>
-    <HumanCalls people={people} episode={episode} reveal={false}/></>;
+    <p>{take.info.guests.length ? "Give someone the mic. Only their calls and a follow-up question go on screen." :
+      "Defend your final call before you open the scorecards."} Each seat gets one vote. Check size only changes prediction points.</p>
+    <HumanCalls people={people} episode={episode} reveal={false} spotlight={spotlight}
+      giveFloor={take.info.guests.length ? giveFloor : undefined}/></>;
   if (scene === "verdict") return <><h3>Why this decision?</h3><p>{episode.takeaway}</p>
     <button className="fn-dark" onClick={scores}>Open scorecards</button>
     {episode.record.thresholds && <button className="fn-text" onClick={test}>Challenge the verdict</button>}

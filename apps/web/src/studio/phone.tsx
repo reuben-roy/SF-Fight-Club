@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { callName, points, signed, type PhoneView } from "./ballots.js";
+import { callName, points, questionForCall, signed, type PhoneView } from "./ballots.js";
 import { Comparison, Question, Rating } from "./EvidenceVote.js";
 import { CallForm } from "./CallForm.js";
 import "./phone.css";
@@ -29,7 +29,7 @@ async function post<T>(path: string, data: object, id?: string): Promise<T> {
 
 const labels = {
   waiting: "You're in", opening: "First impressions", floor: "Take the mic", final: "Last call",
-  panel: "Votes are sealed", verdict: "The decision", rescue: "Save the runner-up", wrap: "That's the bell",
+  panel: "Panel reveal", verdict: "The decision", rescue: "Save the runner-up", wrap: "That's the bell",
 };
 
 function Phone() {
@@ -119,7 +119,12 @@ function Phone() {
             </section>
           ) : <section className="paper"><CallForm key={phase} phase={phase} name={view.me.name} info={view.prompt}
             opening={view.me.opening} busy={busy || offline} onLock={(vote) => void act({ type: "vote", stage: phase, vote })} /></section>)}
-          {view.stage === "panel" && <p>The panel is showing its cards. Watch the stage for the judges’ decision.</p>}
+          {view.stage === "panel" && (view.me.role === "guest" ?
+            <section className="paper">
+              <div className="mono">If the host calls on you</div>
+              <h2>{questionForCall(view.me,view.prompt.fighters)}</h2>
+              {view.me.final?.reason && <p>Your note　{view.me.final.reason}</p>}
+            </section> : <p>The panel is showing its cards. Watch the stage for the judges’ decision.</p>)}
           {view.winner && <section className="paper">
             <div className="mono">Blind verdict</div><h2>{callName(view.winner, view.prompt.fighters)} wins</h2>
             {view.me.final && view.hostCall ? <>

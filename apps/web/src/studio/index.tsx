@@ -56,6 +56,7 @@ export default function Studio() {
   const [seconds, setSeconds] = useState(30);
   const [running, run] = useState(false);
   const [guestTurn, rotate] = useState(0);
+  const [spotlight, giveFloor] = useState<string>();
   const [receipt, inspect] = useState("");
   const [fromScores, fromBook] = useState(false);
   const [answer, project] = useState<Picture["answer"]>();
@@ -84,6 +85,7 @@ export default function Studio() {
   const sealed = !review?.result && take && stepOf(take.furthest) <= stepOf("questions") &&
     challenge && challenge.item.shotId === shot?.id ? challenge.item.evidenceId : undefined;
   const picture = take ? pictureOf(episode, take, { seconds, locked, reduced: reducedMotion, currentGuest: guest }) : null;
+  if (picture && scene === "panel" && picture.panel.some((p) => p.name === spotlight)) picture.spotlight = spotlight;
   if (picture && scene === "verdict" && even) picture.even = even;
   if (picture && checking) picture.check = { item: checking.item, result: checking.result };
   else if (picture && answer) picture.answer = answer;
@@ -171,7 +173,7 @@ export default function Studio() {
   function launch(info: Prompt, film: boolean) {
     setHost(info.host); setGuests(info.guests); report("");
     save(start(episode,info,mode,session,film)); callEven(undefined);
-    setWaiting(null); setSeconds(30); rotate(0); playThrough(false); project(undefined);
+    setWaiting(null); setSeconds(30); rotate(0); giveFloor(undefined); playThrough(false); project(undefined);
     window.scrollTo(0,0);
   }
   async function disconnect(end: boolean) {
@@ -205,7 +207,7 @@ export default function Studio() {
         if (!response) return;
         nextTake = withResponse(nextTake,response);
       }
-      save(nextTake); project(undefined); callEven(undefined); report("");
+      save(nextTake); project(undefined); callEven(undefined); giveFloor(undefined); report("");
       if (["opening", "questions", "final", "panel", "verdict", "rescue", "wrap"].includes(next)) playThrough(false);
       if (next === "rescue") setSeconds(30);
       window.scrollTo(0,0);
@@ -332,6 +334,7 @@ export default function Studio() {
               dismiss={() => save({ ...take, checkDismissed: true })}/> :
               voting ? <Booth key={scene} take={take} phase={scene} view={view} cast={cast} busy={busy}/> :
               here >= stepOf("panel") ? <After episode={episode} take={take} seconds={seconds} running={running}
+                spotlight={spotlight} giveFloor={giveFloor}
                 toggle={() => run(!running)} reset={() => { run(false); setSeconds(30); }}
                 pivot={(text) => save({ ...take, pivot: text })} scores={() => show("score")} history={history} test={() => callEven([])}/> :
                 <PromptCard episode={episode} take={take} guest={guest} rotate={() => rotate(guestTurn+1)} suggested={promptLine}/>}

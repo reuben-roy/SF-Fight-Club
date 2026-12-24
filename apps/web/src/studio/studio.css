@@ -210,6 +210,11 @@
 .fn-votes > div > :last-child { text-align: right; }
 .fn-votes > .fn-over { font-size: 1.3cqw; }
 .fn-wall .fn-crowd { margin-top: 1.5cqw; }
+.fn-board .fn-spotlight h2 { margin: 1.5cqw 0; overflow-wrap: anywhere; }
+.fn-board .fn-spotlight h2[data-long=true] { font-size: 6cqw; }
+.fn-call-change { display: flex; align-items: center; flex-wrap: wrap; gap: 1.4cqw; font-size: 3.3cqw; }
+.fn-call-change span { margin-left: 1cqw; color: #ffd1a7; font: 650 1.6cqw var(--fn-mono); }
+.fn-spotlight .fn-logline { margin-top: 3cqw; font-size: 3.7cqw; }
 .fn-board .fn-verdict h2 { margin-top: 1cqw; font-size: 10cqw; animation: fn-land .7s cubic-bezier(.24,.84,.23,1.03) both; }
 .fn-verdict > p { font-size: 2.05cqw; }
 .fn-verdict .fn-margin { font-weight: 800; font-size: 3cqw; }
@@ -369,6 +374,9 @@
   .fn-set .fn-board .fn-crowd { font-size: 3cqw; }
   .fn-set .fn-votes > div { font-size: 3.3cqw; padding-block: 1.1cqw; }
   .fn-set .fn-scoreline { font-size: 2.9cqw; }
+  .fn-set .fn-call-change { font-size: 5cqw; }
+  .fn-set .fn-call-change span { font-size: 3cqw; }
+  .fn-set .fn-spotlight .fn-logline { font-size: 5cqw; }
   .fn-set .fn-verdict > p { font-size: 3.8cqw; }
   .fn-set .fn-margin span, .fn-set .fn-order small { font-size: 3.3cqw; }
   .fn-set .fn-order b { font-size: 3.8cqw; }

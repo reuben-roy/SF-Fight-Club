@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { CRITERION_IDS } from "@sf-fight-club/schemas";
 import { coverage, testVerdict } from "../src/studio/audit.js";
 import { features, replays } from "../src/studio/episodes.js";
-import { assessment, exhibit, type Prompt, type Room } from "../src/studio/ballots.js";
+import { assessment, exhibit, questionForCall, type Prompt, type Room } from "../src/studio/ballots.js";
 import { checkFor, beatOf, scenes } from "../src/studio/format.js";
 import { pictureOf } from "../src/studio/Board.js";
 import { keepResult, move, recap, start, type Take } from "../src/studio/session.js";
@@ -116,6 +116,20 @@ describe("Fight Night recordings", () => {
     const notes = recap(feature,{ ...take,scene:"wrap",furthest:"wrap" });
     expect(JSON.stringify(notes)).not.toMatch(/Crowd member|admin|#seat=|#join=/);
     expect(notes.panel[0]!.opening?.reason).toBe("Private reasoning");
+  });
+
+  it("asks about what changed using only the two votes on stage", () => {
+    const person = take.people[1]!;
+    const update = (opening: typeof person.opening, final: typeof person.final) =>
+      questionForCall({ ...person,opening,final },feature.names);
+    const passed = { ...call, pick:"pass" as const };
+    expect(update(call,passed)).toContain("pull your check");
+    expect(update(passed,passed)).toContain("proof");
+    expect(update(passed,call)).toContain("off the fence");
+    expect(update(call,{ ...call,pick:"B" })).toContain("switch from Kanly to Device");
+    expect(update(call,{ ...call,confidence:1 })).toContain("cut your check");
+    expect(update({ ...call,confidence:1 },call)).toContain("bigger check");
+    expect(update(call,call)).toContain("strongest argument against Kanly");
   });
 
   it("counts only the first reveal and never credits an audience seat", () => {

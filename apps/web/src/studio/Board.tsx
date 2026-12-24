@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { type Ballot, type Member, type Side, callName, majority, points, signed, sizes, tally } from "./ballots.js";
+import { type Ballot, type Member, type Side, callName, majority, points, questionForCall, signed, sizes, tally } from "./ballots.js";
 import { type Episode, type Scene, beatOf, corner, criteria, leadingCriterion, opposite, outcomeText, rounds, score, stepOf, winnerLabel } from "./format.js";
 import { Product } from "./Product.js";
 import type { Review } from "./ballots.js";
@@ -17,6 +17,7 @@ export interface Picture {
   host: string;
   seconds: number;
   currentGuest: string;
+  spotlight?: string;
   prompt?: string;
   by?: string;
   panel: Member[];
@@ -78,6 +79,15 @@ function conclusion(total: Group, episode: Episode) {
 }
 function Wall({ episode, picture }: { episode: Episode; picture: Picture }) {
   const { panel, audience } = picture;
+  const speaker = panel.find((p) => p.name === picture.spotlight);
+  if (speaker) return <div className="fn-spotlight" key={speaker.name}>
+    <p className="fn-over">On the mic　/　{speaker.role === "guest" ? "Guest judge" : "Host"}</p>
+    <h2 data-long={speaker.name.length > 16}>{speaker.name}</h2>
+    <div className="fn-call-change"><VoteLine vote={speaker.opening} episode={episode}/> → <VoteLine vote={speaker.final} episode={episode}/>
+      {speaker.final && speaker.final.pick !== "pass" && <span>{sizes[speaker.final.confidence - 1]} · Play money</span>}
+    </div>
+    <p className="fn-logline">{questionForCall(speaker,episode.names)}</p>
+  </div>;
   const total = tally(panel, "final");
   return <div className="fn-wall">
     <div className="fn-over">{panel.length > 1 ? "The panel backs" : "The host’s call"} · {total.switched} changed</div>

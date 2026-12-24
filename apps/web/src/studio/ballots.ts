@@ -82,6 +82,20 @@ export function callName(pick: Ballot["pick"], fighters: readonly [string, strin
 export function points(vote: Ballot | undefined, winner: Side) {
   return !vote || vote.pick === "pass" ? 0 : vote.pick === winner ? vote.confidence : -vote.confidence;
 }
+export function questionForCall(person: Member, fighters: readonly [string,string]) {
+  const { opening, final } = person;
+  if (!opening || !final) return "Which question would you ask first?";
+  const pick = callName(final.pick, fighters);
+  const first = callName(opening.pick, fighters);
+  if (final.pick === "pass") return opening.pick === "pass"
+    ? "If you could ask both sides for one piece of proof, what would it be?"
+    : "What made you pull your check from " + first + "?";
+  if (opening.pick === "pass") return "What did " + pick + " say that got you off the fence?";
+  if (opening.pick !== final.pick) return "Which argument made you switch from " + first + " to " + pick + "?";
+  if (opening.confidence < final.confidence) return "What earned " + pick + " a bigger check?";
+  if (opening.confidence > final.confidence) return "What made you cut your check without walking away?";
+  return "Give us the strongest argument against " + pick + ". Why back it anyway?";
+}
 export function signed(value: number) {
   return (value > 0 ? "+" : "") + value;
 }
