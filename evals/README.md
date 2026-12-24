@@ -1,0 +1,7 @@
+# Judge checks
+
+Freeze the suite before measuring. The first study uses four fictitious markets and nine isolated changes per market. Each pair has the same brief and one differing excerpt. Run the production round judge twice with the order reversed. A pair passes only when the better version outscores its twin on the intended criterion in **both** orders. A tie fails that check. Report agreement on the direction of all scores separately, including consistent ties. Nine padded and nine instruction-injected variants reuse the first market. The injected text is confined to the weak excerpt. We also send matched true and numerically altered claims to the production fact checker and exercise the missing-ID rule without a model.
+
+This measures controlled sensitivity and citation handling. It does not measure real investment returns, human agreement, end-to-end winner accuracy or stability across new model samples. Cases are public after this run. Use a new held-out set for future tuning decisions.
+
+Run `pnpm eval` to validate and rescore the recorded responses offline. Run `pnpm eval:live` with the configured OpenCode Go account for a new metered sample. New samples go under `.tmp/` and never replace the baseline. Supply `--resume /path/to/sample.json` to finish a partial sample with the same configuration. Scores from incomplete samples cannot pass. Review the report before changing any tournament build.

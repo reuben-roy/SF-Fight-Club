@@ -7,6 +7,8 @@
     "build": "pnpm -r --if-present build",
     "test": "pnpm -r --if-present test",
     "generate:schemas": "pnpm --filter @sf-fight-club/schemas generate",
-    "intake": "pnpm --filter @sf-fight-club/intake intake"
+    "intake": "pnpm --filter @sf-fight-club/intake intake",
+    "eval": "pnpm --filter @sf-fight-club/orchestrator exec tsx scripts/evaluate.ts",
+    "eval:live": "pnpm eval --live"
   }
 }

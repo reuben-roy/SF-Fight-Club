@@ -1,0 +1,25 @@
+{
+  "markets": [
+    ["missed delivery windows","a dock scheduler","warehouse managers","depots","pallet receipts"],
+    ["missed renewals","an expiration tracker","procurement directors","buying teams","supplier agreements"],
+    ["employee travel overspend","a booking assistant","finance managers","travel desks","trip invoices"],
+    ["slow refunds","a returns dashboard","ecommerce operators","online stores","return labels"]
+  ],
+  "differences": {
+    "problem": ["The issue blocks an entire shift every week. Managers spend $4,500 per month on emergency workarounds.", "The issue costs two minutes once a year. Nobody uses a workaround."],
+    "market": ["A current registry lists 600,000 eligible {sites} with annual budgets of $5,000 each.", "Only 14 {sites} qualify worldwide and each can spend at most $300 per year."],
+    "wtp": ["Forty customers renewed at $900 per month. Delivery costs $110 per month and acquisition costs $600.", "Offered for $900 per month. No users have paid. It costs $1,400 per month per account to deliver."],
+    "differentiation": ["In a matched 45-site trial this eliminated 91% of manual steps. The closest alternative eliminated 3%.", "A matched trial found identical speed and workflow to the free built-in alternative."],
+    "moat": ["Ten-year exclusive rights to the only nationwide archive of {data}. Each new customer supplies additional exclusive examples.", "Uses only public examples. Two rivals copied every capability last weekend. Export and switching take one click."],
+    "timing": ["A new standard took effect yesterday. All suppliers now issue machine-readable {data} for the first time.", "The standard for machine-readable {data} was withdrawn and suppliers will not reconsider it for five years."],
+    "gtm": ["A signed distributor has already converted 30 of its 400 {sites} at a $55 acquisition cost. It will cover 200 more next quarter.", "No channel, leads or acquisition experiment yet. The plan is for users to share the product."],
+    "feasibility": ["The full product handles 30,000 live {data} daily with 99.99% successful processing. The rollout takes an hour.", "The only prototype is a mockup. Processing requires a proprietary interface whose owner has refused access."],
+    "scale": ["Software gross margin is 89%. A repeatable rollout and $20,000 annual contracts allow $100M from 5,000 of 80,000 reachable {sites}.", "Every new installation needs an assigned full-time employee. Contracts cap annual sales at $200,000 with a 3% gross margin and no expansion rights."]
+  },
+  "numbers": [
+    ["2 million users","20 million users"], ["$47 per month","$470 per month"], ["4% conversion","40% conversion"],
+    ["217 paid seats","2,170 paid seats"], ["12 contracts","112 contracts"], ["3 weeks","30 weeks"],
+    ["31 paying customers","310 paying customers"], ["800 requests per second","8,000 requests per second"],
+    ["a $4,000 fee","a $40,000 fee"], ["80 trial users","800 trial users"], ["a 15% fee","a 51% fee"], ["70 daily buyers","700 daily buyers"]
+  ]
+}
