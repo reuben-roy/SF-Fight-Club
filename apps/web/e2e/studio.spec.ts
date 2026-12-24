@@ -145,6 +145,24 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await button(page,"Ask a fighter").click();
   await expect(page.getByRole("dialog")).toContainText("launch file");
   await page.keyboard.press("Escape");
+  await button(page,"Challenge the evidence").click();
+  await expect(next(page)).toBeDisabled();
+  await expect(board(screen)).toContainText("addressable spend");
+  await button(page,"Rate as Rae").click();
+  await button(page,"Partly").click();
+  await button(nora,"No support").click();
+  await button(viewer,"Supports it").click();
+  await expect(host(page)).toContainText("3 responses locked");
+  await expect(board(screen)).not.toContainText("Only lists");
+  await expect(eli.locator("body")).not.toContainText("Only lists");
+  await page.reload();
+  await expect(next(page)).toBeDisabled();
+  await button(page,"Reveal source check").click();
+  await expect(board(screen)).toContainText("1 of 3 agreed");
+  await expect(viewer.locator("body")).toContainText("Only lists");
+  await expect(button(eli,"No support")).toHaveCount(0);
+  await button(page,"Return to questions").click();
+  await expect(board(screen)).toContainText(question);
   await next(page).click();
   await button(page,/Rae.*Vote here/).click();
   await Promise.all([vote(page,"Device","Rae stands",2),vote(nora,"Kanly","Nora stands",3),
@@ -183,6 +201,8 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   expect(text).not.toContain("seat=");
   expect(text).not.toContain("join=");
   expect(text).not.toContain("Finn");
+  expect(JSON.parse(text).sourceReview).toMatchObject({ evidenceId: "E_kanly_2", model: {verdict:"unsupported"} });
+  expect(JSON.parse(text).sourceReview.audience).toContainEqual({entry:"supported",count:1});
   expect(JSON.parse(text)).toMatchObject({ panelVote:"A", crowdVote:"A", audience:{votedTwice:1,beatHost:1}, changedPanelCalls:1 });
   await next(page).click();
   await expect(viewer.getByRole("alert")).toContainText("Lost contact");
@@ -206,7 +226,18 @@ test("one device can host all six guests with a split or a pass and no network r
       await button(page,new RegExp(name + ".*Vote here")).click();
       await vote(page, name === "Host" || phase === "final" ? "Pass" : "ArchLang");
     }
-    if (phase === "opening") { await playDebate(page); await next(page).click(); }
+    if (phase === "opening") {
+      await playDebate(page);
+      await button(page,"Challenge the evidence").click();
+      await button(page,"Rate as Rin").click();
+      await button(page,"Partly").click();
+      await page.reload();
+      await expect(next(page)).toBeDisabled();
+      await expect(button(page,"Rate as Rin")).toHaveCount(0);
+      await button(page,"Reveal source check").click();
+      await expect(board(page)).toContainText("Product site states");
+      await next(page).click();
+    }
   }
   await next(page).click();
   await expect(board(page)).toContainText("No deal");

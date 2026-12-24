@@ -384,3 +384,27 @@
   .fn-ticket .fn-titleline { gap: 6px; }
   .fn .fn-ticket small { font-size: 12px; }
 }
+
+.fn .sfc-call button[aria-pressed=true] small { color: inherit; }
+.fn-review-copy { display: none; }
+.fn-source-poll { background: linear-gradient(100deg,#171120fc,#101221f5); padding: 3.5cqw 5cqw; gap: 1.3cqw; }
+.fn-source-poll .fn-proof, .fn-source-poll .fn-check-result { gap: .7cqw; }
+.fn-source-poll .fn-proof small, .fn-source-poll .fn-check-result small { font: 600 1.58cqw/1.16 var(--fn-mono); }
+.fn-source-poll .fn-proof p, .fn-source-poll .fn-check-result p { font: 470 1.98cqw/1.24 system-ui; margin: 0 0 .45cqw; }
+.fn-source-poll .fn-proof b, .fn-source-poll .fn-check-result b { font: 720 2.28cqw/1.3 system-ui; color: var(--fn-sky); }
+.fn-source-poll .fn-check-result span { font: 700 1.7cqw/1.15 var(--fn-mono); background: #3c3749; padding: .6cqw 1cqw; }
+.fn-source-poll .fn-check-result div { gap: .6cqw; }
+.fn-source-poll:has(.fn-check-result) .fn-proof b { display: none; }
+@media(max-width: 1160px) {
+  .fn-review-copy { display: block; }
+}
+@media(max-width: 650px) {
+  .fn-set .fn-board .fn-argument-stage > .fn-over:last-child { font-size: 2.65cqw; }
+  .fn-set .fn-source-poll .fn-proof p, .fn-set .fn-source-poll .fn-check-result p { font-size: 2.95cqw; }
+  .fn-set .fn-source-poll:has(.fn-check-result) .fn-proof { display: none; }
+  .fn-set .fn-source-poll .fn-check-result p { font-size: 4cqw; }
+  .fn-set .fn-source-poll .fn-check-result b { font-size: 5cqw; }
+  .fn-set .fn-source-poll .fn-check-result div { margin-block: 2cqw; }
+  .fn-set .fn-source-poll .fn-check-result span, .fn-set .fn-source-poll .fn-check-result small, .fn-set .fn-source-poll .fn-proof small { font-size: 2.7cqw; }
+  .fn-set .fn-source-poll .fn-proof b { font-size: 3.1cqw; }
+}

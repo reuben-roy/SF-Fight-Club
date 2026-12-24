@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { opinion, review, pollStats } from "./ballots.js";
 import { type Episode, type Scene, scenes, stageOf, stepOf } from "./format.js";
 import { type Member, type Phase, type Ballot, type HostView, type Prompt, type Room, panel, member, points, prompt, room, tally, majority, side, floorQuestion } from "./ballots.js";
 
@@ -20,6 +21,9 @@ const take = z.strictObject({
   receipts: z.array(z.string()),
   interviews: z.number().int().nonnegative(),
   questions: z.array(floorQuestion),
+  review: review.optional(),
+  marks: z.array(opinion).default([]),
+  checkDismissed: z.boolean().default(false),
 });
 export type Take = z.infer<typeof take>;
 export function start(episode: Episode, info: Prompt, mode: Mode, room?: Room, film = true): Take {
@@ -27,7 +31,7 @@ export function start(episode: Episode, info: Prompt, mode: Mode, room?: Room, f
   const scene = film ? "film" : "hook";
   return {
     episodeId: episode.id, matchId: episode.record.matchId, info, mode, scene, furthest: scene, people: panel(info), room,
-    pivot: "", openedAt: now, reachedAt: { [scene]: now }, receipts: [], interviews: 0, questions: [],
+    pivot: "", openedAt: now, reachedAt: { [scene]: now }, receipts: [], interviews: 0, questions: [], marks: [], checkDismissed: false,
   };
 }
 const sessionKey = "fight-night/session-1";
@@ -55,6 +59,8 @@ export function castLocal(current: Take, name: string, phase: Phase, vote: Ballo
 
 export function canMove(current: Take, view: HostView | null) {
   const phase = current.scene;
+  const check = view?.review ?? current.review;
+  if (phase === "questions" && check && !check.result) return false;
   if (phase !== current.furthest || (phase !== "opening" && phase !== "final")) return true;
   if (current.room) return Boolean(view && view.stage === phase && view.seats.length && view.seats.every((seat) => seat[phase]));
   return current.people.filter((m) => m.role !== "audience").every((m) => m[phase]);
@@ -72,14 +78,15 @@ export function move(current: Take, next: Scene, view: HostView | null, now: num
 
 export function withResponse(current: Take, data: HostView) {
   const people = ["panel", "verdict", "rescue", "wrap"].includes(data.stage) ? data.members : current.people;
-  return { ...current, people, questions: data.questions.filter((q) => q.approved) };
+  return { ...current, people, review: data.review ?? current.review, questions: data.questions.filter((q) => q.approved) };
 }
 export function resumeOnDevice(current: Take): Take {
   const missing = current.people.filter((p) => p.role !== "audience");
   const opened = stepOf(current.furthest) >= stepOf("panel");
   const mustVote = !opened && missing.some((p) => !p.opening) && stepOf(current.furthest) >= stepOf("opening");
   const scene = mustVote ? "opening" : current.scene;
-  return { ...current, room: undefined, scene, furthest: mustVote ? "opening" : current.furthest };
+  return { ...current, room: undefined, scene, furthest: mustVote ? "opening" : current.furthest,
+    review: current.review?.result ? current.review : undefined };
 }
 
 const savedResult = z.object({
@@ -138,6 +145,10 @@ export function recap(episode: Episode, data: Take) {
     audience: { joined: audience.length, first: tally(audience, "opening"), final: crowd,
       votedTwice: both.length, beatHost: audience.filter((p) => p.final && points(p.final, result.winner) > hostScore).length },
     changedPanelCalls: total.switched, pivot: data.pivot,
+    sourceReview: data.review?.result ? {
+      shotId: data.review.item.shotId, evidenceId: data.review.item.evidenceId, model: data.review.result.model,
+      panel: pollStats(data.review.result.judges), audience: pollStats(data.review.result.audience),
+    } : undefined,
     approvedQuestions: data.questions.map(({ text, votes, rescue }) => ({ text, votes, rescue })),
     inspectedArguments: data.receipts, interviewAnswers: data.interviews,
     reachedAfterSeconds: Object.fromEntries(Object.entries(data.reachedAt).map(([key,at]) => [key, Math.round((at - data.openedAt) / 1000)])),

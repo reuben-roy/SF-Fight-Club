@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { callName, points, signed, type PhoneView } from "./ballots.js";
+import { Comparison, Question, Rating } from "./EvidenceVote.js";
 import { CallForm } from "./CallForm.js";
 import "./phone.css";
 
@@ -103,6 +104,13 @@ function Phone() {
               <b>{name}</b><p>{view.prompt.briefs[i]}</p>
             </div>)}
           </section>
+          {view.check && <section className="paper">
+            <div className="mono">Check the evidence</div>
+            <Question item={view.check.item}/>
+            {view.check.result ? <Comparison data={view.check.result}/> : view.check.mine ?
+              <p>Read locked. Wait for the comparison.</p> :
+              <Rating busy={busy || offline} rate={(choice) => void act({ type: "rate", choice })}/>}
+          </section>}
           {view.stage === "waiting" && <p>Watch <b>{view.prompt.title}</b> on the big screen. Your ballot opens after the introductions.</p>}
           {phase && (vote ? (
             <section className="paper">

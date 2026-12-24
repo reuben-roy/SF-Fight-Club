@@ -2,6 +2,8 @@ import { useState } from "react";
 import { castOf } from "../data/hn-tournament.js";
 import { type Member, type HostView, type Ballot, type Phase, type FloorQuestion, callName, points, signed } from "./ballots.js";
 import { CallForm } from "./CallForm.js";
+import { type Review, type Opinion } from "./ballots.js";
+import { Question, Rating, Comparison } from "./EvidenceVote.js";
 import { beatOf, corner, opposite, stepOf, type Episode } from "./format.js";
 import { type Take, recap } from "./session.js";
 
@@ -33,6 +35,33 @@ export function Booth({ take, view, phase, cast, busy }: {
     </div>
     {view && <small>Audience　{view.voted[phase]} of {view.members.filter((m) => m.role === "audience").length} voted.
       Advancing closes the audience ballot.</small>}
+  </>;
+}
+
+export function CheckDesk({ take, review, rate, compare, dismiss, busy }: {
+  take: Take; review: Review; rate: (name: string, choice: Opinion) => void; compare: () => void; dismiss: () => void; busy: boolean;
+}) {
+  const [seat, choose] = useState("");
+  const seats = [take.info.host,...take.info.guests].filter((name) => !review.panel.includes(name));
+  const solo = !take.info.guests.length && !take.room;
+  const active = solo ? seats[0] : seats.find((name) => name === seat);
+  return <>
+    <h3>Check the evidence</h3>
+    <div className="fn-review-copy"><Question item={review.item}/></div>
+    {review.result ? <>
+      <div className="fn-review-copy"><Comparison data={review.result}/></div>
+      <p>Ask which part of the claim still needs proof. What would settle it?</p>
+      <button className="fn-dark" onClick={dismiss}>Return to questions</button>
+    </> : <>
+      {active ? <div>
+        {!solo && <button className="fn-text" onClick={() => choose("")}>← All seats</button>}
+        <strong>Voting as {active}</strong>
+        <Rating busy={busy} rate={(choice) => { rate(active,choice); choose(""); }}/>
+      </div> : <div className="fn-ballots">{seats.map((name) =>
+        <button key={name} disabled={busy} onClick={() => choose(name)}>Rate as {name}</button>)}</div>}
+      <small>{review.count} {review.count === 1 ? "response" : "responses"} locked. Voting is optional. Revealing closes the poll.</small>
+      <button className="fn-dark" disabled={busy} onClick={compare}>Reveal source check</button>
+    </>}
   </>;
 }
 
@@ -72,10 +101,12 @@ export function PromptCard({ episode, take, guest, rotate, suggested }: {
     <div className="fn-titleline"><span className="fn-over">{beat.chapter && !beat.reply ? "Listen for" : "Ask"}　/　{guest}</span>
       {info.guests.length > 0 && <button className="fn-text" onClick={rotate}>Next seat ↻</button>}</div>
     <h3>{topic}</h3>
-    {beat.chapter && !beat.reply && <p>Let the other side answer, then bring in {guest}.</p>}
+    {beat.chapter && !beat.reply && <p>{info.guests.length ? "Let the other side answer, then bring in " + guest + "." :
+      "Hear the reply before deciding which side made the stronger case."}</p>}
     {entry && !beat.turn && <><p>{entry.brief.oneLiner}</p>
       <a target="_blank" rel="noreferrer" href={entry.productUrl}>Open {entry.name} ↗</a></>}
-    {scene === "questions" && <p>Put a question on screen or give {guest} the floor. Only you can send a question to the agent.</p>}
+    {scene === "questions" && <p>{info.guests.length ? "Put a question on screen or give " + guest + " the floor." :
+      "Ask either fighter a follow-up."} Only you can send a question to the agent.</p>}
   </>;
 }
 
@@ -121,7 +152,7 @@ export function After({ episode, take, running, seconds, toggle, reset, pivot, s
     <small>Time never advances the show. You can finish without a proposal.</small></>;
   const summary = recap(episode,take);
   return <><h3>After the bell</h3>
-    <p>{summary.changedPanelCalls} changed panel calls. {take.receipts.length} arguments inspected. {take.interviews} live replies.</p>
+    <p>Changed picks　{summary.changedPanelCalls}<br/>Arguments inspected　{take.receipts.length}<br/>Live replies　{take.interviews}</p>
     {summary.audience.joined > 0 && <p>{summary.audience.votedTwice} of {summary.audience.joined} audience seats voted twice. {summary.audience.beatHost} beat the host.</p>}
     <button className="fn-dark" onClick={() => download(episode,take)}>Download show notes ↓</button>
     <small>Includes named panel votes, approved question text and aggregate audience counts. Keep it private.</small>

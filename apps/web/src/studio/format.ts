@@ -1,6 +1,6 @@
 import type { CriterionId } from "@sf-fight-club/schemas";
 import type { FilmShot } from "../data/demo-bundle.js";
-import type { Side, Stage } from "./ballots.js";
+import type { Assessment, Exhibit, Side, Stage } from "./ballots.js";
 import type { Recording } from "./recording.js";
 
 export const scenes = [
@@ -52,12 +52,27 @@ export interface Episode {
   audio?: string;
   names: [string, string];
   briefs: [string, string];
+  questions?: [string, string];
+  challenge?: [string, string];
   pitches: [string, string];
   chapters: Chapter[];
   takeaway: string;
   rescue: string;
   test: string;
   record: Recording;
+}
+
+export function checkFor(episode: Episode): { item: Exhibit; model: Assessment } | null {
+  if (!episode.challenge) return null;
+  const [shotId, evidenceId] = episode.challenge;
+  const shot = episode.record.film.shots.find((s) => s.id === shotId);
+  const source = episode.record.film.evidence.find((s) => s.id === evidenceId);
+  const check = shot?.factCheck?.perEvidence.find((f) => f.evidenceId === evidenceId);
+  if (!shot?.evidence.includes(evidenceId) || !source || !check) return null;
+  return {
+    item: { shotId, evidenceId, claim: shot.claim, excerpt: source.snippet, source: new URL(source.url).hostname },
+    model: { verdict: check.verdict, note: check.note },
+  };
 }
 
 export function beatOf(episode: Episode, scene: Scene) {

@@ -24,7 +24,32 @@ export const floorQuestion = z.strictObject({
   id: z.string(), name: seatName, text: z.string().max(220), approved: z.boolean(),
   votes: z.number().int().nonnegative(), rescue: z.boolean(),
 });
+export const opinion = z.enum(["supported", "partial", "unsupported", "contradicted"]);
+export const exhibit = z.strictObject({
+  shotId: z.string().max(100), evidenceId: z.string().max(100),
+  claim: z.string().min(1).max(1200), excerpt: z.string().min(1).max(500), source: z.string().max(180),
+});
+export const assessment = z.strictObject({ verdict: opinion, note: z.string().max(1200) });
+export const review = z.strictObject({
+  item: exhibit,
+  panel: z.array(seatName),
+  count: z.number().int().nonnegative(),
+  result: z.strictObject({
+    model: assessment, judges: z.array(opinion), audience: z.array(opinion),
+  }).optional(),
+});
+export type Opinion = z.infer<typeof opinion>;
+export type Exhibit = z.infer<typeof exhibit>;
+export type Review = z.infer<typeof review>;
+export type Assessment = z.infer<typeof assessment>;
+export const labels: Record<Opinion, string> = {
+  supported: "Supports it", partial: "Partly", unsupported: "No support", contradicted: "Says the opposite",
+};
+export function pollStats(list: Opinion[]) {
+  return opinion.options.map((entry) => ({ entry, count: list.filter((value) => value === entry).length }));
+}
 export const hostView = z.strictObject({
+  review: review.optional(),
   stage, members: z.array(member), questions: z.array(floorQuestion),
   seats: z.array(z.strictObject({ name: seatName, connected: z.boolean(), opening: z.boolean(), final: z.boolean() })),
   voted: z.strictObject({ opening: z.number(), final: z.number() }),
@@ -46,6 +71,7 @@ export interface PhoneView {
   me: Member;
   winner?: Side;
   hostCall?: Ballot;
+  check?: { item: Exhibit; mine?: Opinion; result?: Review["result"] };
   questions: (FloorQuestion & { mine: boolean; liked: boolean })[];
 }
 

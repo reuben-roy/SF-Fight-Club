@@ -4,11 +4,11 @@ import { HostCamera } from "../arena/HostDesk.js";
 import { castOf } from "../data/hn-tournament.js";
 import { Interview } from "../show/Interview.js";
 import { useAppState } from "../styles/app-state.js";
-import { type Ballot, type Prompt, type Room, type FloorQuestion, prompt, room } from "./ballots.js";
+import { type Ballot, type Prompt, type Room, type FloorQuestion, type Opinion, prompt, room } from "./ballots.js";
 import { assets, Board, type Picture, pictureOf } from "./Board.js";
-import { After, Booth, Mic, PromptCard } from "./Desk.js";
+import { After, Booth, CheckDesk, Mic, PromptCard } from "./Desk.js";
 import { lineup } from "./episodes.js";
-import { beatOf, corner, sceneTitle, scenes, stageOf, stepOf, type Episode, type Scene } from "./format.js";
+import { beatOf, checkFor, corner, sceneTitle, scenes, stageOf, stepOf, type Episode, type Scene } from "./format.js";
 import { History, Invite, Lobby, Mark, Pop } from "./Lobby.js";
 import { ScoreBook, SourceFile } from "./Receipt.js";
 import { useScreen } from "./Screen.js";
@@ -76,20 +76,28 @@ export default function Studio() {
   const locked = !voting || !take ? 0 : view ? view.seats.filter((p) => p[scene]).length : take.people.filter((p) => p[scene]).length;
   const guest = guests.length ? guests[(Math.max(beat.index,0) + guestTurn) % guests.length]! : host;
   const shot = episode.record.film.shots.find((s) => s.id === receipt);
+  const challenge = checkFor(episode);
+  const review = view?.review ?? take?.review;
+  const checking = scene === "questions" && !take?.checkDismissed && review;
+  const sealed = !review?.result && take && stepOf(take.furthest) <= stepOf("questions") &&
+    challenge && challenge.item.shotId === shot?.id ? challenge.item.evidenceId : undefined;
   const picture = take ? pictureOf(episode, take, { seconds, locked, reduced: reducedMotion, currentGuest: guest }) : null;
-  if (picture && answer) picture.answer = answer;
+  if (picture && checking) picture.check = { item: checking.item, result: checking.result };
+  else if (picture && answer) picture.answer = answer;
   if (picture && shot && dialog === "receipt") {
     const e = episode.record.film.evidence.find((e) => e.id === shot.evidence[0]);
     const check = shot.factCheck?.perEvidence.find((v) => v.evidenceId === e?.id);
     picture.evidence = {
       id: e?.id ?? shot.id, title: e?.title ?? shot.headline, excerpt: e?.snippet ?? shot.claim,
-      check: check ? check.verdict + ". " + check.note : "No check available.",
+      check: sealed && sealed === e?.id ? "Sealed until cross-examination." :
+        check ? check.verdict + ". " + check.note : "No check available.",
     };
   }
   const display = useScreen(picture, filmNode);
   const canNext = !!take && !busy && canMove(take,view) && !lost;
   const choice = beat.side ? episode.record.ids[corner(beat.side)] : episode.record.ids[0];
-  const promptLine = take?.promoted?.text ?? beat.chapter?.question ?? "What would you have to prove to get a second meeting?";
+  const promptLine = take?.promoted?.text ?? beat.chapter?.question ?? (beat.side && episode.questions?.[corner(beat.side)]) ??
+    "What would you have to prove to get a second meeting?";
   const soundClip = mode !== "Silent" && (mode === "Full cast" || !!beat.side) ? beat.audio : undefined;
   const started = !!take;
 
@@ -227,6 +235,30 @@ export default function Studio() {
     pause(); project(undefined);
     save((t) => t && { ...t, promoted: q, pivot: q?.rescue ? q.text : t.pivot });
   }
+  async function updateCheck(action: object) {
+    const response = await send(action);
+    if (response) save((t) => t && withResponse(t,response));
+  }
+  function present() {
+    if (!challenge || !take || review) return;
+    pause(); project(undefined);
+    const { item } = challenge;
+    if (session) void updateCheck({ type: "exhibit", item });
+    else save({ ...take, review: { item, count: 0, panel: [] } });
+  }
+  function rate(name: string, choice: Opinion) {
+    if (!review || !take || review.panel.includes(name) || review.result) return;
+    if (session) void updateCheck({ type: "rate", name, choice });
+    else save({ ...take, marks: [...take.marks,choice], review: {
+      ...review, count: review.count + 1, panel: [...review.panel,name],
+    } });
+  }
+  function compare() {
+    if (!review || !take || !challenge || review.result) return;
+    const { model } = challenge;
+    if (session) void updateCheck({ type: "compare", model });
+    else save({ ...take, review: { ...review, result: { model, judges: [...take.marks].sort(), audience: [] } }, marks: [] });
+  }
   const history = () => show("history");
   const invite = () => show("invite");
   const displayedProblem = problem || (session && floor.error) || (display.error && "Allow a pop-up for the audience screen.");
@@ -278,7 +310,7 @@ export default function Studio() {
             {mutedMedia && <p className="fn-notice">Playback paused or unavailable. Press play or follow the written lines.</p>}
             <div className="fn-toolrow">
               {beat.turn && <button onClick={() => openReceipt(beat.turn!.shot.id)}>Inspect claim ↗</button>}
-              {(beat.side || scene === "questions") && <Interview ids={episode.record.ids} available={available}
+              {!checking && (beat.side || scene === "questions") && <Interview ids={episode.record.ids} available={available}
                 suggested={promptLine} prefill={take.promoted?.text} aired={beat.line || promptLine} initial={choice} onOpen={pause}
                 onAnswer={() => save((t) => t && { ...t, interviews: t.interviews+1 })}
                 onAir={(turn) => project({ who: castOf(turn.fighter)?.name ?? "Fighter", question: turn.question, line: turn.answer, status: turn.status })}/>}
@@ -292,12 +324,16 @@ export default function Studio() {
           </div>
           <aside className="fn-ticket fn-desk" aria-label="Host controls">
             <div className="fn-stub"><span className="fn-over">Host desk　/　{host}</span><span className="fn-perf" aria-hidden="true"/></div>
-            {voting ? <Booth key={scene} take={take} phase={scene} view={view} cast={cast} busy={busy}/> :
+            {checking ? <CheckDesk review={checking} take={take} rate={rate} compare={compare} busy={busy}
+              dismiss={() => save({ ...take, checkDismissed: true })}/> :
+              voting ? <Booth key={scene} take={take} phase={scene} view={view} cast={cast} busy={busy}/> :
               here >= stepOf("panel") ? <After episode={episode} take={take} seconds={seconds} running={running}
                 toggle={() => run(!running)} reset={() => { run(false); setSeconds(30); }}
                 pivot={(text) => save({ ...take, pivot: text })} scores={() => show("score")} history={history}/> :
                 <PromptCard episode={episode} take={take} guest={guest} rotate={() => rotate(guestTurn+1)} suggested={promptLine}/>}
-            {view && onMic && take.scene === take.furthest && <Mic questions={view.questions} rescue={scene === "rescue"}
+            {scene === "questions" && take.scene === take.furthest && challenge && !review &&
+              <button className="fn-dark" disabled={busy || !!lost || (!!session && !view)} onClick={present}>Challenge the evidence</button>}
+            {view && onMic && !checking && take.scene === take.furthest && <Mic questions={view.questions} rescue={scene === "rescue"}
               picked={take.promoted?.id} promote={promote} busy={busy} moderate={(id,allow) => {
                 void send({ type: "moderate", id, allow }).then((response) => {
                   if (!allow && response && take.promoted?.id === id) promote();
@@ -319,7 +355,7 @@ export default function Studio() {
         <button className="fn-text" onClick={() => show(null)}>Cancel</button>
       </Pop>}
       {dialog === "receipt" && shot && take && <Pop title="Check the claim" onClose={() => show(fromScores ? "score" : null)}>
-        <SourceFile episode={episode} shot={shot} revealed={here >= stepOf("verdict")}/>
+        <SourceFile episode={episode} shot={shot} sealed={sealed} revealed={here >= stepOf("verdict")}/>
       </Pop>}
       {dialog === "score" && take && here >= stepOf("verdict") && <Pop title="The scorecards" wide onClose={() => show(null)}>
         <ScoreBook episode={episode} inspect={(id) => openReceipt(id,true)}/>

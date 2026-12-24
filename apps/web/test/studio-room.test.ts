@@ -61,7 +61,7 @@ describe("Ringside ballots", () => {
     expect(() => floor.advance("verdict")).toThrow();
     floor.advance("verdict", "A");
     floor.advance("verdict", "B");
-    expect(floor.phone(viewer, read)).toMatchObject({ winner: "A", hostCall: b });
+    expect(floor.phone(viewer, read)).toMatchObject({ winner: "A", hostCall: { ...b, reason: "" } });
     expect(JSON.stringify(floor.phone(viewer, read))).not.toContain("Private comment");
     expect(() => floor.advance("opening")).toThrow();
     floor.advance("rescue");
@@ -91,6 +91,39 @@ describe("Ringside ballots", () => {
     floor.advance("verdict", "B");
     floor.advance("rescue");
     expect(floor.phone(viewer, ask).questions.at(-1)?.rescue).toBe(true);
+  });
+  it("collects private source checks once per seat and publishes only the comparison", () => {
+    const { floor, seat, viewer } = recording();
+    const item = { shotId: "shot", evidenceId: "src", claim: "The product is free.", excerpt: "Free trial.", source: "example.org" };
+    const model = { verdict: "partial" as const, note: "Only the trial is free." };
+    const answer = { type: "rate", choice: "unsupported" };
+    expect(() => floor.present(item)).toThrow();
+    floor.advance("floor");
+    expect(() => floor.phone(seat,answer)).toThrow();
+    floor.present(item);
+    expect(() => floor.present(item)).toThrow();
+    expect(() => floor.phone(viewer,{ ...answer, name: "Jo" })).toThrow();
+    expect(() => floor.phone(viewer,{ type: "compare", model })).toThrow();
+    floor.rate("Jo","partial");
+    floor.phone(seat,answer);
+    expect(() => floor.phone(seat,answer)).toThrow();
+    expect(() => floor.rate("Kim","supported")).toThrow();
+    expect(() => floor.rate("Ash","supported")).toThrow();
+    expect(floor.phone(viewer,read).check?.mine).toBeUndefined();
+    expect(JSON.stringify(floor.phone(viewer,read))).not.toContain("unsupported");
+    floor.phone(viewer,{ type: "rate", choice: "supported" });
+    const before = hostView.parse(floor.read()).review;
+    expect(before).toMatchObject({ count: 3, panel: ["Jo","Kim"] });
+    expect(JSON.stringify(before)).not.toContain("unsupported");
+    expect(before?.result).toBeUndefined();
+    expect(() => floor.advance("final")).toThrow();
+    floor.compare(model);
+    floor.compare({ ...model, verdict: "unsupported" });
+    expect(() => floor.rate("Maya","supported")).toThrow();
+    expect(floor.phone(viewer,read).check?.result).toEqual({ model, judges: ["partial","unsupported"], audience: ["supported"] });
+    floor.advance("final");
+    expect(floor.phone(seat,read).check).toBeUndefined();
+    expect(() => floor.phone(seat,answer)).toThrow();
   });
   it("uses one person per vote, treats a pass distinctly and scores conviction separately", () => {
     const people: Member[] = [

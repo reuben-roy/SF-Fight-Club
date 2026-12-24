@@ -11,10 +11,13 @@ type Feature = keyof typeof scripts;
 const recordings = { habit, blueprint, handoff };
 const editorial: Record<Feature, {
   title: string; issue: string; briefs: [string, string]; chapters: [string, string][];
-  takeaway: string; rescue: string; test: string;
+  takeaway: string; rescue: string; test: string; questions: [string, string]; challenge: [string, string];
 }> = {
   habit: {
     title: "The first dollar",
+    challenge: ["r1.v1.A.s2", "E_kanly_2"],
+    questions: ["Of the people who started a lesson last Monday, how many came back on Sunday?",
+      "When a band is already recording for free, what would they pay you to do?"],
     issue: "Both give it away. Who can get a customer to pay?",
     briefs: ["Learn Japanese one character at a time, without an account.", "Record a song in a free, open-source desktop studio."],
     chapters: [
@@ -28,6 +31,9 @@ const editorial: Record<Feature, {
   },
   blueprint: {
     title: "The wrong doorway",
+    challenge: ["r2.v1.B.s1", "E_pryzmera_2"],
+    questions: ["Who signs off on the revised plan, and how many steps does this save them?",
+      "Will you time my hardest drawing on my laptop against the viewer I use now?"],
     issue: "The crew is waiting. Fix the plan or open it faster?",
     briefs: ["Write a floor plan as text and regenerate it with each revision.", "Open and zoom through huge architectural PDFs on Windows."],
     chapters: [
@@ -41,6 +47,9 @@ const editorial: Record<Feature, {
   },
   handoff: {
     title: "Ten minutes to ship",
+    challenge: ["r1.v1.B.s2", "E_gomodel_3"],
+    questions: ["What mistake would this catch before we shipped the wrong release notes?",
+      "Who has actually paid you to keep their AI costs under control?"],
     issue: "The code is ready. Who owns the last ten minutes?",
     briefs: ["Edit the release notes beside a live preview without losing your coding session.", "Route AI requests through one gateway with budgets and fallback providers."],
     chapters: [

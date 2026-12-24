@@ -3,6 +3,8 @@ import { QRCodeSVG } from "qrcode.react";
 import { type Ballot, type Member, type Side, callName, majority, points, signed, sizes, tally } from "./ballots.js";
 import { type Episode, type Scene, beatOf, corner, criteria, leadingCriterion, opposite, outcomeText, rounds, score, stepOf, winnerLabel } from "./format.js";
 import { Product } from "./Product.js";
+import type { Review } from "./ballots.js";
+import { Question, Comparison } from "./EvidenceVote.js";
 import type { Take } from "./session.js";
 
 export const assets = "/media/studio/";
@@ -23,6 +25,7 @@ export interface Picture {
   locked: number;
   seats: number;
   reduced: boolean;
+  check?: Pick<Review,"item" | "result">;
   evidence?: { id: string; title: string; excerpt: string; check: string };
   answer?: { who: string; question: string; line: string; status: string };
 }
@@ -35,7 +38,9 @@ export function pictureOf(episode: Episode, take: Take, extra: Pick<Picture, "se
   const promoted = take.promoted?.approved && (take.scene === "questions" || take.scene === "rescue") ? take.promoted : undefined;
   return {
     id: episode.id, scene: take.scene, host: take.info.host, ...extra,
-    panel: afterPanel ? take.people.filter((p) => p.role !== "audience") : [],
+    panel: afterPanel ? take.people.filter((p) => p.role !== "audience").map((p) => ({
+      name: p.name, role: p.role, opening: p.opening && { ...p.opening, reason: "" }, final: p.final && { ...p.final, reason: "" },
+    })) : [],
     audience: afterPanel ? tally(crowd,"final") : undefined,
     beatHost: afterVerdict ? crowd.filter((m) => m.final && points(m.final,result) > points(hostCall,result)).length : undefined,
     prompt: promoted?.text, by: promoted?.name, seats: take.info.guests.length + 1,
@@ -97,6 +102,12 @@ function Decision({ episode, picture }: { episode: Episode; picture: Picture }) 
   const { AB, BA } = result.deltaByOrder;
   const host = picture.panel.find((p) => p.role === "host");
   const scoreHost = points(host?.final, result.winner);
+  const guests = picture.panel.filter((p) => p.role === "guest");
+  const better = guests.filter((p) => points(p.final,result.winner) > scoreHost).length;
+  const winners = [
+    guests.length ? better + (better === 1 ? " guest" : " guests") : "",
+    picture.audience?.total ? picture.beatHost + (picture.beatHost === 1 ? " viewer" : " viewers") : "",
+  ].filter(Boolean);
   const disputed = result.stability !== "stable" || !!research?.flags;
   return <div className="fn-verdict">
     <p className="fn-over">{disputed ? "Review advised" : "Blind verdict"}　/　{winnerLabel(result)}</p>
@@ -107,8 +118,7 @@ function Decision({ episode, picture }: { episode: Episode; picture: Picture }) 
       <div><small>{episode.names[1]} shown first</small><b>{outcomeText(BA,episode.names)}</b></div>
     </div>
     <p>Biggest weighted gap　<b>{criteria[lead.criterion]}</b>　{score(lead.scores.A.final)} / {score(lead.scores.B.final)}</p>
-    <div className="fn-crowd">{picture.host} {signed(scoreHost)} pts　·　{picture.panel.filter((p) => p.role === "guest" && points(p.final,result.winner) > scoreHost).length} guests
-      {picture.audience?.total ? " and " + picture.beatHost + " viewers" : ""} beat the host</div>
+    <div className="fn-crowd">{picture.host} {signed(scoreHost)} pts{winners.length ? "　·　" + winners.join(" and ") + " beat the host" : ""}</div>
   </div>;
 }
 
@@ -161,9 +171,9 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
         <h3>{chapter.title}</h3>
         <div className="fn-speaker"><b>{episode.names[player]}</b><span>{episode.audio ? "Adapted from the fight" : "Recorded headline"}</span></div>
         <blockquote>{line}</blockquote>
-        <p className="fn-over">{turn.shot.estimate ? "Estimate" : "Fighter claim"}　/　{turn.shot.evidence.length} cited excerpts　/　{criteria[turn.shot.criterion]}</p>
+        <p className="fn-over">{turn.shot.estimate ? "Estimate" : "Fighter claim"}　/　{turn.shot.evidence.length} cited {turn.shot.evidence.length === 1 ? "excerpt" : "excerpts"}　/　{criteria[turn.shot.criterion]}</p>
       </div>}
-      {ring && <div className="fn-mic">
+      {ring && !picture.check && <div className="fn-mic">
         <p className="fn-over">{scene === "rescue" ? "Save " + episode.names[corner(loser)] : "Cross-examination"}　/　{picture.by ?? currentGuest}</p>
         {scene === "rescue" ? <h2 className="fn-clock" data-red={picture.seconds < 6}>00:{String(picture.seconds).padStart(2,"0")}</h2> : <h2>Take the mic.</h2>}
         <p className="fn-logline" data-long={topic.length > 115}>{topic}</p>
@@ -171,7 +181,12 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
       {scene === "panel" && <Wall episode={episode} picture={picture}/>}
       {scene === "verdict" && <Decision episode={episode} picture={picture}/>}
     </div>
-    {qr && <div className="fn-audience-code"><QRCodeSVG value={qr} size={120} marginSize={3}/><span>Join the crowd</span></div>}
+    {qr && !picture.check && <div className="fn-audience-code"><QRCodeSVG value={qr} size={120} marginSize={3}/><span>Join the crowd</span></div>}
+    {picture.check && <div className="fn-loupe fn-source-poll">
+      <p className="fn-over">Challenge the evidence　/　{picture.check.item.evidenceId}</p>
+      <Question item={picture.check.item}/>
+      {picture.check.result && <Comparison data={picture.check.result}/>}
+    </div>}
     {evidence && <div className="fn-loupe">
       <p className="fn-over">Under review　/　{evidence.id}</p><h3>{evidence.title}</h3>
       <p>{evidence.excerpt}</p><small>AI source check · {evidence.check}</small>

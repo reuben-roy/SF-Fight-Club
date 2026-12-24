@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { z } from "zod";
 import {
-  ballot, panel, prompt, seatName, side, stage,
+  assessment, ballot, exhibit, opinion, panel, prompt, seatName, side, stage,
+  type Assessment, type Exhibit, type Opinion, type Review,
   type Ballot, type FloorQuestion, type HostView, type Member, type Phase, type PhoneView, type Prompt, type Room, type Stage,
 } from "../src/studio/ballots.js";
 
@@ -14,6 +15,7 @@ const voteStage = z.enum(["opening","final"]);
 const phoneAction = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("read") }),
   z.strictObject({ type: z.literal("vote"), stage: voteStage, vote: ballot }),
+  z.strictObject({ type: z.literal("rate"), choice: opinion }),
   z.strictObject({ type: z.literal("ask"), text: z.string().trim().min(1).max(220) }),
   z.strictObject({ type: z.literal("upvote"), id: z.string().max(64) }),
 ]);
@@ -22,6 +24,9 @@ const control = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("read"), key: z.string() }),
   z.strictObject({ type: z.literal("advance"), key: z.string(), stage, winner: side.optional() }),
   z.strictObject({ type: z.literal("cast"), key: z.string(), name: seatName, stage: voteStage, vote: ballot }),
+  z.strictObject({ type: z.literal("exhibit"), key: z.string(), item: exhibit }),
+  z.strictObject({ type: z.literal("rate"), key: z.string(), name: seatName, choice: opinion }),
+  z.strictObject({ type: z.literal("compare"), key: z.string(), model: assessment }),
   z.strictObject({ type: z.literal("moderate"), key: z.string(), id: z.string(), allow: z.boolean() }),
   z.strictObject({ type: z.literal("close"), key: z.string() }),
 ]);
@@ -37,6 +42,9 @@ export class Floor {
   private stage: Stage = "waiting";
   private winner?: "A" | "B";
   private readonly host = token();
+  private exhibit?: Exhibit;
+  private model?: Assessment;
+  private opinions = new Map<string, Opinion>();
   constructor(readonly info: Prompt) {
     for (const person of panel(info)) {
       const id = person.role === "host" ? this.host : token();
@@ -59,11 +67,40 @@ export class Floor {
     if (!person || this.stage !== phase || person[phase]) throw new Error("This vote is closed or already locked.");
     person[phase] = ballot.parse(vote);
   }
+  present(item: Exhibit) {
+    if (this.stage !== "floor" || this.exhibit) throw new Error("Only one source check per debate.");
+    this.exhibit = exhibit.parse(item);
+  }
+  rate(name: string, choice: Opinion, phone = false) {
+    if (this.stage !== "floor" || !this.exhibit || this.model || this.opinions.has(name))
+      throw new Error("This source check is closed or already answered.");
+    const person = [...this.members.values()].find((p) => p.name === name);
+    if (!person || (!phone && person.role === "audience")) throw new Error("Invalid seat.");
+    this.opinions.set(name, opinion.parse(choice));
+  }
+  compare(result: Assessment) {
+    if (this.stage !== "floor" || !this.exhibit) throw new Error("No current source check.");
+    this.model ??= assessment.parse(result);
+  }
+  private review(): Review | undefined {
+    if (!this.exhibit) return undefined;
+    const panel = [...this.members.values()].filter((p) => p.role !== "audience" && this.opinions.has(p.name)).map((p) => p.name);
+    const list = [...this.opinions];
+    return {
+      item: this.exhibit, count: list.length, panel,
+      result: this.model && {
+        model: this.model,
+        judges: list.filter(([name]) => panel.includes(name)).map(([,answer]) => answer).sort(),
+        audience: list.filter(([name]) => !panel.includes(name)).map(([,answer]) => answer).sort(),
+      },
+    };
+  }
   advance(next: Stage, winner?: "A" | "B") {
     const order: readonly Stage[] = stage.options;
     const change = order.indexOf(next) - order.indexOf(this.stage);
     if (change === 0) return;
     if (change !== 1) throw new Error("Wrong phase.");
+    if (next === "final" && this.exhibit && !this.model) throw new Error("Finish the source check first.");
     const phase = this.stage;
     if ((phase === "opening" || phase === "final") &&
         [...this.members.values()].some((p) => p.role !== "audience" && !p[phase])) {
@@ -89,6 +126,7 @@ export class Floor {
     const members = [...this.members.values()];
     const crowd = members.filter((p) => p.role === "audience");
     return {
+      review: this.review(),
       stage: this.stage, questions: this.visibleQuestions(),
       members: members.map(({ name, role, opening, final }) =>
         reveal ? { name, role, opening, final } : { name, role }),
@@ -106,6 +144,8 @@ export class Floor {
     if (action.type === "vote") {
       if (this.stage !== action.stage || me[action.stage]) throw new Error("Voting is closed or your call is already locked.");
       me[action.stage] = action.vote;
+    } else if (action.type === "rate") {
+      this.rate(me.name, action.choice, true);
     } else if (action.type === "ask") {
       if (this.stage !== "floor" && this.stage !== "rescue") throw new Error("Questions are closed.");
       const rescue = this.stage === "rescue";
@@ -121,8 +161,11 @@ export class Floor {
         throw new Error("Voting unavailable.");
       q.likes.add(id);
     }
+    const hostCall = this.winner ? this.members.get(this.host)?.final : undefined;
     return {
-      prompt: this.info, stage: this.stage, me: { ...me }, winner: this.winner, hostCall: this.winner ? this.members.get(this.host)?.final : undefined,
+      check: this.stage === "floor" && this.exhibit
+        ? { item: this.exhibit, mine: this.opinions.get(me.name), result: this.review()?.result } : undefined,
+      prompt: this.info, stage: this.stage, me: { ...me }, winner: this.winner, hostCall: hostCall && { ...hostCall, reason: "" },
       questions: this.visibleQuestions().flatMap((q) => {
         const entry = this.questions.get(q.id)!;
         const mine = entry.owner === id;
@@ -214,6 +257,9 @@ export function rooms(body: ReadBody, send: Send) {
       if (!room) throw new Error("Room expired. Continue on this screen.");
       if (cmd.type === "advance") room.floor.advance(cmd.stage,cmd.winner);
       if (cmd.type === "cast") room.floor.cast(cmd.name,cmd.stage,cmd.vote);
+      if (cmd.type === "exhibit") room.floor.present(cmd.item);
+      if (cmd.type === "rate") room.floor.rate(cmd.name,cmd.choice);
+      if (cmd.type === "compare") room.floor.compare(cmd.model);
       if (cmd.type === "moderate") room.floor.moderate(cmd.id,cmd.allow);
       if (cmd.type === "close") { room.stop(); return { closed:true }; }
       return room.floor.read();

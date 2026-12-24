@@ -1,7 +1,7 @@
 import type { FilmShot } from "../data/demo-bundle.js";
 import { criteria, corner, score, type Episode } from "./format.js";
 
-export function SourceFile({ episode, shot, revealed }: { episode: Episode; shot: FilmShot; revealed: boolean }) {
+export function SourceFile({ episode, shot, revealed, sealed }: { episode: Episode; shot: FilmShot; revealed: boolean; sealed?: string }) {
   const record = episode.record;
   const check = shot.factCheck;
   return <article className="fn-receipt">
@@ -23,9 +23,9 @@ export function SourceFile({ episode, shot, revealed }: { episode: Episode; shot
         <h4>{link ? <a href={link} target="_blank" rel="noreferrer">{source.title} ↗</a> : source.title}</h4>
         <p>{source.snippet}</p>
         <small>Saved {source.retrievedAt.slice(0,10)} · Static excerpt</small>
-        <p className="fn-check" data-support={fact?.verdict}>
+        {id === sealed ? <p className="fn-check">The source check opens during cross-examination.</p> : <p className="fn-check" data-support={fact?.verdict}>
           <b>AI check · {fact?.verdict ?? "unchecked"}</b> {fact?.note}
-        </p>
+        </p>}
       </section>;
     })}
     {revealed && shot.verdict && <section><b>Judge · {shot.verdict.verdict}</b><p>{shot.verdict.note}</p></section>}
