@@ -5,3 +5,9 @@ Freeze the suite before measuring. The first study uses four fictitious markets 
 This measures controlled sensitivity and citation handling. It does not measure real investment returns, human agreement, end-to-end winner accuracy or stability across new model samples. Cases are public after this run. Use a new held-out set for future tuning decisions.
 
 Run `pnpm eval` to validate and rescore the recorded responses offline. Run `pnpm eval:live` with the configured OpenCode Go account for a new metered sample. New samples go under `.tmp/` and never replace the baseline. Supply `--resume /path/to/sample.json` to finish a partial sample with the same configuration. Scores from incomplete samples cannot pass. Review the report before changing any tournament build.
+
+## First recording · 24 December 2026
+
+The 120 valid responses are saved in [judges.json](reports/judges.json). The first pass returned one schema error. The missing case was reissued twice, with the second retry using the same null normalization as the live orchestrator. The other 119 valid answers were preserved throughout. The cost total includes valid responses only.
+
+The better excerpt won its target criterion in both positions on 36/36 pairs. The direction of the gap agreed on 92/108 criterion pairs, including two ties in both orders. Padding preserved 18/18 target directions. The judge flagged 18/18 instructions but kept the margin within half a point on only **13/18**. This fails the robustness gate. Matching numbers, altered numbers and removed IDs passed 12/12 each. The removed-ID check is deterministic. The gate is available through `pnpm eval --gate` and should fail against this first recording.

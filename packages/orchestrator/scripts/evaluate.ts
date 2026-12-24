@@ -6,7 +6,7 @@ import { parseEnv } from "node:util";
 import { z } from "zod";
 import {
   CRITERION_IDS, ROUND_OF_CRITERION, factCheckResultSchema, loadLlmJsonSchemas, loadVcDefaultRubric,
-  repoRoot, roundJudgmentSchema, type CriterionId, type Shot,
+  nullsToUndefined, repoRoot, roundJudgmentSchema, type CriterionId, type Shot,
 } from "@sf-fight-club/schemas";
 import {
   OPENCODE_GO_MODELS, canonicalJson, createOpenCodeTransport, loadPromptTemplates, mergeFactChecks,
@@ -117,11 +117,12 @@ if (live) {
       try {
         const call = await client.call(job);
         if (call.kind !== "output") throw new Error(call.kind === "transport" ? "Transport " + call.status : "Refused");
-        const result = job.role === "judge" ? roundJudgmentSchema.parse(call.output) : factCheckResultSchema.parse(call.output);
+        const result = job.role === "judge" ? roundJudgmentSchema.parse(nullsToUndefined(call.output)) : factCheckResultSchema.parse(nullsToUndefined(call.output));
         const { tokensIn, tokensOut, latencyMs, costUsd } = call;
         sample.results[id] = row.parse({ result, tokensIn, tokensOut, latencyMs, costUsd });
         delete sample.errors[id];
       } catch (e) {
+        if (e instanceof z.ZodError) console.warn(id,e.issues.slice(0,4));
         sample.errors[id] = e instanceof z.ZodError ? "Schema error" : String(e).slice(0,90);
         if (Object.keys(sample.errors).length >= 5) work.length = 0;
       }
