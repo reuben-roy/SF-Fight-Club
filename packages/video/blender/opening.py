@@ -15,6 +15,7 @@ args.add_argument("--width", type=int, default=1920)
 args.add_argument("--samples", type=int, default=10)
 args.add_argument("--frames", default="1:288")
 args.add_argument("--save", action="store_true")
+args.add_argument("--insert", choices=["kanly","device","dollar","duel"])
 opt = args.parse_args(sys.argv[sys.argv.index("--") + 1:])
 output = Path(opt.folder).resolve()
 output.mkdir(exist_ok=True, parents=True)
@@ -467,9 +468,18 @@ glare.inputs["Strength"].default_value=.26
 group=tree.nodes.new("NodeGroupOutput")
 tree.links.new(layers.outputs["Image"],glare.inputs["Image"])
 tree.links.new(glare.outputs["Image"],group.inputs["Image"])
+if opt.insert:
+    from types import SimpleNamespace
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from inserts import shoot
+    shoot(SimpleNamespace(**globals()), opt.insert)
+    output = output / opt.insert
+    output.mkdir(exist_ok=True)
+    if opt.frames == "1:288":
+        opt.frames = "1:96"
 if opt.save:
     bpy.ops.file.pack_all()
-    bpy.ops.wm.save_as_mainfile(filepath=str(output.parent/"Fight Night.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(output.parent/((opt.insert or "Fight Night") + ".blend")))
 for span in opt.frames.split(","):
     ends=[int(n) for n in span.split(":")]
     for frame in range(ends[0],ends[-1]+1):

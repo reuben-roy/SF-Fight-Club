@@ -15,3 +15,5 @@ packages/video/prepared-media/
 apps/web/public/media/h3/previs/
 apps/web/public/media/h3/seeds/
 apps/web/screenshots/h3/
+
+__pycache__/
