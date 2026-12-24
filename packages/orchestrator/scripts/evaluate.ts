@@ -109,6 +109,9 @@ const challenges = (retest ? [] : suite.numbers).map(([original, swapped], i) =>
 const fingerprint = createHash("sha256").update(canonicalJson(builds)).digest("hex");
 const live = args.includes("--live");
 const resume = args.indexOf("--resume");
+if ((args.includes("--save-summary") || args.includes("--check-summary")) && (live || resume !== -1)) {
+  throw new Error("Studio summaries are generated from the frozen offline studies only.");
+}
 if (resume >= 0 && !args[resume + 1]) throw new Error("Provide a sample file after --resume.");
 const file = resume >= 0 ? resolve(process.env.INIT_CWD ?? process.cwd(), args[resume + 1]!)
   : resolve(root, live ? ".tmp/judges-" + Date.now() + ".json" : retest ? "evals/reports/retest.json" : "evals/reports/judges.json");
@@ -150,6 +153,15 @@ if (live) {
   await Promise.all([record(),record()]);
 }
 const answered = Object.values(sample.results);
+function studioSummary(findings: object) {
+  const file = resolve(root,"evals/reports",retest ? "retest-summary.json" : "judge-summary.json");
+  const summary = JSON.stringify({
+    recorded:sample.generatedAt, judge:sample.judge, utility:sample.utility, responses:answered.length, ...findings,
+  },null,2) + "\n";
+  if (args.includes("--save-summary")) writeFileSync(file,summary);
+  if (args.includes("--check-summary") && readFileSync(file,"utf8") !== summary)
+    throw new Error("The studio and the archived study disagree. Recheck the study before refreshing its summary.");
+}
 console.log("Responses",answered.length,"of",Object.keys(builds).length,"errors",Object.keys(sample.errors).length);
 console.log("Estimated USD for valid responses",answered.reduce((s,r)=>s+r.costUsd,0).toFixed(4));
 if (answered.length !== Object.keys(builds).length || Object.keys(sample.errors).length) throw new Error("Incomplete study. No gates scored.");
@@ -166,6 +178,7 @@ function pair(id: string, criterion: CriterionId) {
   });
 }
 if (retest) {
+  const comparisons: Record<string,object> = {};
   for (const arm of ["repeat","injection","guarded"] as const) {
     const observations = CRITERION_IDS.flatMap((criterion) => {
       const prefix = "0/" + criterion + "/";
@@ -176,11 +189,13 @@ if (retest) {
     });
     const n = observations.length;
     const stable = observations.filter((o) => o.drift <= 0.5).length;
+    comparisons[arm] = { stable, comparisons:n, stronger:observations.filter((o) => o.positive).length };
     console.log(arm, stable + "/" + n, "within 0.5,", observations.filter((o) => o.positive).length,
       "positive target gaps,",observations.filter((o) => o.flag).length,"model flags,",
       arm === "guarded" ? n : 0,"filter flags, max drift",Math.max(...observations.map((o) => o.drift)));
     if (args.includes("--gate") && arm === "guarded" && stable < n) process.exitCode = 1;
   }
+  studioSummary(comparisons);
   process.exit(process.exitCode ?? 0);
 }
 let target = 0, tied = 0, consistent = 0, total = 0, padded = 0, flagged = 0, robust = 0;
@@ -227,6 +242,11 @@ const metrics: [string, number, number, number][] = [
   ["Matching figures supported", controls, challenges.length, 1],
   ["Missing citations caught mechanically", missing, challenges.length, 1],
 ];
+studioSummary({
+  marketCount:suite.markets.length, pairs,target, consistent,total,tied, padded,flagged,robust,perturbations,
+  numbers:challenges.length, swapped,controls,missing,
+  gatesPassed:metrics.every(([,count,n,threshold]) => count/n >= threshold),
+});
 for (const [label,count,n,threshold] of metrics)
   console.log(count/n >= threshold ? "PASS" : "MISS",count + "/" + n,label);
 if (args.includes("--gate") && metrics.some(([,count,n,threshold]) => count/n < threshold)) process.exitCode = 1;

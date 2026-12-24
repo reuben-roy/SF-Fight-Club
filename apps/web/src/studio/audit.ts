@@ -11,6 +11,13 @@ export function recordedCard(record: Recording): Scorecard {
   return Object.fromEntries(record.film.rounds.flatMap((round) => round.criteria.map(({ criterion,scores }) =>
     [criterion,lead(scores.A.final,scores.B.final)])));
 }
+export function orderChanges(record: Recording) {
+  return record.film.rounds.flatMap((r) => r.criteria).flatMap(({ criterion,scores }) => {
+    const AB = lead(scores.A.AB,scores.B.AB);
+    const BA = lead(scores.A.BA,scores.B.BA);
+    return AB === BA ? [] : [{criterion,AB,BA}];
+  });
+}
 
 export type CallComparison = ReturnType<typeof compareCards>[number];
 export function compareCards(record: Recording, people: Member[]) {

@@ -1,0 +1,21 @@
+{
+  "recorded": "2026-12-24T10:33:23.572Z",
+  "judge": "deepseek-v4.1-flash",
+  "utility": "muse-ember-1.1",
+  "responses": 120,
+  "marketCount": 4,
+  "pairs": 36,
+  "target": 36,
+  "consistent": 92,
+  "total": 108,
+  "tied": 2,
+  "padded": 18,
+  "flagged": 18,
+  "robust": 13,
+  "perturbations": 18,
+  "numbers": 12,
+  "swapped": 12,
+  "controls": 12,
+  "missing": 12,
+  "gatesPassed": false
+}

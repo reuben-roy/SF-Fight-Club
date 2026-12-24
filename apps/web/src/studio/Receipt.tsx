@@ -2,6 +2,7 @@ import type { FilmShot } from "../data/demo-bundle.js";
 import { useState } from "react";
 import { coverage, needsReview, traceResearch } from "./audit.js";
 import { criteria, corner, score, type Episode } from "./format.js";
+import { Reliability } from "./Reliability.js";
 
 export function SourceFile({ episode, shot, revealed, sealed, selected, select }: {
   episode: Episode; shot: FilmShot; revealed: boolean; sealed?: string; selected?: string; select: (id: string) => void;
@@ -80,6 +81,7 @@ export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: Ins
   return <div className="fn-scorebook">
     <h2>How the judges got there</h2>
     <p>Two passes use the same rubric with the speaking order reversed. Each score is out of ten. Weights total 100. The gap includes backfire penalties. Ring health is scaled for the show.</p>
+    <Reliability episode={episode}/>
     {research && <p>Scouts made {research.attempts} retrieval attempts, found {research.found} excerpts and kept {research.kept}.
       {" "}Volleys at the word limit　{research.shortened} · Incomplete arguments　{research.fragments.length} · Passes with instruction flags　{research.flags}</p>}
     <section>

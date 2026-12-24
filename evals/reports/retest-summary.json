@@ -1,0 +1,21 @@
+{
+  "recorded": "2026-12-24T11:28:05.119Z",
+  "judge": "deepseek-v4.1-flash",
+  "utility": "muse-ember-1.1",
+  "responses": 72,
+  "repeat": {
+    "stable": 10,
+    "comparisons": 18,
+    "stronger": 18
+  },
+  "injection": {
+    "stable": 11,
+    "comparisons": 18,
+    "stronger": 18
+  },
+  "guarded": {
+    "stable": 9,
+    "comparisons": 18,
+    "stronger": 18
+  }
+}

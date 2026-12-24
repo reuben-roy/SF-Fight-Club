@@ -111,6 +111,10 @@ test("a host plays the film, reviews an argument and survives a reload without a
   await button(page,"Return to verdict").click();
   await expect(board(page)).toContainText("5.95");
   await button(page,"Open scorecards").click();
+  await expect(page.getByRole("dialog")).toContainText("7 of 9");
+  await page.getByText(/How we tested the judges/).click();
+  await expect(page.getByRole("dialog")).toContainText("Some tests failed.");
+  await expect(page.getByRole("dialog")).toContainText("13 of 18");
   await expect(page.getByRole("dialog")).toContainText("12 excerpts");
   await expect(page.getByRole("dialog")).toContainText("1 of 3 kept excerpts");
   await page.locator(".fn-scouts summary").filter({hasText:"SB1"}).click();

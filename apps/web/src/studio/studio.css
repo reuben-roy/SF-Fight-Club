@@ -286,6 +286,7 @@
 .fn-scorebook details { padding-block: 12px; border-top: 1px solid #d6cec3; }
 .fn-scorebook details p { margin-top: 14px; font-weight: 450; }
 .fn-scouts summary small { display: block; margin-top: 4px; }
+.fn-reliability summary { font-weight: 700; }
 .fn-scouts details > div { display: grid; gap: 14px; }
 .fn-scouts a { text-decoration: underline; }
 .fn-scouts .fn-argument { font-size: 14px; }

@@ -6,12 +6,13 @@
   "scripts": {
     "studio": "pnpm --filter @sf-fight-club/web dev --host 127.0.0.1 --open /studio",
     "build": "pnpm -r --if-present build",
-    "test": "pnpm -r --if-present test",
+    "test": "pnpm -r --if-present test && pnpm eval:check",
     "generate:schemas": "pnpm --filter @sf-fight-club/schemas generate",
     "intake": "pnpm --filter @sf-fight-club/intake intake",
     "eval": "pnpm --filter @sf-fight-club/orchestrator exec tsx scripts/evaluate.ts",
     "eval:live": "pnpm eval --live",
     "eval:packets": "pnpm --filter @sf-fight-club/orchestrator exec tsx scripts/evaluate-packets.ts",
+    "eval:check": "pnpm eval --check-summary && pnpm eval:retest --check-summary && pnpm eval:packets",
     "eval:retest": "pnpm eval --retest"
   }
 }
