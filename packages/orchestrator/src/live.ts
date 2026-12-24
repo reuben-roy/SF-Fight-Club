@@ -186,7 +186,7 @@ interface LiveCtx {
 }
 
 export function liveBuildHash(build: FighterBuild, tools: boolean) {
-  return buildHash({ ...build, engineVersion: build.engineVersion + (tools ? "/receipts-1" : "/dossier-1") });
+  return buildHash({ ...build, engineVersion: build.engineVersion + (tools ? "/receipts-2" : "/dossier-2") });
 }
 
 const defaultSleep: SleepFn = (ms) =>
@@ -842,6 +842,26 @@ async function ensureClosing(ctx: LiveCtx, slot: Slot): Promise<Volley> {
   });
 }
 
+const substantiveVolley = volleyModelOutputSchema.superRefine(({ shots }, context) => {
+  for (const [index, shot] of shots.entries()) {
+    for (const field of ["claim", "headline"] as const) {
+      const content = shot[field].trim();
+      if (!content || /^(?:placeholder|unused|none|null|tbd|n\/?a|[.·…-]+)[.!]?$/i.test(content)) {
+        context.addIssue({ code: "custom", path: ["shots", index, field], message:
+          "Write a real headline and a complete argument for every shot. Include the evidence and its limits in the claim." });
+      }
+    }
+  }
+});
+
+function argumentSchema(schema: JsonSchema): JsonSchema {
+  return JSON.parse(JSON.stringify(schema, (key, value) => {
+    if (key === "claim") return { ...value, minLength: 12, description: "The actual argument in 1 or 2 complete sentences. Aim for 25 to 35 words." };
+    if (key === "headline") return { ...value, minLength: 1 };
+    return value;
+  }));
+}
+
 async function createVolley(
   ctx: LiveCtx,
   spec: {
@@ -879,8 +899,8 @@ async function createVolley(
     role: "fighter",
     temperature: ctx.input.build.params.fighterTemperature,
     schemaName: "Volley",
-    jsonSchema: ctx.schemas["volley.json"],
-    schema: volleyModelOutputSchema,
+    jsonSchema: argumentSchema(ctx.schemas["volley.json"]),
+    schema: substantiveVolley,
     volley: true,
     build: (attempt) => {
       const packet = volleyRequest(ctx, spec, attempt);

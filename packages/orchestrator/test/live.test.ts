@@ -205,6 +205,26 @@ function createTapeMockFetch(tape: FixtureTape): {
 }
 
 describe("live OpenCode Go structured-output match runner", () => {
+  it.each(["", "   ", "placeholder", "unused"])("retries a hollow fighter claim (%j) before judging it", async (claim) => {
+    const { transport } = createTapeMockFetch(permitVsFogcastTape());
+    const input = matchInput({ build: PINNED_BUILD });
+    const key = stepKey.volley(1, 1, "A");
+    const run = await runLiveMatch({
+      matchId: input.matchId, matchSeed: input.matchSeed, status: "locked", at: AT,
+      build: PINNED_BUILD, rubric: rubric(), fighters: input.fighters, dossierEvidence: dossierEvidence(),
+      sleep: NOOP_SLEEP, transport: { call: async (request) => {
+        if (request.stepKey === key && request.attempt === 1) {
+          return { kind: "output" as const, output: { shots: [{ type: "pitch", criterion: "problem",
+            headline: "An impressive slogan", claim, estimate: true, evidence: [] }] },
+            latencyMs: 1, tokensIn: 1, tokensOut: 1, costUsd: 0 };
+        }
+        return transport.call(request);
+      } },
+    });
+    expect(run.calls.filter((call) => call.stepKey === key).map((call) => call.ok)).toEqual([false, true]);
+    expect(JSON.stringify(run.events)).not.toContain("An impressive slogan");
+  });
+
   it("runs a full end-to-end sealed match over mocked OpenCode Go HTTP, enforces blind judges, and feeds buildShowCut", async () => {
     const tape = permitVsFogcastTape();
     const { recorded, transport } = createTapeMockFetch(tape);

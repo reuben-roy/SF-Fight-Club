@@ -91,7 +91,7 @@ function applyVolleyWordCap(shots: readonly Shot[], cap: number): { shots: Shot[
     const headline = truncateAtCap(shot.headline, Math.min(wordCount(shot.headline), remain));
     remain -= wordCount(headline.text);
     const claim = truncateAtCap(shot.claim, Math.max(0, remain));
-    if (wordCount(headline.text) + wordCount(claim.text) === 0) break;
+    if (!headline.text || !claim.text || (claim.truncated && wordCount(claim.text) < 5)) break;
     kept.push({ ...shot, headline: headline.text, claim: claim.text });
     break;
   }
