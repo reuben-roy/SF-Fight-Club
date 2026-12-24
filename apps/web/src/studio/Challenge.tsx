@@ -20,9 +20,9 @@ export function Discussion({ episode, row }: { episode: Episode; row: CallCompar
   </div>;
 }
 
-export function DiscussionDesk({ episode, rows, selected, select, test }: {
+export function DiscussionDesk({ episode, rows, selected, select, test, review }: {
   episode: Episode; rows: CallComparison[]; selected: CallComparison;
-  select: (row?: CallComparison) => void; test: (id: CriterionId) => void;
+  select: (row?: CallComparison) => void; test: (id: CriterionId) => void; review: (id: CriterionId) => void;
 }) {
   const passed = rows.reduce((sum,row) => sum + row.matched,0);
   const total = rows.reduce((sum,row) => sum + row.total,0);
@@ -35,6 +35,7 @@ export function DiscussionDesk({ episode, rows, selected, select, test }: {
       </button>
     ))}</div>
     <p>{selected.AB !== selected.BA ? "The judge’s two passes differ. " : ""}What evidence would settle this?</p>
+    <button className="fn-text" onClick={() => review(selected.criterion)}>Review the evidence for {criteria[selected.criterion].toLowerCase()} →</button>
     {episode.record.thresholds && <button className="fn-dark" onClick={() => test(selected.criterion)}>
       Call {criteria[selected.criterion].toLowerCase()} even
     </button>}

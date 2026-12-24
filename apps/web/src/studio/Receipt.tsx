@@ -1,6 +1,8 @@
 import type { FilmShot } from "../data/demo-bundle.js";
+import type { CriterionId } from "@sf-fight-club/schemas";
 import { useState } from "react";
-import { coverage, needsReview, traceResearch } from "./audit.js";
+import { caseFile, coverage, needsReview, traceResearch } from "./audit.js";
+import { rubricQuestions } from "./ballots.js";
 import { criteria, corner, score, type Episode } from "./format.js";
 import { Reliability } from "./Reliability.js";
 
@@ -67,10 +69,67 @@ function ScoutLog({ episode, inspect }: { episode: Episode; inspect: Inspect }) 
   </section>;
 }
 
-export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: Inspect }) {
+function CaseFile({ episode, criterion, inspect }: { episode: Episode; criterion: CriterionId; inspect: Inspect }) {
+  const { names, record } = episode;
+  const { sides, tagged } = caseFile(record, criterion);
+  const marks = record.film.rounds.flatMap((round) => round.criteria).find((c) => c.criterion === criterion)!;
+  return <>
+    <h2>{criteria[criterion]} · {marks.weight}%</h2>
+    <b>{rubricQuestions[criterion]}</b>
+    <div className="fn-case">
+      {sides.map(({ side, shots, pages, supported, fragments },i) => <section key={side}>
+        <h3>{names[i]} · {score(marks.scores[side].final)} / 10</h3>
+        {shots.length ? <>
+          <small>{supported} of {shots.length} arguments have full support from at least one excerpt.
+            {" "}Cited pages · {pages}{fragments ? "　/　Fragments · " + fragments : ""}</small>
+          {shots.map((shot) => <button key={shot.id} className="fn-argument" onClick={() => inspect(shot.id)}>
+            <span className="fn-over">{shot.id} / {record.research?.fragments.includes(shot.id) ? "Fragment" :
+              needsReview(shot) ? "Check first" : "Source support"}</span>
+            {shot.headline} ↗
+          </button>)}
+        </> : <p>No argument from this fighter was tagged for this criterion.</p>}
+      </section>)}
+    </div>
+    <small>Tags come from the fighters. Judges could also use the briefs and the rest of the debate.
+      {tagged > 0 && " The support count excludes fragments and disputed citations. Multiple pages may have the same author."}</small>
+    <h3>How the judge scored each order</h3>
+    <Passes episode={episode} criterion={criterion}/>
+  </>;
+}
+
+function Passes({ episode, criterion }: { episode: Episode; criterion: CriterionId }) {
+  const { record,names } = episode;
+  const item = record.film.rounds.flatMap((r) => r.criteria).find((row) => row.criterion === criterion)!;
+  return (["AB","BA"] as const).map((order) => {
+    const note = record.notes.find((n) => n.criterion === criterion && n.order === order);
+    return <div key={order} className="fn-pass">
+      <b>{names[order === "AB" ? 0 : 1]} first　/　{names[0]} {item.scores.A[order]} · {names[1]} {item.scores.B[order]}</b>
+      {note && <>
+        {note.comparison ? <p>{note.comparison}</p> :
+          <small>Comparison summary missing. Both original score explanations are available.</small>}
+        <details open={!note.comparison}>
+          <summary>Score explanations and caps</summary>
+          {(["A","B"] as const).map((side,i) => <div key={side} className="fn-side-note">
+            <b>{names[i]} · {note[side].score} / 10</b>
+            <p>{note[side].rationale}</p>
+            {note[side].caps.map((cap) => <small key={cap.id}>Cap · {cap.maxScore} / 10　{cap.when}</small>)}
+          </div>)}
+        </details>
+      </>}
+    </div>;
+  });
+}
+
+export function ScoreBook({ episode, inspect, focus, select }: {
+  episode: Episode; inspect: Inspect; focus?: CriterionId; select: (criterion?: CriterionId) => void;
+}) {
   const { record, names } = episode;
   const { research, resolution } = record;
   const [filter, choose] = useState("All");
+  if (focus) return <div className="fn-scorebook">
+    <button className="fn-text" onClick={() => select()}>← All scorecards</button>
+    <CaseFile episode={episode} criterion={focus} inspect={inspect}/>
+  </div>;
   const groups: Record<string, FilmShot[]> = {
     All: record.film.shots,
     "Check first": record.film.shots.filter(needsReview),
@@ -101,10 +160,8 @@ export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: Ins
           <span>{criteria[item.criterion]} · {item.weight}% {item.unstable ? "△" : ""} <small>＋</small></span>
           <b>{score(item.scores.A.final)}</b><b>{score(item.scores.B.final)}</b>
         </div></summary>
-        {(["AB", "BA"] as const).map((order) => {
-          const note = record.notes.find((n) => n.criterion === item.criterion && n.order === order);
-          return <p key={order}><b>{names[order === "AB" ? 0 : 1]} first · {item.scores.A[order]} / {item.scores.B[order]}</b> {note?.comparison}</p>;
-        })}
+        <Passes episode={episode} criterion={item.criterion}/>
+        <button className="fn-text" onClick={() => select(item.criterion)}>Review the evidence for {criteria[item.criterion].toLowerCase()} →</button>
       </details>)}
     </section>)}
     {resolution.tiebreak?.map((row) => <p key={row.strategy}>Tiebreak · {row.strategy.replaceAll("_"," ")} · {row.result}</p>)}

@@ -1765,92 +1765,308 @@
     {
       "order": "AB",
       "criterion": "problem",
-      "comparison": "Both name a real sufferer, but Pryzmera's pain is documented by the founder's own account of CAD PDFs rendering at a few frames per second (SA1), while ArchLang's hours-per-revision and invalid-AI-geometry claims are unsupported estimates. Pryzmera's pain is narrower (viewing, not drafting) but more concretely evidenced."
+      "comparison": "Both name a real sufferer, but Pryzmera's pain is documented by the founder's own account of CAD PDFs rendering at a few frames per second (SA1), while ArchLang's hours-per-revision and invalid-AI-geometry claims are unsupported estimates. Pryzmera's pain is narrower (viewing, not drafting) but more concretely evidenced.",
+      "A": {
+        "rationale": "Deterministic recompile is a genuine workflow gain (E_archlang_1), but no evidence of a named buyer, budget, or active search; the launch thread only shows code-compliance questions. Recurring pain is plausible but unproven.",
+        "score": 4,
+        "caps": []
+      },
+      "B": {
+        "rationale": "SA1 documents a specific CAD worker blocked by multi-million-vector PDFs at a few fps, and the founder spent five years on it. Pain is real and recurring but narrow (viewing only) and vendor benchmarks are unverified.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "market",
-      "comparison": "Neither side sizes the market. Pryzmera at least has a per-seat perpetual license and a definable Windows CAD/engineering buyer pool; ArchLang is a free MIT compiler with no stated revenue path, so its reachable market is unquantifiable."
+      "comparison": "Neither side sizes the market. Pryzmera at least has a per-seat perpetual license and a definable Windows CAD/engineering buyer pool; ArchLang is a free MIT compiler with no stated revenue path, so its reachable market is unquantifiable.",
+      "A": {
+        "rationale": "No bottom-up sizing at all; MIT open-source compiler with no pricing or buyer count. Adjacent AEC/CAD tooling is large, but nothing here shows a serviceable market.",
+        "score": 3,
+        "caps": [
+          {
+            "id": "top_down_only",
+            "when": "Sizing is top-down only (\"1% of a $50B market\")",
+            "maxScore": 5
+          }
+        ]
+      },
+      "B": {
+        "rationale": "Per-seat perpetual licenses (E_pryzmera_3) give a bottom-up unit, but no seat counts, firm counts, or growth data. Windows-only CAD PDF niche is plausibly $50M-$500M, flat.",
+        "score": 4,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      }
     },
     {
       "order": "AB",
       "criterion": "wtp",
-      "comparison": "Pryzmera has a stated payer, a published price, and a trial-to-perpetual funnel, though $60 pushback (E_pryzmera_1) signals price sensitivity. ArchLang is MIT-free with only a hypothetical hosted/MCP layer and no evidence anyone pays."
+      "comparison": "Pryzmera has a stated payer, a published price, and a trial-to-perpetual funnel, though $60 pushback (E_pryzmera_1) signals price sensitivity. ArchLang is MIT-free with only a hypothetical hosted/MCP layer and no evidence anyone pays.",
+      "A": {
+        "rationale": "Compiler is free and MIT (E_archlang_3); the proposed payer (AI-CAD tool builders, studios) is not the user and no plan to reach or charge them is evidenced. Monetization is a hypothesis.",
+        "score": 3,
+        "caps": [
+          {
+            "id": "payer_unreached",
+            "when": "The payer is not the user and there is no plan to reach the payer",
+            "maxScore": 5
+          }
+        ]
+      },
+      "B": {
+        "rationale": "Clear payer (engineers/enterprise teams), published Individual and per-seat Team perpetual pricing (E_pryzmera_3), 30-day trial. Software margins are high, but $60 pushback and no conversion data leave LTV/CAC unproven.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "problem",
-      "comparison": "Pryzmera names a concrete sufferer (CAD engineers opening multi-million-vector PDFs) with a recurring, workday-blocking stutter and a five-year build history (SA1, E_pryzmera_1). ArchLang's pain is real but softer: manual GUI redrawing and invalid AI geometry, with no evidence of budget or active search, and the launch thread only shows code-compliance questions (E_archlang_1)."
+      "comparison": "Pryzmera names a concrete sufferer (CAD engineers opening multi-million-vector PDFs) with a recurring, workday-blocking stutter and a five-year build history (SA1, E_pryzmera_1). ArchLang's pain is real but softer: manual GUI redrawing and invalid AI geometry, with no evidence of budget or active search, and the launch thread only shows code-compliance questions (E_archlang_1).",
+      "A": {
+        "rationale": "The persona (remodelers, small studios, AI CAD tool builders) is definable and the determinism claim is supported (E_archlang_1), but the pain is a workflow convenience with no evidence of frequency, cost, or anyone searching for a fix. Code-compliance questions show interest, not urgency.",
+        "score": 4,
+        "caps": []
+      },
+      "B": {
+        "rationale": "SA1 gives a named persona and a specific recurring failure (CAD PDFs at a few frames per second), and E_pryzmera_1 documents a five-year build aimed at exactly that. Vendor speed claims (E_pryzmera_2) are first-party, and there is no evidence of paid customers or budget, so this sits at the top of the recurring-pain band rather than hair-on-fire.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "market",
-      "comparison": "Neither fighter sized the market. Pryzmera has a per-seat perpetual license and a plausible niche of Windows CAD seats; ArchLang is MIT-licensed with no revenue mechanism at all, so its reachable market is unquantified."
+      "comparison": "Neither fighter sized the market. Pryzmera has a per-seat perpetual license and a plausible niche of Windows CAD seats; ArchLang is MIT-licensed with no revenue mechanism at all, so its reachable market is unquantified.",
+      "A": {
+        "rationale": "No market numbers at all. The compiler is MIT and free (E_archlang_3), so the reachable paid market depends entirely on an unproven hosted/MCP layer. The addressable base (architects, remodelers, AI CAD builders) is real but unsized and monetization-free.",
+        "score": 3,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      },
+      "B": {
+        "rationale": "E_pryzmera_3 supports Individual and per-seat Team perpetual licenses, giving a bottom-up unit (seats x price) for a definable Windows CAD/AEC niche. No seat counts, firm counts, or growth figures appear anywhere, so the sizing is loose and the cap applies. Niche, flat, unquantified.",
+        "score": 4,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      }
     },
     {
       "order": "BA",
       "criterion": "wtp",
-      "comparison": "Pryzmera has a stated payer, a stated price, and a pricing analog (perpetual desktop CAD/PDF licenses). ArchLang gives the product away under MIT and its payer is a hypothesis with no evidence anyone pays."
+      "comparison": "Pryzmera has a stated payer, a stated price, and a pricing analog (perpetual desktop CAD/PDF licenses). ArchLang gives the product away under MIT and its payer is a hypothesis with no evidence anyone pays.",
+      "A": {
+        "rationale": "The compiler is MIT and free (E_archlang_3); the only monetization is a hypothesized hosted compile, MCP, and team-seat layer with zero evidence of a payer. The user (architect/remodeler) and the payer (tool builder or studio) are not clearly the same, and no plan to reach a payer is shown.",
+        "score": 2,
+        "caps": []
+      },
+      "B": {
+        "rationale": "E_pryzmera_3 documents Individual and per-seat Team perpetual licenses with a 30-day trial, and E_pryzmera_1 shows $60 pricing pushback — a real price signal, though negative. Payer is the same engineer who uses it, so no payer-reach problem. Software margins are plausible; no CAC or LTV data, and pushback suggests price sensitivity.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "differentiation",
-      "comparison": "ArchLang's determinism is a real workflow gain over GUI CAD and raw LLM SVG, but the evidence shows only a launch thread and compliance questions, not a buyer choosing it. Pryzmera's vendor-claimed 10x open and >1000x render on CAD PDFs is a sharper, more measurable edge over Acrobat/Bluebeam, though still first-party and unverified."
+      "comparison": "ArchLang's determinism is a real workflow gain over GUI CAD and raw LLM SVG, but the evidence shows only a launch thread and compliance questions, not a buyer choosing it. Pryzmera's vendor-claimed 10x open and >1000x render on CAD PDFs is a sharper, more measurable edge over Acrobat/Bluebeam, though still first-party and unverified.",
+      "A": {
+        "rationale": "Deterministic byte-identical SVG/DXF/PDF and geometric validation are genuinely different from GUI CAD and raw LLM output (E_archlang_1, E_archlang_3). But the only market reaction shown is code-compliance questions, and no named buyer or comparison data exists. Meaningfully better on one dimension, not proven 10x.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Targets a real, recurring pain — CAD PDFs with millions of vector paths at a few fps (SA1) — with a claimed 10x open and >1000x render (E_pryzmera_2). That is a large edge on a dimension engineers care about, but the numbers are vendor benchmarks and the incumbent set (Acrobat, Bluebeam) is strong.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "moat",
-      "comparison": "ArchLang's MIT compiler is forkable; its only plausible moat is format adoption plus MCP/agent integration, which has no installed base yet. Pryzmera's five-year custom tessellation pipeline is hard to clone quickly, but it is a feature moat, not a compounding data or network moat."
+      "comparison": "ArchLang's MIT compiler is forkable; its only plausible moat is format adoption plus MCP/agent integration, which has no installed base yet. Pryzmera's five-year custom tessellation pipeline is hard to clone quickly, but it is a feature moat, not a compounding data or network moat.",
+      "A": {
+        "rationale": "MIT-licensed compiler, CLI, playground, MCP server and ChatGPT app (E_archlang_3) mean anyone can fork it. The format-plus-MCP lock-in is a hypothesis with no adoption evidence; a solo maintainer and no installed base of tool builders. Thin wrapper on open code with no data or workflow lock-in yet.",
+        "score": 3,
+        "caps": [
+          {
+            "id": "thin_wrapper",
+            "when": "A thin wrapper on someone else's model with no data or workflow lock-in",
+            "maxScore": 4
+          }
+        ]
+      },
+      "B": {
+        "rationale": "Five years and three iterations of custom parallel tessellation and GPU rendering (SA1, E_pryzmera_1) is real hard tech a copycat cannot ship in a weekend. But the author himself notes the renderer is a 10-line shader without the tessellation pipeline (SA4), and there is no data or network effect compounding — a head-start moat.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "timing",
-      "comparison": "ArchLang's why-now rests on AI agents drafting layouts, an enabler everyone has access to, with no datable window. Pryzmera's why-now is essentially absent: the pain existed in 2021 and the product took five years to build, so nothing recent opened a window."
+      "comparison": "ArchLang's why-now rests on AI agents drafting layouts, an enabler everyone has access to, with no datable window. Pryzmera's why-now is essentially absent: the pain existed in 2021 and the product took five years to build, so nothing recent opened a window.",
+      "A": {
+        "rationale": "The pitch cites AI agents drafting spatial layouts as the enabling change, but that is a shared capability with no specific cost curve, regulation or behavior shift, and no sign the market is moving now. A real enabling change everyone has access to.",
+        "score": 4,
+        "caps": []
+      },
+      "B": {
+        "rationale": "The launch story dates the pain to 2021 (SA1) and the build to five years and three iterations; nothing in the evidence identifies a recent change that makes this possible or necessary now. The product could have shipped in 2010 in principle — no timing argument at all.",
+        "score": 2,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "differentiation",
-      "comparison": "Pryzmera claims a large speed edge on a narrow, painful segment (huge CAD PDFs) but the numbers are vendor benchmarks and incumbents (Acrobat, Bluebeam, PDF-XChange) already serve the space. ArchLang's determinism is a genuine workflow difference for versioning plans, but the comparison set (GUI CAD, raw LLM SVG) and buyer demand are unproven. Both are incremental-to-meaningful; neither shows a 10x edge with evidence."
+      "comparison": "Pryzmera claims a large speed edge on a narrow, painful segment (huge CAD PDFs) but the numbers are vendor benchmarks and incumbents (Acrobat, Bluebeam, PDF-XChange) already serve the space. ArchLang's determinism is a genuine workflow difference for versioning plans, but the comparison set (GUI CAD, raw LLM SVG) and buyer demand are unproven. Both are incremental-to-meaningful; neither shows a 10x edge with evidence.",
+      "A": {
+        "rationale": "Deterministic byte-identical compile (E_archlang_1) is a real difference versus GUI redraws and raw LLM SVG, and the MCP/ChatGPT integration targets an emerging workflow. But no evidence a named buyer chooses it over today's tools, and the launch thread shows compliance questions, not demand. Meaningful on one dimension, unproven.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Speed on multi-million-vector CAD PDFs is a real dimension customers care about, and the launch story (SA1) confirms the target pain. But 10x/>1000x are first-party claims (E_pryzmera_2), not independent benchmarks, and strong incumbents already exist. Meaningful on one dimension, not clearly 10x better than what engineers do today.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "moat",
-      "comparison": "Pryzmera's custom tessellation pipeline is genuine hard tech built over five years, but it is a feature a well-funded viewer vendor could replicate. ArchLang is MIT-licensed, so the compiler itself is forkable; any moat would have to come from format adoption and MCP integration, which has no installed base yet. Both are head-start moats at best."
+      "comparison": "Pryzmera's custom tessellation pipeline is genuine hard tech built over five years, but it is a feature a well-funded viewer vendor could replicate. ArchLang is MIT-licensed, so the compiler itself is forkable; any moat would have to come from format adoption and MCP integration, which has no installed base yet. Both are head-start moats at best.",
+      "A": {
+        "rationale": "MIT license (E_archlang_3) means anyone can fork the compiler; the only plausible moat is format adoption plus MCP/agent integration, and the dossier shows a solo maintainer with a playground and ChatGPT app, no installed base. Head start only.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Five years and three iterations of custom parallel tessellation (E_pryzmera_1, SA2) is not a weekend clone, and the author notes the renderer is worthless without the tessellation pipeline (SA4). But it is engineering head start, not a compounding data or network moat; a funded incumbent could build a comparable pipeline.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "timing",
-      "comparison": "Pryzmera's why-now is essentially absent: the problem existed in 2021 and the build took five years, with no recent enabling shift cited. ArchLang leans on the current AI-agent drafting wave, which is a real enabling change but one every competitor has access to. ArchLang has the stronger timing story, though still shared and unproven."
+      "comparison": "Pryzmera's why-now is essentially absent: the problem existed in 2021 and the build took five years, with no recent enabling shift cited. ArchLang leans on the current AI-agent drafting wave, which is a real enabling change but one every competitor has access to. ArchLang has the stronger timing story, though still shared and unproven.",
+      "A": {
+        "rationale": "AI agents drafting spatial layouts from text briefs is a real recent capability shift, and a deterministic compiler is the missing piece for agents to emit valid geometry (E_archlang_1, E_archlang_3). But the enabler is available to everyone, and no visible window or market movement is documented.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "The launch story dates the problem to 2021 (SA1) and the build to five years; no cost curve, regulation, or platform shift is cited as making this newly possible. The GPU tessellation approach could have been built years ago. No real why-now.",
+        "score": 3,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "gtm",
-      "comparison": "Both have a live product and a cheap self-serve entry point, but neither has a named paying customer or a channel to the first 1,000. ArchLang's free MIT compiler plus MCP/ChatGPT app reaches AI tool builders cheaply, yet no payer is identified and the launch thread only shows compliance questions. Pryzmera has a concrete persona (Windows CAD engineers), a 30-day trial and per-seat pricing, but the only visible reaction is $60 price pushback and no purchase evidence."
+      "comparison": "Both have a live product and a cheap self-serve entry point, but neither has a named paying customer or a channel to the first 1,000. ArchLang's free MIT compiler plus MCP/ChatGPT app reaches AI tool builders cheaply, yet no payer is identified and the launch thread only shows compliance questions. Pryzmera has a concrete persona (Windows CAD engineers), a 30-day trial and per-seat pricing, but the only visible reaction is $60 price pushback and no purchase evidence.",
+      "A": {
+        "rationale": "Playground, CLI, MCP server and ChatGPT app are documented (E_archlang_2, E_archlang_3), giving a zero-install, low-CAC reach into AI tool builders. But the payer is a hypothesis: MIT code is free, and the launch thread shows compliance questions, not a purchase path (E_archlang_1). A plausible channel with an unnamed buyer lands mid-range.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "A specific segment (Windows CAD/engineering teams) with a 30-day trial and perpetual per-seat licenses (E_pryzmera_2, E_pryzmera_3) is a plausible self-serve path. But the only channel evidence is a Show HN thread with $60 pricing pushback (E_pryzmera_1); no named first customers, no repeat-purchase or retention data. Channel is named but unproven.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "feasibility",
-      "comparison": "Both v1s already exist, so neither faces a build-from-scratch risk. ArchLang's remaining risk is distribution and the compliance/permit boundary, which it sidesteps by targeting pre-permit drafting. Pryzmera's remaining risk is maintaining a five-year custom GPU tessellation pipeline across PDF and driver changes, with MuPDF pixel-diff regression tests as a named mitigation."
+      "comparison": "Both v1s already exist, so neither faces a build-from-scratch risk. ArchLang's remaining risk is distribution and the compliance/permit boundary, which it sidesteps by targeting pre-permit drafting. Pryzmera's remaining risk is maintaining a five-year custom GPU tessellation pipeline across PDF and driver changes, with MuPDF pixel-diff regression tests as a named mitigation.",
+      "A": {
+        "rationale": "v1.70.0 is shipped with CLI, JS library, MCP server and ChatGPT app (E_archlang_3) plus a live playground (E_archlang_2), so the six-month build question is largely moot. Real risks are the compliance boundary (commenters asked about US code compliance, E_archlang_1) and a solo maintainer; the pre-permit persona mitigates the first. No unproven science or regulatory showstopper.",
+        "score": 7,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Shipped after five years and three iterations (SA1), with a fully custom tessellation and GPU pipeline (SA2) and MuPDF pixel-diff regression tests as a named guard (E_pryzmera_1). Build risk is low; the live risk is maintenance of a bespoke pipeline across PDF and driver changes, which is real but mitigated. Windows-only scope limits surface area.",
+        "score": 7,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "scale",
-      "comparison": "ArchLang is a free MIT compiler whose monetizable layer (hosted compile, MCP integration, seats) is unproven; the format-plus-agent-integration path could compound if AI drafting tools standardize on it, but there is no installed base. Pryzmera is a single-purpose Windows viewer sold as perpetual seats; expansion into gigapixel image viewing for the same buyers is plausible but thin, and CAD/PDF vendors are plausible acquirers."
+      "comparison": "ArchLang is a free MIT compiler whose monetizable layer (hosted compile, MCP integration, seats) is unproven; the format-plus-agent-integration path could compound if AI drafting tools standardize on it, but there is no installed base. Pryzmera is a single-purpose Windows viewer sold as perpetual seats; expansion into gigapixel image viewing for the same buyers is plausible but thin, and CAD/PDF vendors are plausible acquirers.",
+      "A": {
+        "rationale": "A deterministic plan format that AI agents must target is a credible platform wedge with several expansion paths (hosted compile, MCP seats, tool-builder licensing). But the compiler is MIT and free (E_archlang_3), no payer is identified, and a format moat requires adoption that is not evidenced. A path to $100M ARR is conceivable but unproven.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Perpetual per-seat licenses (E_pryzmera_3) on a Windows-only viewer cap growth to seat count; the same engine handles billion-pixel images (E_pryzmera_2), giving one adjacent expansion, and CAD/PDF vendors are plausible acquirers. Hard to see past a niche $10M+ ARR without a platform story.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "gtm",
-      "comparison": "Pryzmera has a named, cheap, self-serve channel (Show HN/CAD communities, 30-day trial, perpetual seat) with a short cycle, but no purchase evidence and visible $60 pushback. ArchLang has free reach (playground, MCP, ChatGPT app) but no named paying channel or buyer; the launch thread surfaced compliance questions, not demand."
+      "comparison": "Pryzmera has a named, cheap, self-serve channel (Show HN/CAD communities, 30-day trial, perpetual seat) with a short cycle, but no purchase evidence and visible $60 pushback. ArchLang has free reach (playground, MCP, ChatGPT app) but no named paying channel or buyer; the launch thread surfaced compliance questions, not demand.",
+      "A": {
+        "rationale": "Free playground, CLI, MCP server and ChatGPT app are real distribution surfaces (E_archlang_2, E_archlang_3), but no paying buyer or channel is named; the launch thread shows code-compliance questions (E_archlang_1). The AI-tool-builder buyer is an inference, not evidence.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Show HN engagement plus a 30-day trial and perpetual per-seat pricing give a plausible self-serve path to the first ten seats (E_pryzmera_1, E_pryzmera_2, E_pryzmera_3). Engagement is not a purchase and the $60 pushback is real, so the first-1,000 path is unproven.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "feasibility",
-      "comparison": "Both are shipped, so build risk is low for each. ArchLang's compiler is deterministic and MIT with no regulatory exposure, but it is a solo-maintainer project. Pryzmera's custom GPU tessellator is a five-year, three-rewrite maintenance liability with pixel-diff regression tests as the named mitigation."
+      "comparison": "Both are shipped, so build risk is low for each. ArchLang's compiler is deterministic and MIT with no regulatory exposure, but it is a solo-maintainer project. Pryzmera's custom GPU tessellator is a five-year, three-rewrite maintenance liability with pixel-diff regression tests as the named mitigation.",
+      "A": {
+        "rationale": "v1.70.0 is shipped with CLI, JS library, MCP server, ChatGPT app and a live playground (E_archlang_3, E_archlang_2); deterministic output and no regulatory exposure. Main risk is solo-maintainer sustainability and MIT forking, not buildability.",
+        "score": 7,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Already shipped over five years and three iterations (E_pryzmera_1, SA1), so v1 exists. The residual risk is maintaining a custom tessellation/GPU pipeline across PDF and driver changes (SA2, SA4), mitigated by MuPDF pixel-diff regression tests (E_pryzmera_1).",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "scale",
-      "comparison": "Pryzmera is a single-purpose Windows viewer sold as perpetual seats; the only expansion shown is billion-pixel image viewing for the same buyers, and acquirers are speculative. ArchLang's format-plus-MCP layer could sit under many AI drafting tools, but it is MIT and has no adoption evidence."
+      "comparison": "Pryzmera is a single-purpose Windows viewer sold as perpetual seats; the only expansion shown is billion-pixel image viewing for the same buyers, and acquirers are speculative. ArchLang's format-plus-MCP layer could sit under many AI drafting tools, but it is MIT and has no adoption evidence.",
+      "A": {
+        "rationale": "A deterministic format plus MCP/ChatGPT integration (E_archlang_3) could become the target layer for many AI drafting tools, a plausible platform path. But MIT licensing, no adoption data and no monetization evidence keep this a hypothesis.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Perpetual per-seat licenses (E_pryzmera_3) and a Windows-only viewer cap expansion; the billion-pixel image viewer (E_pryzmera_2) is a narrow adjacent market. A path to $100M ARR is not shown; acquirer talk is inference.",
+        "score": 4,
+        "caps": []
+      }
     }
   ],
   "research": {

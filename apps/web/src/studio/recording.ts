@@ -2,6 +2,12 @@ import { matchResolutionSchema } from "@sf-fight-club/schemas";
 import { z } from "zod";
 import { filmDataSchema } from "../data/demo-bundle.js";
 
+const decision = z.strictObject({
+  rationale: z.string().trim().min(1),
+  score: z.number().int().min(0).max(10),
+  caps: z.array(z.strictObject({ id:z.string(),when:z.string(),maxScore:z.number() })),
+});
+
 export const recording = z.strictObject({
   matchId: z.string().min(1),
   status: z.literal("complete"),
@@ -12,7 +18,8 @@ export const recording = z.strictObject({
   thresholds: z.object({ drawMargin: z.number().positive(), koMargin: z.number().positive() }).optional(),
   date: z.iso.datetime().nullable(),
   notes: z.array(z.strictObject({
-    order: z.enum(["AB", "BA"]), criterion: z.string(), comparison: z.string(),
+    order: z.enum(["AB", "BA"]), criterion: z.string(), comparison: z.string().trim().min(1).optional(),
+    A: decision, B: decision,
   })),
   research: z.object({
     fragments: z.array(z.string()),

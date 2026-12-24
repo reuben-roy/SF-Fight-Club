@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { CriterionId } from "@sf-fight-club/schemas";
 import { z } from "zod";
 import { HostCamera } from "../arena/HostDesk.js";
 import { castOf } from "../data/hn-tournament.js";
@@ -61,6 +62,7 @@ export default function Studio() {
   const [receipt, inspect] = useState("");
   const [citation, focusCitation] = useState<string>();
   const [fromScores, fromBook] = useState(false);
+  const [focus, focusOn] = useState<CriterionId>();
   const [answer, project] = useState<Picture["answer"]>();
   const [even, callEven] = useState<Picture["even"]>();
   const [discussion, discuss] = useState<Picture["discussion"]>();
@@ -351,6 +353,7 @@ export default function Studio() {
             <div className="fn-stub"><span className="fn-over">Host desk　/　{host}</span><span className="fn-perf" aria-hidden="true"/></div>
             {scene === "verdict" && even ? <Challenge episode={episode} even={even} change={callEven}/> :
               scene === "verdict" && discussion ? <DiscussionDesk episode={episode} rows={comparisons}
+                review={(id) => { focusOn(id); show("score"); }}
                 selected={discussion} select={discuss} test={(id) => { discuss(undefined); callEven([id]); }}/> :
               checking ? <CheckDesk review={checking} take={take} rate={rate} compare={compare} busy={busy}
               dismiss={() => save({ ...take, checkDismissed: true })}/> :
@@ -393,8 +396,8 @@ export default function Studio() {
         <SourceFile episode={episode} shot={shot} sealed={sealed} selected={chosen} select={focusCitation}
           revealed={here >= stepOf("verdict")}/>
       </Pop>}
-      {dialog === "score" && take && here >= stepOf("verdict") && <Pop title="The scorecards" wide onClose={() => show(null)}>
-        <ScoreBook episode={episode} inspect={(id,source) => openReceipt(id,true,source)}/>
+      {dialog === "score" && take && here >= stepOf("verdict") && <Pop key={focus ?? "all"} title="The scorecards" wide onClose={() => { focusOn(undefined); show(null); }}>
+        <ScoreBook episode={episode} focus={focus} select={focusOn} inspect={(id,source) => openReceipt(id,true,source)}/>
       </Pop>}
     </div>
   </main>;

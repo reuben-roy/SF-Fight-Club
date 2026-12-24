@@ -1901,92 +1901,306 @@
     {
       "order": "AB",
       "criterion": "problem",
-      "comparison": "Both are real but bounded pains. Draftmux addresses occasional prose-polish friction with a free workaround (re-prompting); GoModel addresses recurring governance/security needs for platform teams, but the 'hair on fire' incident framing is unsupported by the evidence."
+      "comparison": "Both are real but bounded pains. Draftmux addresses occasional prose-polish friction with a free workaround (re-prompting); GoModel addresses recurring governance/security needs for platform teams, but the 'hair on fire' incident framing is unsupported by the evidence.",
+      "A": {
+        "rationale": "Named persona (engineers using Claude Code/Pi) and a real workflow gap (E_draftmux_2), but the cost is reviewer minutes, the workaround is free, and no active spending or search is shown. SB1/SB2 show the fork loses hooks/MCP context, weakening the fix. Occasional, low-stakes pain.",
+        "score": 4,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Platform teams routing multi-provider LLM traffic have a recurring need for spend control, budgets, and audit (E_gomodel_2), and gateway compromise is a genuine risk. But the LiteLLM breach/Portkey stoppage urgency is not in the evidence (E_gomodel_1 partial), and 145K pulls is not proof of production pain. Recurring pain for a definable group.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "market",
-      "comparison": "Draftmux's bottom-up math lands in the low hundreds of millions with free distribution; GoModel's reachable market is the LLM gateway/observability spend of platform teams, plausibly larger and growing, though neither side has sourced numbers."
+      "comparison": "Draftmux's bottom-up math lands in the low hundreds of millions with free distribution; GoModel's reachable market is the LLM gateway/observability spend of platform teams, plausibly larger and growing, though neither side has sourced numbers.",
+      "A": {
+        "rationale": "Estimate of ~10M CLI agent users x 20% x $10/mo gives ~$240M ceiling, and free OSS distribution shrinks the paid reachable market further (E_draftmux_3). Reasoning is followable but the user count is unsourced. Niche, flat.",
+        "score": 4,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      },
+      "B": {
+        "rationale": "Buyers are platform teams already paying for LLM gateways; 41 providers and LiteLLM migration path (E_gomodel_2) point to a growing multi-provider gateway market. No bottom-up sizing or price is given, so the number is loose, but the buyer set and growth direction are credible.",
+        "score": 5,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      }
     },
     {
       "order": "AB",
       "criterion": "wtp",
-      "comparison": "Draftmux names no payer and ships free. GoModel has a stated commercial tier sold to the same team that owns the gateway, but no price, no paying customer, and no conversion evidence."
+      "comparison": "Draftmux names no payer and ships free. GoModel has a stated commercial tier sold to the same team that owns the gateway, but no price, no paying customer, and no conversion evidence.",
+      "A": {
+        "rationale": "Open-source desktop app with no paid tier, no pricing analog, and no expansion revenue (E_draftmux_3). The payer would be the same engineer who already has a free terminal workaround. Willingness to pay is unproven.",
+        "score": 2,
+        "caps": []
+      },
+      "B": {
+        "rationale": "GoModel Pro is a per-company offline license with unlimited seats/requests (E_gomodel_3), sold to platform teams that hold LLM budgets — a clear payer with precedent spend. But price is unstated, no paying customer is named, and conversion from 145K pulls is unproven. Payer is reached via the same team that runs the gateway.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "problem",
-      "comparison": "GoModel addresses a recurring, budgeted infrastructure pain for platform teams (routing, spend control, audit, key security) with a real migration trigger; Draftmux addresses a bounded, occasional prose-polish annoyance with a free workaround. GoModel's urgency claims (breach, Portkey stoppage) are unsupported, but the underlying governance pain is credible and the 145K pulls show active evaluation."
+      "comparison": "GoModel addresses a recurring, budgeted infrastructure pain for platform teams (routing, spend control, audit, key security) with a real migration trigger; Draftmux addresses a bounded, occasional prose-polish annoyance with a free workaround. GoModel's urgency claims (breach, Portkey stoppage) are unsupported, but the underlying governance pain is credible and the 145K pulls show active evaluation.",
+      "A": {
+        "rationale": "Real but low-stakes friction: engineers re-prompt in the terminal to fix PR/Slack prose, costing reviewer minutes. No revenue, compliance, or budget owner; the fork also drops hooks/MCP context (SB2), degrading the fix. Fits the 3-4 anchor.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Named persona (platform/engineering teams running multi-provider LLM traffic), recurring pain (spend, budgets, audit, failover), and evidence of active search via 145K+ Docker pulls and LiteLLM migration (E_gomodel_1, E_gomodel_2). The 'breach of every key' and LiteLLM/Portkey incident framing is unsupported, so urgency is overstated, but the core governance problem is real and budgeted.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "market",
-      "comparison": "GoModel's reachable market is the paid Pro license sold to platform teams already spending on LLM infrastructure — a credible bottom-up path into the hundreds of millions to low billions, though no price or conversion data is shown. Draftmux's own estimate lands at ~$240M with free distribution, a niche ceiling."
+      "comparison": "GoModel's reachable market is the paid Pro license sold to platform teams already spending on LLM infrastructure — a credible bottom-up path into the hundreds of millions to low billions, though no price or conversion data is shown. Draftmux's own estimate lands at ~$240M with free distribution, a niche ceiling.",
+      "A": {
+        "rationale": "Own estimate: ~10M CLI agent users x 20% x $10/mo = ~$240M ceiling, with free OSS distribution shrinking the paid reachable market (E_draftmux_3). Reasoning is followable but the user count is unsourced; lands in the $50M-$500M niche band.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Bottom-up: platform teams with LLM budgets times a per-company license (E_gomodel_3), with 145K pulls as a top-of-funnel signal (E_gomodel_1). No price or conversion is given, so sizing is loose, but the buyer pool is large and growing with LLM adoption. Estimate-level support.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "wtp",
-      "comparison": "GoModel has a stated commercial tier with a clear payer (the same platform team that owns the gateway) and a plausible per-company license analog, though price and paying customers are unproven. Draftmux ships free with no named payer or pricing analog."
+      "comparison": "GoModel has a stated commercial tier with a clear payer (the same platform team that owns the gateway) and a plausible per-company license analog, though price and paying customers are unproven. Draftmux ships free with no named payer or pricing analog.",
+      "A": {
+        "rationale": "Free open-source desktop app with no paid tier, no pricing analog, and no expansion revenue (E_draftmux_3). The user is the engineer who already has a free terminal workaround; nobody obvious pays.",
+        "score": 2,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Payer is the platform team already holding LLM budgets; Pro is a per-company offline license with unlimited seats (E_gomodel_3), a plausible analog to enterprise gateway licenses. Price, conversion, and any paying customer are unshown, so WTP remains a hypothesis rather than evidence.",
+        "score": 5,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "differentiation",
-      "comparison": "Both are incremental. Draftmux offers a narrow but real workflow gap (live destination previews beside agent context) that terminal re-prompting and IDE diffs don't cover; GoModel's edge is a smaller binary and a migration command against several single-binary rivals, with founder-reported benchmarks."
+      "comparison": "Both are incremental. Draftmux offers a narrow but real workflow gap (live destination previews beside agent context) that terminal re-prompting and IDE diffs don't cover; GoModel's edge is a smaller binary and a migration command against several single-binary rivals, with founder-reported benchmarks.",
+      "A": {
+        "rationale": "E_draftmux_2 supports the handoff plus live GitHub/Slack previews and passage actions — a concrete dimension the terminal status quo lacks. But it is a nicer editor for occasional prose, not a 10x change, and the fork drops hooks/MCP (SB2), which weakens the core promise. Narrow, incremental improvement.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "E_gomodel_1 supports the 23MB vs 396MB and 26x overhead figures, but they are founder-reported and Bifrost/AgentGateway ship comparable single-binary gateways. The LiteLLM migration command is a real switching convenience, not a capability others structurally lack. Cheaper/faster than strong incumbents.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "moat",
-      "comparison": "Neither has a compounding moat. Draftmux is a thin wrapper on two agent RPC surfaces with no data or network effects. GoModel has more surface area — 41 providers, 45+ contributors, a migration path — but that is re-earnable integration breadth, not lock-in."
+      "comparison": "Neither has a compounding moat. Draftmux is a thin wrapper on two agent RPC surfaces with no data or network effects. GoModel has more surface area — 41 providers, 45+ contributors, a migration path — but that is re-earnable integration breadth, not lock-in.",
+      "A": {
+        "rationale": "E_draftmux_1 confirms only Pi and Claude Code backends; no proprietary data, network effect, or switching cost is shown. A weekend clone can target the same two RPC surfaces. Thin wrapper on someone else's agent platform.",
+        "score": 3,
+        "caps": [
+          {
+            "id": "thin_wrapper",
+            "when": "A thin wrapper on someone else's model with no data or workflow lock-in",
+            "maxScore": 4
+          },
+          {
+            "id": "platform_dependency",
+            "when": "Lives inside one platform (app store, API, marketplace) with no mitigation",
+            "maxScore": 5
+          }
+        ]
+      },
+      "B": {
+        "rationale": "E_gomodel_1/E_gomodel_2 show 41 providers, 45+ contributors, and a LiteLLM migration command — a head start and some contributor/community gravity. E_gomodel_3's Pro features (prompt compression, SSO) are features, not lock-in. No proprietary data or network effect demonstrated; self-hosted OSS is forkable.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "timing",
-      "comparison": "Both rest on the same broad shift — teams delegating more work to coding agents and routing multi-provider LLM traffic. Draftmux's enabling change (agent RPC surfaces exposing session context) is real but recent and narrow; GoModel's claimed incumbent-turmoil window is unsupported in the evidence."
+      "comparison": "Both rest on the same broad shift — teams delegating more work to coding agents and routing multi-provider LLM traffic. Draftmux's enabling change (agent RPC surfaces exposing session context) is real but recent and narrow; GoModel's claimed incumbent-turmoil window is unsupported in the evidence.",
+      "A": {
+        "rationale": "E_draftmux_1/E_draftmux_2 show the product exists and agents now produce PR/issue/Slack text, which is a genuine recent behavior shift. But the claim that agents hold full session context and that developers are reaching for a prose editor is only partially supported; the trend is one everyone shares.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "The datable window (LiteLLM compromises, Portkey OSS stoppage, TensorZero shutdown) is flagged unsupported by the fact-check — E_gomodel_1 mentions none of it. What remains is the generic multi-provider LLM routing trend plus 145K Docker pulls, which is a real but shared enabling change.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "differentiation",
-      "comparison": "Both are incremental. GoModel's edge is a smaller binary and a migration command against strong incumbents (LiteLLM, Bifrost, AgentGateway); Draftmux's edge is a live destination preview that terminal re-prompting and IDE diffs don't offer, but the forked session drops hooks/MCP context, weakening the core promise."
+      "comparison": "Both are incremental. GoModel's edge is a smaller binary and a migration command against strong incumbents (LiteLLM, Bifrost, AgentGateway); Draftmux's edge is a live destination preview that terminal re-prompting and IDE diffs don't offer, but the forked session drops hooks/MCP context, weakening the core promise.",
+      "A": {
+        "rationale": "Live GitHub/Slack/rich-text previews with passage actions (E_draftmux_2) address a narrow gap terminal re-prompting can't fill, but the fork drops hooks and MCP servers (SB2) and a commenter flags degraded edits (SB1), so the 'polished output' promise is partly undercut. Narrow, incremental.",
+        "score": 4,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Founder-reported 23 MB vs 396 MB and 26x lower overhead (E_gomodel_1) is a real but vendor-measured footprint win, and single-binary rivals already exist. The LiteLLM migration command is a genuine switching convenience, not a capability others structurally lack. Cheaper/nicer than strong incumbents.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "moat",
-      "comparison": "Neither has a compounding moat. GoModel has integration breadth, contributors, and a migration path — a head start. Draftmux is a thin wrapper on two RPC surfaces with no data or network effects."
+      "comparison": "Neither has a compounding moat. GoModel has integration breadth, contributors, and a migration path — a head start. Draftmux is a thin wrapper on two RPC surfaces with no data or network effects.",
+      "A": {
+        "rationale": "Thin wrapper on Claude Code and Pi RPC interfaces (E_draftmux_1) with no data, network, or workflow lock-in; a weekend clone can target the same two backends. Platform dependency on two agent RPC surfaces with no mitigation.",
+        "score": 2,
+        "caps": [
+          {
+            "id": "thin_wrapper",
+            "when": "A thin wrapper on someone else's model with no data or workflow lock-in",
+            "maxScore": 4
+          },
+          {
+            "id": "platform_dependency",
+            "when": "Lives inside one platform (app store, API, marketplace) with no mitigation",
+            "maxScore": 5
+          }
+        ]
+      },
+      "B": {
+        "rationale": "41 providers, 45+ contributors, and a LiteLLM migration command (E_gomodel_1, E_gomodel_2) are re-earnable by a funded clone; Pro's prompt compression and SSO (E_gomodel_3) are features, not lock-in. No proprietary data or network effect shown. Head start only.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "timing",
-      "comparison": "GoModel's claimed incumbent-turmoil window (LiteLLM compromises, Portkey stoppage, TensorZero shutdown) is unsupported by the cited evidence. Draftmux's shift — CLI agents now author PR/Slack prose and expose RPC surfaces — is partially supported and datable to the current agent wave."
+      "comparison": "GoModel's claimed incumbent-turmoil window (LiteLLM compromises, Portkey stoppage, TensorZero shutdown) is unsupported by the cited evidence. Draftmux's shift — CLI agents now author PR/Slack prose and expose RPC surfaces — is partially supported and datable to the current agent wave.",
+      "A": {
+        "rationale": "CLI coding agents holding session context and writing PR/issue/Slack text is a recent, specific behavior shift, and the launch shows developers already delegating this (E_draftmux_1, E_draftmux_2, partially supported). The RPC surfaces it depends on are new; window is real but shared by any harness editor.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "The datable window rests on incidents the fact-check found absent from E_gomodel_1 (unsupported). What remains is the generic 'AI gateways are growing' trend plus a launch that reached 145K pulls — a real enabling change everyone shares, not a specific closing window.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "gtm",
-      "comparison": "Neither has a proven paid funnel. Draftmux has a cheap, real distribution surface (Show HN, one-script install, Claude Code/Pi communities) but no payer at all. GoModel has a named self-selecting segment (LiteLLM switchers), a one-command migration, and a stated commercial tier, but pulls are not licenses and no paid customer is named."
+      "comparison": "Neither has a proven paid funnel. Draftmux has a cheap, real distribution surface (Show HN, one-script install, Claude Code/Pi communities) but no payer at all. GoModel has a named self-selecting segment (LiteLLM switchers), a one-command migration, and a stated commercial tier, but pulls are not licenses and no paid customer is named.",
+      "A": {
+        "rationale": "First 1,000 users plausibly come from the Claude Code/Pi communities and the Show HN launch at near-zero cost (E_draftmux_1, E_draftmux_3). But there is no paid tier, no payer, and no path from download to revenue; the 'payer comes later' story is inference. A channel without a buyer is a 4.",
+        "score": 4,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Named first segment (teams on LiteLLM), a migration command that shortens switching, 145K+ pulls and 45+ contributors as a cheap self-selecting channel (E_gomodel_1), and a stated per-company Pro license (E_gomodel_3). Conversion from pull to paid license is unproven and no customer is named, so it sits at the top of the plausible-channel band.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "feasibility",
-      "comparison": "Both are already shipped, so build risk is low for both. Draftmux's risk is dependence on two vendor RPC surfaces plus a known context-loss bug in the fork. GoModel's risk is maintenance across 41 provider APIs and two agent RPC surfaces, mitigated somewhat by 45+ contributors."
+      "comparison": "Both are already shipped, so build risk is low for both. Draftmux's risk is dependence on two vendor RPC surfaces plus a known context-loss bug in the fork. GoModel's risk is maintenance across 41 provider APIs and two agent RPC surfaces, mitigated somewhat by 45+ contributors.",
+      "A": {
+        "rationale": "Off-the-shelf RPC handoff, cross-platform install script, no training, no regulated data, no capex (E_draftmux_3, E_draftmux_2). Real risks: only Claude Code and Pi supported (E_draftmux_1), and the fork drops hooks and MCP servers (SB2), which degrades edit quality. The editor is harness-agnostic so the dependency is bounded to an adapter, but vendor RPC changes can break it.",
+        "score": 6,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Working gateway already shipped with 41 providers, MCP proxy, guardrails, budgets, 23 MB binary (E_gomodel_1, E_gomodel_2). Residual risk is sustaining provider API churn and agent RPC surfaces; 45+ contributors spread upkeep but retention is unmeasured. No regulatory or capital exposure.",
+        "score": 7,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "scale",
-      "comparison": "Draftmux is a free prose editor with no paid tier and a narrow surface; its expansion story (diffs, triage, release notes) is a hypothesis. GoModel has a per-company license that scales without per-seat sales and a gateway position that can expand into governance, routing, and spend control — a more credible path to $100M ARR, though still unproven."
+      "comparison": "Draftmux is a free prose editor with no paid tier and a narrow surface; its expansion story (diffs, triage, release notes) is a hypothesis. GoModel has a per-company license that scales without per-seat sales and a gateway position that can expand into governance, routing, and spend control — a more credible path to $100M ARR, though still unproven.",
+      "A": {
+        "rationale": "Free OSS with no stated paid tier (E_draftmux_3) and only two backends (E_draftmux_1). The only expansion path offered — from prose into broader agent-review surfaces — is explicitly a hypothesis with no evidence. Hard to see past a modest ARR ceiling.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Per-company offline license with unlimited seats and a 21-day trial (E_gomodel_3) gives operating leverage without per-seat sales, and the gateway sits in the spend/control path where governance, routing, and compression features can expand. No paying customers or price shown, so the $100M ARR path is plausible but unproven.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "gtm",
-      "comparison": "GoModel has a named self-selecting segment (LiteLLM switchers), a one-command migration, and a cheap OSS channel, but no paid customer, no price, and no pull-to-paid conversion. Draftmux has a free install and a Show HN launch, no payer, and no revenue path at all. GoModel is clearly ahead, but neither has a proven funnel."
+      "comparison": "GoModel has a named self-selecting segment (LiteLLM switchers), a one-command migration, and a cheap OSS channel, but no paid customer, no price, and no pull-to-paid conversion. Draftmux has a free install and a Show HN launch, no payer, and no revenue path at all. GoModel is clearly ahead, but neither has a proven funnel.",
+      "A": {
+        "rationale": "Free OSS with a one-script install (E_draftmux_3) and a Show HN launch (E_draftmux_1) give near-zero acquisition cost, but no payer, no pricing, and no path from install to revenue. The 'payer comes later' sequence is an inference, not evidence. A channel is named but there is no buyer.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Named first segment (teams already running LiteLLM) with a migration command that shortens switching (E_gomodel_1), 145K+ pulls and 45+ contributors as a cheap self-selecting channel, and a stated per-company Pro license (E_gomodel_3). No paid customer, price, or conversion is shown, and the offline per-company license implies a real sales motion. Plausible channel plus specific segment, unproven conversion.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "feasibility",
-      "comparison": "Both are already shipped, so build risk is low for both. GoModel's residual risk is sustaining 41 provider integrations and two agent RPC surfaces with a small team; Draftmux's is depending on two vendor RPC surfaces it does not control, with a known context-loss bug. GoModel's risk is a cost curve; Draftmux's is a dependency that can break the core promise."
+      "comparison": "Both are already shipped, so build risk is low for both. GoModel's residual risk is sustaining 41 provider integrations and two agent RPC surfaces with a small team; Draftmux's is depending on two vendor RPC surfaces it does not control, with a known context-loss bug. GoModel's risk is a cost curve; Draftmux's is a dependency that can break the core promise.",
+      "A": {
+        "rationale": "Ships on off-the-shelf RPC with install scripts for three OSes and GitHub/Slack/rich-text previews (E_draftmux_2, E_draftmux_3); no training, capex, or regulated data. But it supports only Pi and Claude Code (E_draftmux_1), and the fork drops hooks and MCP servers (SB2), so edits run on partial context and break on vendor RPC changes. Dependency is real; mitigation is only 'one adapter'.",
+        "score": 6,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Working gateway already shipped: 41 providers, MCP proxy, guardrails, budgets, 23 MB binary (E_gomodel_1, E_gomodel_2). No regulatory exposure or capex. The named killer is maintenance across 41 provider APIs as they churn, partially offset by 45+ contributors (E_gomodel_1) whose retention is unmeasured. Clear build path, real but manageable risk.",
+        "score": 7,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "scale",
-      "comparison": "GoModel has a per-company license that scales without per-seat sales and a gateway position that could expand into governance, routing, and observability spend. Draftmux is a free prose editor with no paid tier and a speculative expansion into broader agent-review surfaces. GoModel has a visible path to $100M ARR; Draftmux does not."
+      "comparison": "GoModel has a per-company license that scales without per-seat sales and a gateway position that could expand into governance, routing, and observability spend. Draftmux is a free prose editor with no paid tier and a speculative expansion into broader agent-review surfaces. GoModel has a visible path to $100M ARR; Draftmux does not.",
+      "A": {
+        "rationale": "Free OSS with no paid tier (E_draftmux_3) and only two supported backends (E_draftmux_1). The only expansion named — diffs, issue triage, release notes for the same engineer — is an admitted hypothesis with no pricing or distribution evidence. Hard to see past a small bottom-up ceiling.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Per-company offline license with unlimited seats and a 21-day trial (E_gomodel_3) means revenue scales with companies, not seats, and the gateway sits on the LLM spend line where budgets already exist. Expansion into governance, routing, and observability is plausible. No price, customer count, or ARR evidence, so the $100M path is a hypothesis rather than a plan.",
+        "score": 6,
+        "caps": []
+      }
     }
   ],
   "research": {

@@ -1,7 +1,7 @@
 import { statSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { CRITERION_IDS } from "@sf-fight-club/schemas";
-import { compareCards, coverage, recordedCard, testVerdict, traceResearch } from "../src/studio/audit.js";
+import { caseFile, compareCards, coverage, recordedCard, testVerdict, traceResearch } from "../src/studio/audit.js";
 import { features, replays } from "../src/studio/episodes.js";
 import { assessment, exhibit, questionForCall, type Prompt, type Room } from "../src/studio/ballots.js";
 import { checkFor, beatOf, scenes } from "../src/studio/format.js";
@@ -20,6 +20,16 @@ const take: Take = {
 };
 
 describe("Fight Night recordings", () => {
+  it("shows both sides of a disputed criterion and keeps empty or poorly supported cases visible", () => {
+    for (const {record} of features) {
+      const groups = CRITERION_IDS.map((id) => caseFile(record,id));
+      const ids = groups.flatMap((g) => g.sides.flatMap((s) => s.shots.map((shot) => shot.id)));
+      expect(ids.sort()).toEqual(record.film.shots.map((shot) => shot.id).sort());
+      expect(groups.flatMap((g) => g.sides).reduce((n,s) => n+s.fragments,0)).toBe(record.research?.fragments.length);
+    }
+    expect(caseFile(feature.record,"timing").sides.map((s) => s.supported)).toEqual([0,0]);
+    expect(caseFile(feature.record,"problem").sides.map((s) => s.shots.length)).toEqual([3,3]);
+  });
   it("uses one frozen build, completed exhibitions and accessible media", () => {
     expect(new Set(features.map((e) => e.record.buildHash)).size).toBe(1);
     expect(new Set(features.map((e) => e.record.matchId)).size).toBe(3);
@@ -44,6 +54,18 @@ describe("Fight Night recordings", () => {
     const { record, chapters } = episode;
     expect(chapters).toHaveLength(3);
     expect(record.notes).toHaveLength(18);
+    for (const row of record.film.rounds.flatMap((r) => r.criteria)) {
+      const passes = record.notes.filter((n) => n.criterion === row.criterion);
+      expect(passes.map((p) => p.order).sort()).toEqual(["AB","BA"]);
+      for (const note of passes) for (const side of ["A","B"] as const) {
+        const reason = note[side];
+        expect(reason.score).toBe(row.scores[side][note.order]);
+        expect(reason.rationale.trim()).toBeTruthy();
+        expect(reason.rationale).not.toMatch(/^(placeholder|unused|TBD)/i);
+        expect(note.comparison ?? "missing").not.toMatch(/^(placeholder|unused|TBD|\s*$)/i);
+        for (const cap of reason.caps) expect(reason.score).toBeLessThanOrEqual(cap.maxScore);
+      }
+    }
     const challenge = checkFor(episode)!;
     expect(exhibit.parse(challenge.item)).toEqual(challenge.item);
     expect(assessment.parse(challenge.model)).toEqual(challenge.model);

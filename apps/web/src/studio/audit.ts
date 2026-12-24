@@ -73,14 +73,30 @@ export function needsReview(shot: FilmShot) {
     shot.factCheck.perEvidence.some((c) => c.verdict === "contradicted");
 }
 
+export function caseFile({ film, research }: Recording, criterion: CriterionId) {
+  const tagged = film.shots.filter((shot) => shot.criterion === criterion);
+  const sides = (["A","B"] as const).map((side) => {
+    const shots = tagged.filter((s) => s.fighter === side);
+    const intact = shots.filter((s) => !research?.fragments.includes(s.id));
+    const cited = new Set(shots.flatMap((s) => s.evidence));
+    const pages = new Set(film.evidence.filter((e) => cited.has(e.id)).map((e) => pageKey(e.url)));
+    return {
+      side, shots, pages: pages.size, fragments: shots.length - intact.length,
+      supported: intact.filter((s) => !needsReview(s)).length,
+    };
+  });
+  return { tagged:tagged.length, sides };
+}
+
+function pageKey(raw: string) {
+  try {
+    const url = new URL(raw);
+    url.hash = "";
+    return url.href;
+  } catch { return raw; }
+}
+
 export function traceResearch({ film }: Recording) {
-  const pageKey = (raw: string) => {
-    try {
-      const url = new URL(raw);
-      url.hash = "";
-      return url.href;
-    } catch { return raw; }
-  };
   const dossier = new Set(film.evidence.filter((e) => e.foundBy.kind === "dossier").map((e) => pageKey(e.url)));
   const rows = film.evidence.flatMap((item) => {
     if (item.foundBy.kind !== "scouting") return [];

@@ -1809,92 +1809,299 @@
     {
       "order": "AB",
       "criterion": "problem",
-      "comparison": "Both target real, recurring pain for a definable persona, but neither shows a hair-on-fire buyer. Kanly's 2,136-character curriculum is a months-long daily grind with paid analogs (WaniKani) that the locker never substantiates; Device's paywall frustration is real but Reaper at ~$60 and free LMMS/Ardour blunt urgency, and v0.5 is pre-alpha."
+      "comparison": "Both target real, recurring pain for a definable persona, but neither shows a hair-on-fire buyer. Kanly's 2,136-character curriculum is a months-long daily grind with paid analogs (WaniKani) that the locker never substantiates; Device's paywall frustration is real but Reaper at ~$60 and free LMMS/Ardour blunt urgency, and v0.5 is pre-alpha.",
+      "A": {
+        "rationale": "Kanji learners face a fixed, months-long daily grind with clunky workarounds (Anki, WaniKani) and the creator's own account (SB1) shows active searching. But no deadline forces a switch, and the paid-analog claim is unsourced. Solid recurring pain, not hair-on-fire.",
+        "score": 6,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Home recordists do hit license costs, but the free tier (LMMS, Ardour) and cheap Reaper license mean the pain is mild and occasional; the paywall framing is overstated and the product is pre-alpha, so nobody can ship a song on it today. Real but low-stakes.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "market",
-      "comparison": "Both are free, open-source tools with no revenue capture, and both market sizings are unsourced estimates. Kanly's kanji-app spend pool is plausibly $50–200M (niche); Device's reachable base of independent musicians across three OSes is larger but equally unquantified and captures $0."
+      "comparison": "Both are free, open-source tools with no revenue capture, and both market sizings are unsourced estimates. Kanly's kanji-app spend pool is plausibly $50–200M (niche); Device's reachable base of independent musicians across three OSes is larger but equally unquantified and captures $0.",
+      "A": {
+        "rationale": "Bottom-up estimate of low-millions learners times modest app spend lands in the $50–200M niche band, with growth asserted but unsourced. No evidence ID backs any number; reasoning is followable but loose.",
+        "score": 4,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      },
+      "B": {
+        "rationale": "Reachable base of independent musicians on three OSes is plausibly larger than Kanly's, but the sizing rests only on the existence of paid incumbents, with no population, growth, or revenue figures. Free model captures nothing directly.",
+        "score": 4,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      }
     },
     {
       "order": "AB",
       "criterion": "wtp",
-      "comparison": "Both are explicitly free and open-source with no paid tier, so neither has a payer. Kanly at least sits next to a proven paid analog (WaniKani subscriptions) that it declines to capture; Device competes against a $60 Reaper license and free LMMS/Ardour, leaving no monetization path at all."
+      "comparison": "Both are explicitly free and open-source with no paid tier, so neither has a payer. Kanly at least sits next to a proven paid analog (WaniKani subscriptions) that it declines to capture; Device competes against a $60 Reaper license and free LMMS/Ardour, leaving no monetization path at all.",
+      "A": {
+        "rationale": "No payer: free, open-source, accountless by design (E_kanly_2, E_kanly_3). WaniKani proves learners pay for this category, but Kanly captures none of it and offers no plan to. Payer exists in the category, not for this product.",
+        "score": 2,
+        "caps": []
+      },
+      "B": {
+        "rationale": "AGPL with no paid edition, subscription, or account (E_device_2, E_device_1). Plugin hosting is a feature, not revenue. No payer, no pricing analog captured, no margin story.",
+        "score": 1,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "problem",
-      "comparison": "Both target real, recurring pain for a definable group, but neither shows a hair-on-fire buyer. Kanly's 2,136-character curriculum is a fixed, months-long daily grind with paid analogs (WaniKani) that the locker never actually evidences. Device's paywall framing is overstated: Reaper is cheap and the free tier exists, and v0.5 is pre-alpha. Kanly's pain is more concrete and recurring; Device's is a preference, not an urgency."
+      "comparison": "Both target real, recurring pain for a definable group, but neither shows a hair-on-fire buyer. Kanly's 2,136-character curriculum is a fixed, months-long daily grind with paid analogs (WaniKani) that the locker never actually evidences. Device's paywall framing is overstated: Reaper is cheap and the free tier exists, and v0.5 is pre-alpha. Kanly's pain is more concrete and recurring; Device's is a preference, not an urgency.",
+      "A": {
+        "rationale": "A fixed 2,136-kanji curriculum studied daily for months is a recurring, well-defined grind, and the creator's own account (SB1) shows genuine struggle with existing materials. Paid analogs are asserted but not evidenced in the locker, and there is no deadline. Solid recurring pain, not existential.",
+        "score": 6,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Independent musicians do face license cost and format lock-in, but the evidence only shows a personal studio origin (E_device_1) and free status (E_device_2). No evidence of active searching, spending, or a deadline; Reaper at low cost and existing free DAWs undercut the 'paywall' framing. Real but occasional, low-stakes preference.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "market",
-      "comparison": "Both are free, open-source tools with no revenue capture, and both market sizings are unsourced estimates. Device's reachable base (independent musicians on three OSes) is plausibly larger and the DAW market is well established; Kanly's kanji-learner pool is smaller and the paid slice modest. Neither has a sourced number, so both are capped."
+      "comparison": "Both are free, open-source tools with no revenue capture, and both market sizings are unsourced estimates. Device's reachable base (independent musicians on three OSes) is plausibly larger and the DAW market is well established; Kanly's kanji-learner pool is smaller and the paid slice modest. Neither has a sourced number, so both are capped.",
+      "A": {
+        "rationale": "Japanese learners number in the low millions and kanji-app spend per learner is modest, giving a niche pool; growth is asserted without a source. E_kanly_2 only lists features. Estimate is directionally reasonable but unsupported.",
+        "score": 4,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      },
+      "B": {
+        "rationale": "Reachable base of independent musicians/producers across macOS, Windows and Linux is plausibly large and the DAW category is mature, but the sizing is an estimate built only on the existence of paid incumbents (E_device_2 supports free status only). No learner/installed-base or growth figures in the locker.",
+        "score": 5,
+        "caps": [
+          {
+            "id": "unsourced_numbers",
+            "when": "Market numbers have no evidence ID and the reasoning is loose",
+            "maxScore": 6
+          }
+        ]
+      }
     },
     {
       "order": "BA",
       "criterion": "wtp",
-      "comparison": "Both are free by design with no payer, no pricing, and no revenue path. Neither has a business model to score; the only difference is that Kanly's category has demonstrated paid analogs (WaniKani) while Device competes with cheap paid licenses. Both are capped."
+      "comparison": "Both are free by design with no payer, no pricing, and no revenue path. Neither has a business model to score; the only difference is that Kanly's category has demonstrated paid analogs (WaniKani) while Device competes with cheap paid licenses. Both are capped.",
+      "A": {
+        "rationale": "Free, open-source, accountless PWA with no paid tier (E_kanly_2, E_kanly_3). WaniKani's subscription is asserted as a payer analog but never evidenced in the locker. No payer, no plan to reach one.",
+        "score": 2,
+        "caps": [
+          {
+            "id": "payer_unreached",
+            "when": "The payer is not the user and there is no plan to reach the payer",
+            "maxScore": 5
+          }
+        ]
+      },
+      "B": {
+        "rationale": "AGPL, no paid tier, no account (E_device_2, E_device_1) — Device captures no license revenue. Plugin hosting implies an ecosystem but no monetization plan. Payer is not the user and there is no plan to reach one.",
+        "score": 2,
+        "caps": [
+          {
+            "id": "payer_unreached",
+            "when": "The payer is not the user and there is no plan to reach the payer",
+            "maxScore": 5
+          }
+        ]
+      }
     },
     {
       "order": "AB",
       "criterion": "differentiation",
-      "comparison": ""
+      "A": {
+        "rationale": "Kanly's component decomposition, adaptive level-skipping, and accountless offline PWA are real but incremental edges over WaniKani, Anki, and Kanji Study, which already own the paid and free SRS slots. The creator's own admission that mnemonics are idiosyncratic and Polish-referencing (SB1) undercuts the memorization layer, and no retention or completion data exists. Meaningfully better on one dimension (zero-friction, structure-first) at best, not 10x.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Device's claimed edge is workflow polish on features Reaper, Ardour, and LMMS already ship, several free (E_device_2, E_device_3). v0.5 is pre-alpha, so the polish claim is unvalidated, and no head-to-head benchmark exists. Cross-platform AGPL with Ableton export is a nice-to-have, not a dimension incumbents serve badly. Incremental versus strong incumbents.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "moat",
-      "comparison": ""
+      "A": {
+        "rationale": "Open-source codebase (E_kanly_3) anyone can fork, method adapted from Hanly (E_kanly_1), and no accounts means no server-side lock-in. The only switching cost is browser-stored progress, which is modest and easily exported or rebuilt. Head start only.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "AGPL with no paid tier means no revenue-funded moat, and the site advertises Ableton Live set export (E_device_2), deliberately weakening project-file lock-in. Songs-in-project switching cost is real but thin, and a well-funded copycat or fork faces no structural barrier. Head start only.",
+        "score": 3,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "timing",
-      "comparison": ""
+      "A": {
+        "rationale": "The 'why now' is a Show HN launch date (E_kanly_1), not an enabling change. Component-based kanji learning, PWAs, and browser storage all existed years ago; nothing datable opened a window. No reason it couldn't have been built in 2015.",
+        "score": 2,
+        "caps": []
+      },
+      "B": {
+        "rationale": "The 'why now' is a Show HN launch date (E_device_1). Real-time C++ audio engines, GPU-drawn UIs, and CLAP plugin hosting are available to everyone; no cost curve, regulation, or behavior shift is identified. Could have been attempted a decade ago.",
+        "score": 2,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "differentiation",
-      "comparison": "placeholder"
+      "A": {
+        "rationale": "Kanly's structural decomposition of all 2,136 jōyō kanji plus adaptive level-skipping and an accountless offline PWA is a real edge on one dimension learners care about (E_kanly_1, E_kanly_2). But the method is adapted from Hanly, the creator concedes mnemonics are idiosyncratic and Polish-referencing (SB1), and there is no retention or completion data. Meaningfully better on one dimension, not 10x.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Device is a free, AGPL, cross-platform DAW with a real-time C++ engine, GPU-drawn Rust UI, 44 built-in devices, loop comping, and Ableton export (E_device_2, E_device_3). But Reaper, Ardour, and LMMS already ship instruments, plugin hosting, and export; the only claimed edge is workflow polish, which is unproven at pre-alpha v0.5 and has no head-to-head benchmark. That is incremental versus strong incumbents, not a 10x dimension.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "moat",
-      "comparison": "placeholder"
+      "A": {
+        "rationale": "Open-source code anyone can fork (E_kanly_3), no accounts, and a method adapted from Hanly (E_kanly_1). The only claimed lock-in is browser-stored progress, which is a modest switching cost and not server-side; a fork cannot inherit it but can replicate the feature set. Head start only.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "AGPL with no paid tier means no revenue-funded moat, and the site advertises Ableton Live set export (E_device_2), deliberately weakening project-format lock-in. What remains is switching cost from songs living in the project plus a head start on a hard real-time audio engine — plausible but unproven and forkable.",
+        "score": 3,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "timing",
-      "comparison": "placeholder"
+      "A": {
+        "rationale": "The only 'why now' is a Show HN launch on 2026-11-29 (E_kanly_1) and an e-ink companion. PWA offline support and spaced repetition are not new; the Hanly adaptation is a personal inspiration, not a market shift. No specific recent enabling change with a visible window.",
+        "score": 3,
+        "caps": []
+      },
+      "B": {
+        "rationale": "The only 'why now' is a Show HN launch on 2026-11-30 (E_device_1). Nothing in the evidence identifies a recent cost curve, capability, or regulation that makes a free DAW newly possible; the C++/Rust stack and plugin formats existed years ago. No datable shift.",
+        "score": 3,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "gtm",
-      "comparison": "placeholder"
+      "A": {
+        "rationale": "Kanly has a genuinely cheap, short-cycle channel: a free, no-account, linkable PWA that can be dropped into r/LearnJapanese, WaniKani and Anki threads, plus a Show HN launch (E_kanly_1, E_kanly_2). The first 10 users are trivially reachable; the first 1,000 depend on repeatable search/forum discovery, which is plausible but unmeasured — no signup or traffic data exists. A named, low-cost channel with a specific segment, but no evidence of conversion.",
+        "score": 6,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Device's channel is Show HN plus the same music-producer communities, but the funnel requires a binary install and trust in a pre-alpha project file (E_device_2, E_device_1). The claimed 'referral loop' via Ableton export is backwards — the file leaves Device for Ableton, so it is an exit, not an acquisition loop (E_device_2). Named channel, real friction, no measured conversion.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "feasibility",
-      "comparison": "placeholder"
+      "A": {
+        "rationale": "The v1 already exists: all 2,136 jōyō kanji decomposed, adaptive placement, offline PWA, plus a companion e-ink repo (E_kanly_2, E_kanly_3). No real-time constraints, no plugin matrix, no regulatory exposure. Remaining risk is content quality (idiosyncratic mnemonics, SB1) and maintenance, both manageable for a small team.",
+        "score": 8,
+        "caps": []
+      },
+      "B": {
+        "rationale": "The hardest part — a real-time C++ audio engine and GPU-drawn Rust UI — is already shipped cross-platform (E_device_3), with plugin hosting and stem/MIDI/Ableton export (E_device_2). That is real execution proof. But v0.5 is pre-alpha, and the open risks are project-format stability and long-term maintenance of a large codebase, which the dossier records commenters flagging. Buildable, with named but unmitigated risks.",
+        "score": 6,
+        "caps": []
+      }
     },
     {
       "order": "AB",
       "criterion": "scale",
-      "comparison": "placeholder"
+      "A": {
+        "rationale": "Free, open-source, no accounts, no paid tier (E_kanly_2, E_kanly_3) — there is no revenue mechanism at all, and no stated path to one. The addressable pool is kanji learners, a niche; even a paid tier would face WaniKani/Anki. Nothing in the locker shows an expansion path beyond the 2,136-character curriculum. Hobby-scale ceiling as pitched.",
+        "score": 2,
+        "caps": []
+      },
+      "B": {
+        "rationale": "AGPL, free, no paid edition (E_device_2) — zero direct capture, and AGPL makes a paid fork trivially strippable. The reachable base (independent musicians on three OSes) is large, and a DAW could plausibly expand into plugins, cloud collaboration or a hosted service, but none of that is stated or evidenced. A path to $100M ARR is conceivable only via an unstated business model.",
+        "score": 3,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "gtm",
-      "comparison": "Both are free, open-source, no-account products whose only documented channel is a single Show HN launch with engagement figures redacted. Neither has named first customers, measured signups, or a repeatable acquisition loop. Kanly has a slightly cheaper path (browser, no install, linkable in learner forums); Device's Ableton export is an exit path, not a referral loop, and pre-alpha installers add friction."
+      "comparison": "Both are free, open-source, no-account products whose only documented channel is a single Show HN launch with engagement figures redacted. Neither has named first customers, measured signups, or a repeatable acquisition loop. Kanly has a slightly cheaper path (browser, no install, linkable in learner forums); Device's Ableton export is an exit path, not a referral loop, and pre-alpha installers add friction.",
+      "A": {
+        "rationale": "Show HN launch (E_kanly_1) plus the obvious learner communities (r/LearnJapanese, Anki/WaniKani forums) is a plausible, cheap, short-cycle channel, and a free no-account PWA is trivially linkable in forum answers. But no signup or traffic data exists, and the forum channel is asserted rather than evidenced. Plausible channel, specific segment, unmeasured.",
+        "score": 5,
+        "caps": []
+      },
+      "B": {
+        "rationale": "Show HN is a one-time launch spike (E_device_1), not a channel. Ableton export (E_device_2) moves a user's song into a competitor's tool rather than bringing collaborators in. No named communities, no measured conversion, and pre-alpha installers plus project-file trust concerns raise friction. A plausible but unproven channel with no repeatable entry point.",
+        "score": 4,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "feasibility",
-      "comparison": "Both have already shipped working v1s, which removes the biggest feasibility question. Device's remaining risk is real-time audio stability, project-format durability and long-term maintenance of a pre-alpha C++/Rust codebase. Kanly's remaining risk is content quality and mnemonic localization — far lower technical and regulatory exposure."
+      "comparison": "Both have already shipped working v1s, which removes the biggest feasibility question. Device's remaining risk is real-time audio stability, project-format durability and long-term maintenance of a pre-alpha C++/Rust codebase. Kanly's remaining risk is content quality and mnemonic localization — far lower technical and regulatory exposure.",
+      "A": {
+        "rationale": "A PWA with all 2,136 jōyō kanji, component decomposition, adaptive placement and spaced repetition already exists (E_kanly_2, E_kanly_3), with a companion e-ink repo. No real-time constraints, no plugin matrix, no regulatory exposure. Remaining risk is content quality and idiosyncratic/Polish-referencing mnemonics (SB1) — low technical risk.",
+        "score": 8,
+        "caps": []
+      },
+      "B": {
+        "rationale": "The hard part is done: cross-platform binaries, real-time C++ engine, GPU-drawn Rust UI (E_device_3), plugin hosting and multi-format export (E_device_2). No regulatory exposure. Remaining risk is pre-alpha stability, project-file durability and maintenance burden flagged in the dossier — real but manageable, and the core exists.",
+        "score": 7,
+        "caps": []
+      }
     },
     {
       "order": "BA",
       "criterion": "scale",
-      "comparison": "Both are free and open-source with no revenue mechanism, so neither has a demonstrated path to $100M ARR. Device at least sits in a large, paid incumbent market (Ableton, Logic, Reaper) with a large installed base and a possible services/plugin-ecosystem angle. Kanly is a single-curriculum niche with no payer and no expansion path shown."
+      "comparison": "Both are free and open-source with no revenue mechanism, so neither has a demonstrated path to $100M ARR. Device at least sits in a large, paid incumbent market (Ableton, Logic, Reaper) with a large installed base and a possible services/plugin-ecosystem angle. Kanly is a single-curriculum niche with no payer and no expansion path shown.",
+      "A": {
+        "rationale": "Free, open-source, no accounts, no paid tier (E_kanly_2, E_kanly_3) — no revenue mechanism at all. The market is a single fixed curriculum (2,136 kanji) for Japanese learners, a niche with modest per-learner spend, and no expansion path beyond that curriculum is evidenced. Hard to see past hobby scale.",
+        "score": 2,
+        "caps": []
+      },
+      "B": {
+        "rationale": "AGPL with no paid tier means $0 direct capture (E_device_2). But the addressable base is the large installed population of independent producers on three OSes, and the product touches a real paid market with adjacent monetization paths (support, hosted services, plugin ecosystem) that are unbuilt. A path to $100M ARR is conceivable but entirely unproven.",
+        "score": 4,
+        "caps": []
+      }
     }
   ],
   "research": {

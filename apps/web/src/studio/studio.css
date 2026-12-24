@@ -295,8 +295,21 @@
 .fn-row { display: grid; grid-template-columns: minmax(110px, 2.25fr) repeat(2,1fr); align-items: center; gap: 6px; }
 .fn-row > :not(:first-child) { text-align: right; }
 .fn-scorebook summary { cursor: pointer; display: block; }
+.fn-case { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px),1fr)); gap: 14px; }
+.fn-case section { align-content: start; min-width: 0; }
+.fn-case section:first-child { border-top: 5px solid #e9592e; }
+.fn-case section:last-child { border-top: 5px solid #4185b2; }
+.fn-scorebook details > .fn-text { margin-top: 16px; }
 .fn-scorebook details { padding-block: 12px; border-top: 1px solid #d6cec3; }
 .fn-scorebook details p { margin-top: 14px; font-weight: 450; }
+.fn-pass { display: grid; gap: 8px; padding-top: 12px; }
+.fn-scorebook .fn-pass p { margin: 0; }
+.fn-scorebook .fn-pass details { padding-block: 8px; border-block: 1px dashed #c7b8a4; }
+.fn-pass summary { color: #922c13; font-weight: 640; }
+.fn-pass summary::before { content: "+ "; }
+.fn-pass details[open] summary::before { content: "− "; }
+.fn-side-note { display: grid; gap: 4px; margin: 12px 0; }
+.fn-side-note small { border-left: 3px solid #aa4a26; padding: 4px 10px; }
 .fn-scouts summary small { display: block; margin-top: 4px; }
 .fn-reliability summary { font-weight: 700; }
 .fn-scouts details > div { display: grid; gap: 14px; }
