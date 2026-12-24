@@ -28,6 +28,7 @@ function TopBar(): ReactElement {
         SF FIGHT CLUB
       </Link>
       <nav className="sfc-topbar__nav" aria-label="Main">
+        <NavLink to="/studio" className="sfc-navlink">Fight Night</NavLink>
         <NavLink to="/tower" className="sfc-navlink">
           Tower
         </NavLink>
@@ -97,6 +98,8 @@ function NotFound(): ReactElement {
 }
 
 const router = createBrowserRouter([
+  { path: "/studio", lazy: async () => ({ Component: (await import("../studio/index.js")).default }) },
+  { path: "/studio/screen", lazy: async () => ({ Component: (await import("../studio/Screen.js")).default }) },
   { path: "/show", lazy: async () => ({ Component: (await import("../show/index.js")).default }) },
   {
     element: <Shell />,

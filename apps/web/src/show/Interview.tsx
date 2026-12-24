@@ -4,7 +4,7 @@ import { castOf } from "../data/hn-tournament.js";
 import { replySchema, type Reply } from "./contracts.js";
 import "./interview.css";
 
-interface Turn extends Reply {
+export interface Turn extends Reply {
   fighter: string;
   question: string;
   aired: string;
@@ -16,9 +16,12 @@ interface Props {
   initial?: string;
   available: boolean;
   onOpen?: () => void;
+  prefill?: string;
+  onAnswer?: () => void;
+  onAir?: (turn: Turn) => void;
 }
 
-export function Interview({ ids, aired, suggested, initial, available, onOpen }: Props) {
+export function Interview({ ids, aired, suggested, initial, available, onOpen, prefill, onAnswer, onAir }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, select] = useState("");
   const [question, write] = useState("");
@@ -48,6 +51,7 @@ export function Interview({ ids, aired, suggested, initial, available, onOpen }:
         aired: aired.slice(0, 1200),
         previous: history.slice(-3).map(({ question, answer }) => ({ question, answer })),
       });
+      onAnswer?.();
       setTurns((previous) => [...previous, { ...reply, fighter: fighter.id, question: prompt, aired }]);
       write("");
     } catch (e) {
@@ -65,7 +69,7 @@ export function Interview({ ids, aired, suggested, initial, available, onOpen }:
           onOpen?.();
           if (!pending) {
             select(initial ?? ids[0]!);
-            write("");
+            write(prefill ?? "");
             setError("");
           }
           dialog.current?.showModal();
@@ -86,7 +90,7 @@ export function Interview({ ids, aired, suggested, initial, available, onOpen }:
               disabled={pending}
               onClick={() => {
                 select(c.id);
-                write("");
+                write(prefill ?? "");
                 setError("");
               }}
             >
@@ -101,6 +105,7 @@ export function Interview({ ids, aired, suggested, initial, available, onOpen }:
               {fighter.name}　·　{last.status}
             </h2>
             <p className="spoken">{last.answer}</p>
+            {onAir && <button onClick={() => { onAir(last); dialog.current?.close(); }}>Show answer on stage</button>}
             <p className="checked">Checked　{last.activity.join("　/　")}</p>
             {last.sources.map((s) => (
               <details key={s.origin + s.url + s.title + s.snippet}>

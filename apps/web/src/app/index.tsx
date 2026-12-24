@@ -71,7 +71,8 @@ export default function HomeScreen(): ReactElement {
           </h1>
           <p className="sfc-hero__tagline">Startup ideas enter the ring. One gets the belt.</p>
           <div className="sfc-hero-actions">
-            <Link className="sfc-btn sfc-hero__cta" to="/show">Host the pilot →</Link>
+            <Link className="sfc-btn sfc-hero__cta" to="/studio">Host Fight Night →</Link>
+            <Link className="sfc-btn" to="/show">Host the pilot</Link>
             <Link className="sfc-btn" to="/tower">Enter the Tower</Link>
           </div>
         </div>

@@ -1,0 +1,215 @@
+import { expect, test, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+
+const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string" });
+const next = (page: Page) => page.locator(".fn-transport .fn-hot");
+const board = (page: Page) => page.getByRole("region", { name: "Fight Night stage" });
+const host = (page: Page) => page.getByRole("complementary", { name: "Host controls" });
+
+async function vote(page: Page, name: string, reason = "", size = 1) {
+  await button(page,name).click();
+  if (size !== 1) await button(page,new RegExp("±" + size + " pt")).click();
+  if (reason) await page.getByPlaceholder("Optional · one line for the panel").fill(reason);
+  await button(page,/Lock (first impression|final call)/).click();
+}
+async function pitch(page: Page) {
+  await button(page,/Skip film and start/).click();
+  await button(page,/Meet the first/).click();
+  await button(page,/Hear the other/).click();
+  await button(page,/Open first/).click();
+}
+async function playDebate(page: Page) {
+  await next(page).click();
+  for (let i = 0; i < 6; i++) await next(page).click();
+  await expect(next(page)).toContainText("Open final ballot");
+}
+
+test("a host plays the film, reviews an argument and survives a reload without a second prediction", async ({page}) => {
+  await page.goto("/");
+  await page.getByRole("link",{ name:/Host Fight Night/ }).click();
+  await button(page,/Roll opening/).click();
+  const film = page.getByLabel("SF Fight Club opening film");
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.2);
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(12,1);
+  await button(page,/Skip film/).click();
+  await expect(board(page)).toContainText("Both are free.");
+  await next(page).click();
+  await expect(page.getByRole("img", { name:/Illustration/ })).toBeVisible();
+  await next(page).click();
+  await next(page).click();
+  await expect(next(page)).toBeDisabled();
+  await vote(page,"Device","Can it save a song?",2);
+  await next(page).click();
+  await button(page,/Inspect claim/).click();
+  const source = page.getByRole("dialog",{name:"Check the claim"});
+  await expect(source).toContainText("AI check");
+  await expect(source).not.toContainText("Judge ·");
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(board(page)).toContainText("The daily grind");
+  await button(page,"Previous cue").click();
+  await expect(host(page)).toContainText("sealed");
+  await expect(button(page,"Device")).toHaveCount(0);
+  await playDebate(page);
+  await next(page).click();
+  await vote(page,"Kanly","The recurring problem",3);
+  await next(page).click();
+  await expect(board(page)).toContainText("1 changed");
+  await expect(board(page)).not.toContainText("5.95");
+  await page.keyboard.press("ArrowRight");
+  await expect(next(page)).toHaveText(/Reveal blind verdict/);
+  await next(page).click();
+  await expect(board(page)).toContainText("5.95");
+  await expect(board(page)).toContainText("+3 pts");
+  await button(page,"Open scorecards").click();
+  await expect(page.getByRole("dialog")).toContainText("12 excerpts");
+  await page.locator(".fn-argument").first().click();
+  await expect(page.getByRole("dialog")).toContainText("Judge ·");
+  await button(page,"Close").click();
+  await button(page,"Close").click();
+  await next(page).click();
+  await button(page,"Start 30s").click();
+  await expect(board(page)).toContainText("00:29");
+  await host(page).getByRole("button",{name:"Pause",exact:true}).click();
+  await button(page,"Reset").click();
+  await expect(board(page)).toContainText("00:30");
+  await button(page,"Use a suggested test").click();
+  await next(page).click();
+  await button(page,"Season record").click();
+  await expect(page.getByRole("dialog")).toContainText("+3 pts");
+  await button(page,"Close").click();
+  await next(page).click();
+  await expect(page.getByRole("heading",{ name:"The wrong doorway",exact:true })).toBeVisible();
+});
+
+test("two guest phones, a crowd phone and a projector have separate privileges and reveals", async ({page,browser}) => {
+  test.setTimeout(80000);
+  await page.goto("/studio");
+  await page.getByLabel("Host", {exact:true}).fill("Rae");
+  for (const [i,name] of ["Nora","Eli"].entries()) {
+    await button(page,/Add guest/).click();
+    await page.getByLabel("Guest " + (i+1), { exact:true }).fill(name);
+  }
+  await button(page,"Invite phones").click();
+  await page.getByLabel("Guest network").selectOption("127.0.0.1");
+  await button(page,"Open phone room").click();
+  const code = page.getByLabel("Invitation link");
+  const audience = await code.inputValue();
+  await button(page,"Nora").click();
+  const first = await code.inputValue();
+  await button(page,"Eli").click();
+  const second = await code.inputValue();
+  expect(new Set([first,second,audience]).size).toBe(3);
+  const phone = async (url: string, name?: string) => {
+    const seat = await browser.newPage({ viewport:{ width:390, height:844 }, isMobile:true });
+    await seat.goto(url);
+    if (name) {
+      await seat.getByLabel("Display name").fill(name);
+      await button(seat,/Take my seat/).click();
+    }
+    await expect(seat.getByText("You're in")).toBeVisible();
+    return seat;
+  };
+  const [nora,eli,viewer] = await Promise.all([phone(first),phone(second),phone(audience,"Finn")]);
+  await button(page,"Close").click();
+  const audienceScreen = page.waitForEvent("popup");
+  await button(page,/Audience screen/).click();
+  const screen = await audienceScreen;
+  await pitch(page);
+  await expect(board(screen)).toContainText("Who gets your check?");
+  await expect(screen.getByText("Host desk")).toHaveCount(0);
+  expect(await screen.content()).not.toContain(first.split("#")[1]);
+  await expect(next(page)).toBeDisabled();
+  await button(page,/Rae.*Vote here/).click();
+  await Promise.all([vote(page,"Device","Rae secret",2),vote(nora,"Kanly","Nora secret",3),
+    vote(eli,"Pass"),vote(viewer,"Device","Private viewer line")]);
+  await expect(board(page)).toContainText("3 / 3");
+  await expect(page.locator("body")).not.toContainText("Nora secret");
+  await expect(eli.locator("body")).not.toContainText("Rae secret");
+  await viewer.reload();
+  await expect(viewer.getByText("Private viewer line")).toBeVisible();
+  await next(page).click();
+  const question = "What happens to my project if the company closes?";
+  await viewer.getByRole("textbox").fill(question);
+  await button(viewer,/Send to host/).click();
+  await expect(viewer.getByText(question)).toBeVisible();
+  await expect(nora.locator("body")).not.toContainText(question);
+  for (let i=0;i<6;i++) await next(page).click();
+  await expect(host(page)).toContainText(question);
+  await expect(board(screen)).not.toContainText(question);
+  await button(page,"Approve").click();
+  await button(nora,/Upvote/).click();
+  await expect(host(page)).toContainText(/1 vote/);
+  await button(page,"On air").click();
+  await expect(board(screen)).toContainText(question);
+  await button(page,"Ask a fighter").click();
+  await expect(page.getByRole("dialog")).toContainText("launch file");
+  await page.keyboard.press("Escape");
+  await next(page).click();
+  await button(page,/Rae.*Vote here/).click();
+  await Promise.all([vote(page,"Device","Rae stands",2),vote(nora,"Kanly","Nora stands",3),
+    vote(eli,"Kanly","Eli flips"),vote(viewer,"Kanly","Viewer secret",3)]);
+  await expect(board(page)).toContainText("3 / 3");
+  await expect(host(page)).toContainText("1 of 1 voted");
+  await expect(page.locator("body")).not.toContainText("Nora stands");
+  await expect(screen.locator("body")).not.toContainText("Nora stands");
+  await page.reload();
+  await expect(next(page)).toBeEnabled();
+  await next(page).click();
+  await expect(host(page)).toContainText("Nora stands");
+  await expect(board(page)).toContainText("Kanly");
+  await expect(board(page)).toContainText("S$60k");
+  await expect(board(page)).toContainText("S$25k");
+  await expect(viewer.getByText("Votes are sealed")).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("5.95");
+  await next(page).click();
+  await expect(viewer.getByText("You beat the host!")).toBeVisible();
+  await expect(board(page)).toContainText("5.95");
+  await expect(board(page)).toContainText("2 guests and 1 viewer");
+  await next(page).click();
+  await viewer.getByRole("textbox").fill("Offer a recovery service for studios.");
+  await button(viewer,/Pitch a pivot/).click();
+  await button(page,"Approve").click();
+  await button(page,"On air").click();
+  await expect(page.getByLabel("Proposal for a rematch")).toHaveValue("Offer a recovery service for studios.");
+  await next(page).click();
+  const download = page.waitForEvent("download");
+  await button(page,/Download show notes/).click();
+  const text = await readFile(await (await download).path(),"utf8");
+  expect(text).not.toContain("Viewer secret");
+  expect(text).not.toContain("seat=");
+  expect(text).not.toContain("join=");
+  expect(text).not.toContain("Finn");
+  expect(JSON.parse(text)).toMatchObject({ panelVote:"A", crowdVote:"A", audience:{votedTwice:1,beatHost:1}, changedPanelCalls:1 });
+  await next(page).click();
+  await expect(viewer.getByRole("alert")).toContainText("Lost contact");
+  await Promise.all([screen.close(),nora.close(),eli.close(),viewer.close()]);
+});
+
+test("one device can host all six guests with a split or a pass and no network room", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/studio");
+  await button(page,/Wrong doorway/i).click();
+  await button(page,"Silent").click();
+  const names = ["Jo","Rin","Tom","May","Lea","Bob"];
+  for (const [i,name] of names.entries()) {
+    await button(page,/Add guest/).click();
+    await page.getByLabel("Guest " + (i+1),{exact:true}).fill(name);
+  }
+  await expect(button(page,/Add guest/)).toBeDisabled();
+  await pitch(page);
+  for (const phase of ["opening","final"]) {
+    for (const name of ["Host",...names]) {
+      await button(page,new RegExp(name + ".*Vote here")).click();
+      await vote(page, name === "Host" || phase === "final" ? "Pass" : "ArchLang");
+    }
+    if (phase === "opening") { await playDebate(page); await next(page).click(); }
+  }
+  await next(page).click();
+  await expect(board(page)).toContainText("No deal");
+  await expect(board(page)).toContainText("6 changed");
+  await expect(board(page)).toContainText("Bob");
+  expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+  await next(page).click();
+  await expect(board(page)).toContainText("Pryzmera");
+});
