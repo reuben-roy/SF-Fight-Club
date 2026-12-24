@@ -80,7 +80,7 @@ export default function Screen() {
   const screen = useRef<HTMLDivElement>(null);
   const latest = useRef<Playback | null>(null);
   function sync() {
-    const film = screen.current?.querySelector("video");
+    const film = screen.current?.querySelector<HTMLVideoElement>("video.fn-film");
     const command = latest.current;
     if (!film || !command || film.readyState < 1) return;
     film.playbackRate = command.rate;

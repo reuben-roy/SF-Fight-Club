@@ -1,4 +1,4 @@
-import { useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { type Ballot, type Member, type Side, callName, majority, points, questionForCall, signed, sizes, tally } from "./ballots.js";
 import { type Episode, type Scene, beatOf, corner, criteria, leadingCriterion, opposite, outcomeText, rounds, score, stepOf, winnerLabel } from "./format.js";
@@ -18,6 +18,7 @@ export interface Picture {
   host: string;
   seconds: number;
   currentGuest: string;
+  holdPitch?: boolean;
   spotlight?: string;
   prompt?: string;
   by?: string;
@@ -70,6 +71,26 @@ export function Opening({ video, onEnd, muted, controlled = true }: {
 export function VS({ episode, mini = false }: { episode: Episode; mini?: boolean }) {
   return <div className={"fn-versus" + (mini ? " is-mini" : "")}>
     <strong>{episode.names[0]}</strong><i>vs</i><strong>{episode.names[1]}</strong>
+  </div>;
+}
+
+function Pitch({ id, motion, paused }: { id: string; motion: boolean; paused?: boolean }) {
+  const player = useRef<HTMLVideoElement>(null);
+  const [state, setState] = useState<"loading" | "active" | "done">("loading");
+  const show = motion && state !== "done";
+  useEffect(() => {
+    const video = player.current;
+    if (!video || !show) return;
+    if (paused) { video.pause(); return; }
+    let active = true;
+    void video.play().catch(() => { if (active) setState("done"); });
+    return () => { active = false; video.pause(); };
+  }, [paused,show]);
+  return <div className="fn-cutaway" data-hold={show}>
+    <Product id={id}/>
+    {show && <video ref={player} src={assets + "pitch-" + id + ".mp4"} aria-hidden muted playsInline
+      data-ready={state === "active"} onPlaying={() => setState("active")} onEnded={() => setState("done")}
+      onError={() => setState("done")}/>}
   </div>;
 }
 
@@ -167,7 +188,7 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
       {side && !turn && <div className="fn-demo">
         <div className="fn-product">
           <span className="fn-over">{side === "A" ? "First" : "Second"} pitch　/　Illustration</span>
-          <Product id={episode.record.ids[player]} />
+          <Pitch id={episode.record.ids[player]} motion={!!episode.audio && !picture.reduced} paused={picture.holdPitch}/>
         </div>
         <div><p className="fn-over">In the {side === "A" ? "red" : "blue"} corner</p>
           <h2>{episode.names[player]}</h2><p>{line}</p></div>

@@ -8,7 +8,7 @@ export function Discussion({ episode, row }: { episode: Episode; row: CallCompar
   const { names } = episode;
   const { votes, official, AB, BA, criterion, matched, total } = row;
   return <div className="fn-verdict fn-example">
-    <p className="fn-over">Guest scorecards　/　{criteria[criterion]}　/　{row.weight}% weight</p>
+    <p className="fn-over">Panel scorecards　/　{criteria[criterion]}　/　{row.weight}% weight</p>
     <h2>{matched === total ? "In agreement" : "Make the case"}</h2>
     <p className="fn-logline">{rubricQuestions[criterion]}</p>
     <div className="fn-order">
@@ -31,7 +31,7 @@ export function DiscussionDesk({ episode, rows, selected, select, test }: {
     <p>{passed} of {total} panel marks matched the blind judge. An even call is a vote. Blank answers are skipped.</p>
     <div className="fn-ballots">{rows.map((row) => (
       <button key={row.criterion} aria-pressed={row.criterion === selected.criterion} onClick={() => select(row)}>
-        <b>{criteria[row.criterion]}</b><small>{row.different ? row.different + " differ" : "All agree"}</small>
+        <b>{criteria[row.criterion]}</b><small>{row.different ? row.different + (row.different === 1 ? " differs" : " differ") : "All agree"}</small>
       </button>
     ))}</div>
     <p>{selected.AB !== selected.BA ? "The judge’s two passes differ. " : ""}What evidence would settle this?</p>

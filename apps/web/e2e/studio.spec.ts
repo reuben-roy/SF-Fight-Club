@@ -47,6 +47,25 @@ test("a late projector joins the opening on the paused frame and follows the hos
   await screen.close();
 });
 
+test("the physical pitch pauses with its voice, then hands off to a diagram with a reduced motion fallback", async ({page}) => {
+  await page.goto("/studio");
+  await button(page,/Skip film and start/).click();
+  await next(page).click();
+  const clip = page.locator(".fn-cutaway video");
+  await expect(clip).toHaveAttribute("data-ready","true");
+  await expect(clip).toHaveJSProperty("muted",true);
+  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(4,1);
+  await button(page,/Pause/).click();
+  await expect(clip).toHaveJSProperty("paused",true);
+  await button(page,/Play line/).click();
+  await expect(clip).toHaveCount(0,{ timeout:8500 });
+  await expect(page.getByRole("img",{name:/Illustration/})).toBeVisible();
+  await button(page,"Reduce motion off").click();
+  await next(page).click();
+  await expect(clip).toHaveCount(0);
+  await expect(page.getByRole("img",{name:/Illustration/})).toBeVisible();
+});
+
 test("a host plays the film, reviews an argument and survives a reload without a second prediction", async ({page}) => {
   await page.goto("/");
   await page.getByRole("link",{ name:/Host Fight Night/ }).click();

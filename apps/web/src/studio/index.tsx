@@ -107,6 +107,7 @@ export default function Studio() {
   const promptLine = take?.promoted?.text ?? beat.chapter?.question ?? (beat.side && episode.questions?.[corner(beat.side)]) ??
     "What would you have to prove to get a second meeting?";
   const soundClip = mode !== "Silent" && (mode === "Full cast" || !!beat.side) ? beat.audio : undefined;
+  if (picture && (scene === "pitchA" || scene === "pitchB")) picture.holdPitch = !!dialog || (!!soundClip && !speaking && !mutedMedia);
   const started = !!take;
 
   useEffect(() => {
