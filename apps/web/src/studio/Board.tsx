@@ -172,7 +172,7 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
   const curtain = scene === "hook" || wrap;
   if (scene === "film") return <div className="fn-board fn-cinema"><Opening video={filmRef ?? remote} muted={muted} controlled={!!filmRef} onEnd={onEnd}/></div>;
   const player = side ? corner(side) : 0;
-  const topic = picture.prompt ?? (scene === "rescue" ? episode.rescue : "What would make you walk away?");
+  const topic = picture.prompt ?? (line || (scene === "rescue" ? episode.rescue : "What would make you walk away?"));
   return <section className="fn-board" data-scene={scene} data-backdrop={curtain ? "bay" : chapter ? "ring" : ring ? "floor" : "overhead"}
     data-speaker={side} aria-label="Fight Night stage">
     <div className="fn-bug"><b>SF</b><span>FIGHT CLUB</span></div>
@@ -182,7 +182,7 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
         <p className="fn-over">{wrap ? "After the bell　/　" + episode.title : episode.audio ? "Tonight in San Francisco" : "From the Tower"}</p>
         <h2>{wrap ? episode.names[corner(result.winner)] + " wins" : episode.title}</h2>
         <VS episode={episode} mini />
-        <p className="fn-logline">{wrap ? picture.pivot ? "Rematch pitch · " + picture.pivot : episode.takeaway : line}</p>
+        <p className="fn-logline">{wrap ? picture.pivot ? "Rematch pitch · " + picture.pivot : line || episode.takeaway : line}</p>
       </div>}
       {side && !turn && <div className="fn-demo">
         <div className="fn-product">

@@ -30,7 +30,11 @@
         "r3.v2.B.s1",
         "The install is easy. Trust is the hard part. Let me take the tracks out, and I’ll risk putting them in."
       ]
-    ]
+    ],
+    "ending": {
+      "verdict": "By unanimous decision, Kanly wins! The judges could see a learner coming back tomorrow. They still couldn’t see that first dollar.",
+      "rescue": "Device, you’ve got thirty seconds. If I trusted you with the only copy of my song, what would I pay you to protect?"
+    }
   },
   "blueprint": {
     "intro": "The crew is on site. The doorway is wrong. One startup redraws the plan. The other gets it open before the foreman hangs up. Who gets your check?",
@@ -63,7 +67,11 @@
         "r3.v2.A.s1",
         "Start with the people building design software. They need the same plan every time their agent runs. The playground is their demo."
       ]
-    ]
+    ],
+    "ending": {
+      "verdict": "The viewer takes it by unanimous decision. The foreman has a reason to pay today. But the only stopwatch we’ve seen belongs to the seller.",
+      "rescue": "Save the drafting tool. Three bids by lunch. One paying remodeler. What would you sell them? Thirty seconds."
+    }
   },
   "handoff": {
     "intro": "An engineer has ten minutes to ship. One startup helps her explain the change. The other controls which AI sees her code. Whose problem is worth a bigger check?",
@@ -96,6 +104,10 @@
         "r3.v2.B.s3",
         "What gets lost in the handoff? The draft can leave behind the checks your team set up in the original session."
       ]
-    ]
+    ],
+    "ending": {
+      "verdict": "It’s a knockout for Go Model! The gateway tackles a problem with a budget behind it. But a commercial license doesn’t prove a single sale.",
+      "rescue": "Save the editor. What mistake in a release note could cost a team enough to pay you? You have thirty seconds."
+    }
   }
 }

@@ -322,7 +322,7 @@ export default function Studio() {
             <Board episode={episode} picture={picture} filmRef={film} onEnd={() => next()} muted={mode === "Silent"}/>
             <audio key={scene + mode} ref={audio} src={soundClip ? assets + soundClip + ".mp3" : undefined}
               onPlaying={() => { playing(true); unavailable(false); }} onPause={() => playing(false)}
-              onEnded={() => { playing(false); if (auto && !voting && scene !== "panel") next(); }}/>
+              onEnded={() => { playing(false); if (auto && (scene === "hook" || beat.side)) next(); }}/>
             <div className="fn-transport">
               <button aria-label="Previous cue" disabled={here === 0 || busy} onClick={() => void jump(scenes[here-1]!)}>←</button>
               <div><small>{String(here+1).padStart(2,"0")} / {scenes.length}</small><b>{sceneTitle[scene]}</b></div>
@@ -335,6 +335,8 @@ export default function Studio() {
               <button className="fn-hot" disabled={!canNext} onClick={next}>{scene === "wrap" && session ? "Next fight · keep seats" : action[scene]} <span>→</span></button>
             </div>
             {mutedMedia && <p className="fn-notice">Playback paused or unavailable. Press play or follow the written lines.</p>}
+            {beat.line && (scene === "panel" || (scene === "verdict" && !discussion && !even) || (scene === "wrap" && take.pivot)) &&
+              <p className="fn-read"><b>{mode === "I’ll host" ? "Your line" : "Announcer"}</b>{beat.line}</p>}
             <div className="fn-toolrow">
               {beat.turn && <button onClick={() => openReceipt(beat.turn!.shot.id)}>Inspect claim ↗</button>}
               {!checking && (beat.side || scene === "questions") && <Interview ids={episode.record.ids} available={available}
@@ -359,10 +361,10 @@ export default function Studio() {
               dismiss={() => save({ ...take, checkDismissed: true })}/> :
               voting ? <Booth key={scene} take={take} phase={scene} view={view} cast={cast} busy={busy}/> :
               here >= stepOf("panel") ? <After episode={episode} take={take} seconds={seconds} running={running}
-                compare={comparisons.length ? () => discuss(comparisons[0]) : undefined}
-                spotlight={spotlight} giveFloor={giveFloor}
-                toggle={() => run(!running)} reset={() => { run(false); setSeconds(30); }}
-                pivot={(text) => save({ ...take, pivot: text })} scores={() => show("score")} history={history} test={() => callEven([])}/> :
+                compare={comparisons.length ? () => { pause(); discuss(comparisons[0]); } : undefined}
+                spotlight={spotlight} giveFloor={(name) => { pause(); giveFloor(name); }}
+                toggle={() => { audio.current?.pause(); run(!running); }} reset={() => { run(false); setSeconds(30); }}
+                pivot={(text) => save({ ...take, pivot: text })} scores={() => show("score")} history={history} test={() => { pause(); callEven([]); }}/> :
                 <PromptCard episode={episode} take={take} guest={guest} rotate={() => rotate(guestTurn+1)} suggested={promptLine}/>}
             {scene === "questions" && take.scene === take.furthest && challenge && !review &&
               <button className="fn-dark" disabled={busy || !!lost || (!!session && !view)} onClick={present}>Challenge the evidence</button>}

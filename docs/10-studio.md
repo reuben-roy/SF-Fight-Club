@@ -7,7 +7,7 @@ The audience has one pretend check to write. The first call captures instinct. T
 Run `pnpm install` once at the repository root. Run `pnpm studio` or double-click [Host Fight Night.command](../scripts/Host%20Fight%20Night.command) on macOS. The launcher opens `/studio`. Keep that terminal open. Use a recent Chromium browser for the tested setup.
 
 1. **Choose a fight.** Start with *The first dollar*. The one-minute trailer gives the crowd a taste of the argument without the verdict. Use **Matchup poster** for a public PNG. Send personal seat links separately.
-2. **Choose the sound.** Full cast reads the whole script. I’ll host leaves the intros and voting cues to you. Silent gives you the text and muted films. Use one sound output on the host computer.
+2. **Choose the sound.** Full cast reads all 16 spoken cues in each featured fight. I’ll host leaves you the presenter’s lines, including the verdict and the closing question. Silent gives you the text and muted films. Use one sound output on the host computer.
 3. **Add guests.** Enter your name and up to six distinct guest names. Use the same names across the night for standings. The desk assigns Market, Moat and Execution in rotation. A guest can score more than one round.
 4. **Open Audience screen.** Allow the pop-up and move it to a second display. Double-click the picture for full screen. Share only that window. Leave private votes, interview drafts and personal invitations on the host laptop. The muted screen follows the host, including pauses in the opening.
 5. **Choose how to vote.** With one device, select each seat in turn and hand it over. With phones, choose **Invite phones** and select your private Wi-Fi address. Choose **This computer only** to rehearse in other tabs. Only the audience link belongs on the projector. Give each judge the link or QR on their own tab in the invitations dialog. One link controls one seat.
@@ -40,7 +40,7 @@ These scenarios illustrate the stakes. The people and deadlines are storytelling
 
 **Verdict.** Click **Reveal blind verdict**. Check the two orders and any changes of leader. **Compare panel and AI** shows disagreements on scored criteria. **Challenge the verdict** lets you call one or several criteria even while retaining the other scores and penalties. The hypothetical can lead to sudden death. The recorded result stays fixed.
 
-**Save the runner-up.** Give someone thirty seconds to propose a buyer, a test and a result that would earn a rematch. The timer stops at zero and waits for you. Put a proposal on air, edit it or use the suggestion. Download private show notes before leaving the wrap. **Next fight · keep seats** retains invitations and running points on the phones. The next fight starts with empty ballots and questions. Use **End show** at the desk to close the room. Between fights, use **Show invitations** and **Close phone room**. Stop the terminal with Control-C.
+**Save the runner-up.** Give someone thirty seconds to propose a buyer, a test and a result that would earn a rematch. Let the announcer finish or press **Start 30s** to take over immediately. The timer stops at zero and waits for you. Put a proposal on air, edit it or use the suggestion. Download private show notes before leaving the wrap. **Next fight · keep seats** retains invitations and running points on the phones. The next fight starts with empty ballots and questions. Use **End show** at the desk to close the room. Between fights, use **Show invitations** and **Close phone room**. Stop the terminal with Control-C.
 
 ## How to read the scorebook
 
@@ -56,7 +56,7 @@ The [judge tests](../evals/README.md) found the intended stronger excerpt in bot
 
 ## Privacy and controls
 
-- Leave the host on loopback. A phone room opens a temporary HTTP port on one selected interface for up to four hours. It accepts up to 150 members including the panel. This is a software limit. Test coverage uses local browser sessions. Rehearse with real phones before inviting a crowd.
+- Leave the host on loopback. A phone room opens a temporary HTTP port on one selected interface for up to four hours. It accepts up to 150 members including the panel. This is a software limit. A local simulation filled the room with a host, six guests and 143 spectator sessions. The 151st seat was refused. Rehearse on the venue Wi-Fi with real phones before inviting a crowd.
 - Use trusted private Wi-Fi. The phone connection is unencrypted. Treat guest links and QR codes as seat credentials. Anyone holding one can act for that seat. A spectator with the audience link can join the room. Project only the audience invitation. End the show to invalidate all invites.
 - The room keeps votes in server memory. The host tab saves the current take and invitations in session storage for reloads. Each spectator's browser can retain a seat token in local storage to reconnect. The host's **Season record** persists panel names, points, match results and participation counts locally. Use **Clear local scores** there to remove them.
 - Keep the exported notes private. They include panel names, calls, reasons, marks, approved questions, group totals and the rescue proposal. The PNG poster excludes those details. Announce the public panel reveal and moderation rules before rolling.

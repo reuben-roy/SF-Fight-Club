@@ -46,8 +46,24 @@ describe("Fight Night recordings", () => {
         if (audio) assets.add(audio + ".mp3");
       }
     }
-    expect([...assets].filter((f) => f.endsWith(".mp3"))).toHaveLength(30);
+    expect([...assets].filter((f) => f.endsWith(".mp3"))).toHaveLength(38);
     for (const file of assets) expect(statSync(new URL("../public/media/studio/" + file,import.meta.url)).size).toBeGreaterThan(1000);
+  });
+  it("reserves the recorded ending for the right result and the explicit reveal", () => {
+    for (const [i,feature] of features.entries()) {
+      const result = feature.record.resolution;
+      const decision = beatOf(feature,"verdict");
+      expect(decision.line).toContain(result.outcome === "KO" ? "knockout" : "unanimous decision");
+      expect(result.winner).toBe(i === 0 ? "A" : "B");
+      for (const scene of scenes) {
+        const beat = beatOf(feature,scene);
+        if (scene !== "film") {
+          expect(beat.audio).toBeTruthy();
+          expect(beat.line.trim()).toBeTruthy();
+        }
+        if (scene !== "verdict") expect(beat.audio).not.toBe(decision.audio);
+      }
+    }
   });
 
   it.each(features)("links each voice beat in $id to an intact argument, citation and both judge passes", (episode) => {

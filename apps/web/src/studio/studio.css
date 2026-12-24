@@ -124,6 +124,8 @@
 .fn .fn-transport > button:not(.fn-hot), .fn .fn-toolrow > button, .fn .fn-camera button { color: var(--fn-paper); font: 620 14px/1.25 system-ui; padding: 10px 14px; background: #171624; border: 1px solid var(--fn-hair); border-radius: 5px; min-height: 42px; }
 .fn .fn-transport > button:not(.fn-hot):hover,.fn .fn-toolrow > button:hover,.fn .fn-camera button:hover,.fn .fn-toolrow > button[aria-pressed=true] { border-color: #ff8c5e; }
 .fn-transport > div { display: grid; margin-right: auto; color: #f5ead5; }
+.fn-set .fn-read { margin: 15px 0; line-height: 1.45; font-size: 16px; text-wrap: pretty; }
+.fn-set .fn-read b { font: 700 12px var(--fn-mono); color: #ffc38a; text-transform: uppercase; margin-right: 13px; }
 .fn-transport small { color: #c8b7b5; font: 620 11px/1.3 var(--fn-mono); }
 .fn .fn-transport .fn-hot { min-height: 46px; font-size: 15px; }
 .fn-toolrow { margin-top: 14px; gap: 8px; flex-wrap: wrap; }

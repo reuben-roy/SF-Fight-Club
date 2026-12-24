@@ -76,7 +76,7 @@ function feature(id: Feature): Episode {
     return { title, question, turns };
   });
   return {
-    ...data, id, record, chapters, hook: script.intro, audio: id,
+    ...data, id, record, chapters, hook: script.intro, audio: id, ending: script.ending,
     pitches: [script.pitches[0]!, script.pitches[1]!],
     names: [castOf(record.ids[0])!.name, castOf(record.ids[1])!.name],
   };

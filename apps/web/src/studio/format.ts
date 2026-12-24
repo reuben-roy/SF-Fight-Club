@@ -29,6 +29,8 @@ export const criteria: Record<CriterionId, string> = {
   moat: "Defensibility", timing: "Timing", gtm: "Reaching buyers", feasibility: "Feasibility", scale: "Scale",
 };
 export const briefVoice = {
+  questions: "Now it’s your turn. What did they just ask you to believe? Pick a claim. Make them prove it.",
+  wrap: "That’s the bell. One judge still hasn’t voted. Go find a customer and ask them. Would you pay?",
   opening: "First impressions. Pick a corner and tell us what could change your mind.",
   final: "Last call. Stand by your pick, switch sides, or walk away.",
   panel: "The panel has spoken. Let’s open the judges’ scorecards.",
@@ -50,6 +52,7 @@ export interface Episode {
   issue: string;
   hook: string;
   audio?: string;
+  ending?: { verdict: string; rescue: string };
   names: [string, string];
   briefs: [string, string];
   questions?: [string, string];
@@ -82,10 +85,27 @@ export function beatOf(episode: Episode, scene: Scene) {
   const reply = scene.startsWith("counter");
   const turn = chapter?.turns[reply ? 1 : 0];
   const side = scene === "pitchA" ? "A" : scene === "pitchB" ? "B" : turn?.shot.fighter;
-  const line = scene === "hook" ? episode.hook : turn?.line ?? (side ? episode.pitches[corner(side)]
-    : scene === "opening" || scene === "final" || scene === "panel" ? briefVoice[scene] : "");
-  const audio = scene === "hook" ? episode.audio : turn?.audio ?? (side && episode.audio ? episode.audio + "-" + side
-    : scene === "opening" || scene === "final" || scene === "panel" ? scene : undefined);
+  let line = "";
+  let audio: string | undefined;
+  if (scene === "hook") {
+    line = episode.hook;
+    audio = episode.audio;
+  } else if (turn) {
+    line = turn.line;
+    audio = turn.audio;
+  } else if (side) {
+    line = episode.pitches[corner(side)];
+    audio = episode.audio && episode.audio + "-" + side;
+  } else if (scene === "opening" || scene === "final" || scene === "panel") {
+    line = briefVoice[scene];
+    audio = scene;
+  } else if (episode.ending && (scene === "questions" || scene === "wrap")) {
+    line = briefVoice[scene];
+    audio = scene === "questions" ? "floor" : scene;
+  } else if (episode.ending && (scene === "verdict" || scene === "rescue")) {
+    line = episode.ending[scene];
+    audio = episode.audio + "-" + scene;
+  }
   return { chapter, turn, index, reply, side, line, audio };
 }
 export function score(value: number) {
