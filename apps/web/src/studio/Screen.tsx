@@ -7,7 +7,16 @@ type Message = { kind: "picture"; value: Picture } | { kind: "offline" | "ready"
   | { kind: "playback"; time: number; playing: boolean };
 const channel = (token: string) => new BroadcastChannel("sf-night-screen-" + token);
 export function useScreen(picture: Picture | null, video: HTMLVideoElement | null) {
-  const [token] = useState(() => crypto.randomUUID());
+  const [token] = useState(() => {
+    const key = "fight-night/display";
+    const fresh = crypto.randomUUID();
+    try {
+      const saved = sessionStorage.getItem(key);
+      if (saved) return saved;
+      sessionStorage.setItem(key,fresh);
+    } catch { /* A fresh screen can still connect. */ }
+    return fresh;
+  });
   const [error, warn] = useState(false);
   const display = useRef<Window | null>(null);
   const frame = useRef(picture);
@@ -19,7 +28,9 @@ export function useScreen(picture: Picture | null, video: HTMLVideoElement | nul
     bus.onmessage = (event: MessageEvent<Message>) => {
       if (event.data.kind === "ready" && frame.current) bus.postMessage({ kind: "picture", value: frame.current });
     };
-    return () => { bus.postMessage({ kind: "offline" }); bus.close(); port.current = null; };
+    const leave = () => bus.postMessage({ kind: "offline" });
+    window.addEventListener("pagehide", leave);
+    return () => { window.removeEventListener("pagehide",leave); leave(); bus.close(); port.current = null; };
   }, [token]);
   useEffect(() => {
     frame.current = picture;

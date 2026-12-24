@@ -156,6 +156,8 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await page.reload();
   await expect(next(page)).toBeEnabled();
   await next(page).click();
+  await expect(board(screen)).toContainText("Nora");
+  await expect(board(screen)).not.toContainText("Nora stands");
   await expect(host(page)).toContainText("Nora stands");
   await expect(board(page)).toContainText("Kanly");
   await expect(board(page)).toContainText("S$60k");
@@ -163,6 +165,7 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await expect(viewer.getByText("Votes are sealed")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("5.95");
   await next(page).click();
+  await expect(board(screen)).toContainText("5.95");
   await expect(viewer.getByText("You beat the host!")).toBeVisible();
   await expect(board(page)).toContainText("5.95");
   await expect(board(page)).toContainText("2 guests and 1 viewer");
