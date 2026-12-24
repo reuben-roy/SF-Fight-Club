@@ -238,6 +238,41 @@ export function other(slot: Slot): Slot {
   return slot === "A" ? "B" : "A";
 }
 
+/** The shooter of the last turn to have started by `timeMs`, else "A". */
+export function lastShooterAt(timeline: ArenaTimeline, timeMs: number): Slot {
+  let shooter: Slot = "A";
+  for (const turn of timeline.turns) {
+    if (turn.startMs > timeMs) break;
+    shooter = turn.cue.shooter;
+  }
+  return shooter;
+}
+
+/**
+ * The fighter staged in the foreground (seen from behind) for this frame.
+ * Between turns (scorecard, round title, outcome) the last aired turn's
+ * shooter keeps the foreground, so the canvas, the plates and the hammer
+ * FX all agree on who stands where.
+ */
+export function foregroundSlot(state: ArenaState, timeline: ArenaTimeline): Slot {
+  if (state.winnerCue) return state.winnerCue.winner;
+  if (state.finisherCue) return state.finisherCue.winner;
+  if (state.turn) return state.turn.window.cue.shooter;
+  return lastShooterAt(timeline, state.timeMs);
+}
+
+/**
+ * Foreground for DOM overlays: during turn_start the plates swap at the
+ * same midpoint where the canvas fighters flip staging, not a phase early.
+ */
+export function displayForegroundSlot(state: ArenaState, timeline: ArenaTimeline): Slot {
+  const settled = foregroundSlot(state, timeline);
+  const turn = state.turn;
+  if (!turn || turn.phase !== "turn_start" || turn.phaseProgress >= 0.5) return settled;
+  const previous = timeline.turns.find((entry) => entry.turn === turn.window.turn - 1);
+  return previous?.cue.shooter ?? settled;
+}
+
 export function damageTarget(cue: ShotCue | HammerCue): Slot {
   if (cue.kind === "hammer") return cue.target;
   return cue.outcome === "backfire" ? cue.shooter : other(cue.shooter);

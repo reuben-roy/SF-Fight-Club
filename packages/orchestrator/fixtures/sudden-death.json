@@ -298,49 +298,49 @@
                 "shotId": "r1.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on problem, so the pain claim ties."
               },
               {
                 "shotId": "r1.v1.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for market, so the size claim ties."
               },
               {
                 "shotId": "r1.v2.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the problem estimate and adds no new evidence."
               },
               {
                 "shotId": "r1.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on market."
               },
               {
                 "shotId": "r1.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on problem, so the pain claim ties."
               },
               {
                 "shotId": "r1.v1.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for market, so the size claim ties."
               },
               {
                 "shotId": "r1.v2.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the problem estimate and adds no new evidence."
               },
               {
                 "shotId": "r1.v2.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on market."
               }
             ],
             "injectionSuspected": false,
@@ -403,49 +403,49 @@
                 "shotId": "r1.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on problem, so the pain claim ties."
               },
               {
                 "shotId": "r1.v1.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for market, so the size claim ties."
               },
               {
                 "shotId": "r1.v2.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the problem estimate and adds no new evidence."
               },
               {
                 "shotId": "r1.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on market."
               },
               {
                 "shotId": "r1.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on problem, so the pain claim ties."
               },
               {
                 "shotId": "r1.v1.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for market, so the size claim ties."
               },
               {
                 "shotId": "r1.v2.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the problem estimate and adds no new evidence."
               },
               {
                 "shotId": "r1.v2.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on market."
               }
             ],
             "injectionSuspected": false,
@@ -716,49 +716,49 @@
                 "shotId": "r2.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on differentiation, so the pain claim ties."
               },
               {
                 "shotId": "r2.v1.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for moat, so the size claim ties."
               },
               {
                 "shotId": "r2.v2.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the differentiation estimate and adds no new evidence."
               },
               {
                 "shotId": "r2.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on moat."
               },
               {
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on differentiation, so the pain claim ties."
               },
               {
                 "shotId": "r2.v1.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for moat, so the size claim ties."
               },
               {
                 "shotId": "r2.v2.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the differentiation estimate and adds no new evidence."
               },
               {
                 "shotId": "r2.v2.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on moat."
               }
             ],
             "injectionSuspected": false,
@@ -821,49 +821,49 @@
                 "shotId": "r2.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on differentiation, so the pain claim ties."
               },
               {
                 "shotId": "r2.v1.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for moat, so the size claim ties."
               },
               {
                 "shotId": "r2.v2.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the differentiation estimate and adds no new evidence."
               },
               {
                 "shotId": "r2.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on moat."
               },
               {
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on differentiation, so the pain claim ties."
               },
               {
                 "shotId": "r2.v1.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for moat, so the size claim ties."
               },
               {
                 "shotId": "r2.v2.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the differentiation estimate and adds no new evidence."
               },
               {
                 "shotId": "r2.v2.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on moat."
               }
             ],
             "injectionSuspected": false,
@@ -1134,49 +1134,49 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on gtm, so the pain claim ties."
               },
               {
                 "shotId": "r3.v1.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for feasibility, so the size claim ties."
               },
               {
                 "shotId": "r3.v2.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the gtm estimate and adds no new evidence."
               },
               {
                 "shotId": "r3.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on feasibility."
               },
               {
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on gtm, so the pain claim ties."
               },
               {
                 "shotId": "r3.v1.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for feasibility, so the size claim ties."
               },
               {
                 "shotId": "r3.v2.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the gtm estimate and adds no new evidence."
               },
               {
                 "shotId": "r3.v2.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on feasibility."
               }
             ],
             "injectionSuspected": false,
@@ -1239,49 +1239,49 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on gtm, so the pain claim ties."
               },
               {
                 "shotId": "r3.v1.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for feasibility, so the size claim ties."
               },
               {
                 "shotId": "r3.v2.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the gtm estimate and adds no new evidence."
               },
               {
                 "shotId": "r3.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on feasibility."
               },
               {
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a real customer on gtm, so the pain claim ties."
               },
               {
                 "shotId": "r3.v1.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Both sides name a buyer for feasibility, so the size claim ties."
               },
               {
                 "shotId": "r3.v2.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "The counter repeats the gtm estimate and adds no new evidence."
               },
               {
                 "shotId": "r3.v2.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Nothing in this volley separates the two ideas on feasibility."
               }
             ],
             "injectionSuspected": false,

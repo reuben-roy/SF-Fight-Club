@@ -118,6 +118,27 @@ export {
 export type { OrgChart, OrgNode, OrgTitle } from "./orgchart.js";
 
 export {
+  INVESTOR_RISK_STYLES,
+  SHARK_REBUTTAL_STANCES,
+  investorEvaluationSchema,
+  investorFloorSummarySchema,
+  investorPersonaSchema,
+  investorRiskStyleSchema,
+  sharkRebuttalRequestSchema,
+  sharkRebuttalResponseSchema,
+  sharkRebuttalStanceSchema,
+} from "./investors.js";
+export type {
+  InvestorEvaluation,
+  InvestorFloorSummary,
+  InvestorPersona,
+  InvestorRiskStyle,
+  SharkRebuttalRequest,
+  SharkRebuttalResponse,
+  SharkRebuttalStance,
+} from "./investors.js";
+
+export {
   broadcastScriptSchema,
   criterionResultSchema,
   cueSchema,

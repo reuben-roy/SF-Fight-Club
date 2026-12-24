@@ -1,0 +1,126 @@
+.ask-fighter,
+.interview button {
+  background: #232339;
+  color: #fff6dd;
+  border: 1px solid #59596e;
+  border-radius: 4px;
+  padding: 10px 13px;
+  font:
+    700 14px/1.2 ui-monospace,
+    monospace;
+}
+.interview {
+  width: min(820px, 96vw);
+  max-height: 94svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #191927;
+  border: 1px solid #737189;
+  border-top: 5px solid #ffcd47;
+  color: #fff6dd;
+  padding: clamp(14px, 3vw, 36px);
+  box-shadow: 0 30px 100px #070617aa;
+  font: 16px/1.45 var(--font-body);
+}
+.interview::backdrop {
+  background: #070718c9;
+  backdrop-filter: blur(6px);
+}
+.interview-top,
+.interview-send,
+.interview-tabs,
+.suggestions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.interview-top {
+  justify-content: space-between;
+  color: #ffcf57;
+  font: 700 14px monospace;
+}
+.interview-tabs {
+  margin: 18px 0;
+}
+.interview-tabs button {
+  flex: 1;
+}
+.interview button[aria-pressed="true"],
+.interview button[type="submit"] {
+  background: #ffcd47;
+  color: #191927;
+}
+.interview button:disabled {
+  opacity: 0.55;
+}
+.interview .asked,
+.interview blockquote {
+  font-size: clamp(18px, 1.5vw, 25px);
+  margin: 20px 0;
+  line-height: 1.28;
+}
+.interview h2 {
+  font: 700 15px monospace;
+  color: #ffcf57;
+  text-transform: uppercase;
+}
+.interview .spoken {
+  font-size: clamp(21px, 2vw, 32px);
+  font-weight: 630;
+  line-height: 1.24;
+  margin: 12px 0 22px;
+  text-wrap: pretty;
+}
+.interview .checked,
+.interview small {
+  color: #c4c5d6;
+  font: 13px/1.5 monospace;
+}
+.interview summary {
+  cursor: pointer;
+  padding: 9px 0;
+  color: #99ddff;
+  font-weight: 600;
+}
+.interview details p {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.interview form {
+  margin: 18px 0;
+}
+.interview input {
+  border: 2px solid #747484;
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  padding: 12px;
+  color: #171723;
+  background: #fffaf1;
+  border-radius: 3px;
+}
+.interview .interview-send {
+  margin: 10px 0;
+  align-items: stretch;
+}
+.interview .suggestions {
+  flex-wrap: wrap;
+}
+.interview .suggestions button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.interview [role="alert"] {
+  color: #ffad91;
+}
+@media (max-width: 600px) {
+  .interview .interview-send {
+    flex-direction: column;
+  }
+  .interview .interview-top {
+    font-size: 11px;
+  }
+  .interview .interview-top button {
+    font-size: 11px;
+  }
+}

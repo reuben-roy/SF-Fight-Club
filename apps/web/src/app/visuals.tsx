@@ -96,7 +96,7 @@ export function HeroStage(): ReactElement {
         timeOfDay: "sunset",
         cameraX: STAGE_WIDTH / 2,
         cameraZoom: 1,
-        fog: true,
+        fog: false,
         timeMs,
         reducedMotion,
       });

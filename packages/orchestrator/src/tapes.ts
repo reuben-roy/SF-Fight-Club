@@ -81,6 +81,8 @@ interface SidePlan {
   v2: ShotModelOutput[];
   /** Per-shot judge overrides keyed by volley and 1-based shot, e.g. `v1.s2`. */
   verdicts?: Readonly<Record<string, ShotVerdictOverride>>;
+  /** Grounded one-line judge rationales, keyed like `verdicts`. Every shot needs one. */
+  notes: Readonly<Record<string, string>>;
 }
 
 function tapeFromPlans(
@@ -109,18 +111,22 @@ function tapeFromPlans(
       for (const volley of [1, 2] as const) {
         const shots = plans[round][slot][volley === 1 ? "v1" : "v2"];
         const overrides = plans[round][slot].verdicts;
+        const notes = plans[round][slot].notes;
         steps[stepKey.volley(round, volley, slot)] = output({ shots });
         const ids = shots.map((_, index) => `${volleyScope(round, volley, slot)}.s${index + 1}`);
         steps[stepKey.factcheck(round, volley, slot)] = output(factChecks(ids, shots));
         ids.forEach((id, index) => {
           const shot = shots[index];
           if (!shot) return;
-          const override = overrides?.[`v${volley}.s${index + 1}`];
+          const key = `v${volley}.s${index + 1}`;
+          const override = overrides?.[key];
+          const note = override?.note ?? notes[key];
+          if (!note) throw new Error(`tape shot ${id} needs a grounded judge note`);
           verdicts.push({
             shotId: id,
             verdict: override?.verdict ?? (shot.type === "defense" ? "glancing" : "landed"),
             impact: override?.impact ?? (shot.type === "defense" ? 1 : 2),
-            note: override?.note ?? "Scored from the claim.",
+            note,
           });
         });
       }
@@ -148,6 +154,10 @@ function permitPlans(): Record<RoundNumber, Record<Slot, SidePlan>> {
           "v1.s1": { verdict: "landed", impact: 3, note: "The backlog is dated and specific." },
           "v1.s2": { verdict: "parried", impact: 2, note: "Forecasts can be bought per venue." },
         },
+        notes: {
+          "v2.s1": "An inconvenience is not a cost, so the answer holds.",
+          "v2.s2": "Expediter fees show a payer already exists for the chase.",
+        },
       },
       B: {
         v1: [
@@ -163,6 +173,10 @@ function permitPlans(): Record<RoundNumber, Record<Slot, SidePlan>> {
           "v1.s1": { verdict: "parried", impact: 2, note: "The sidewalk clears, but covers already exist." },
           "v1.s2": { verdict: "glancing", impact: 1, note: "One city still needs a permit desk." },
           "v2.s2": { verdict: "glancing", impact: 1, note: "The budget objection is real but small." },
+        },
+        notes: {
+          "v2.s1": "A months-long baseline is exactly the delay the opener priced.",
+          "v2.s3": "Ops budgets do hide forecast spend, so the small-budget jab is answered.",
         },
       },
     },
@@ -180,6 +194,10 @@ function permitPlans(): Record<RoundNumber, Record<Slot, SidePlan>> {
           "v1.s1": { verdict: "glancing", impact: 1, note: "Chasing is real, but not yet a wedge." },
           "v1.s2": { verdict: "whiff", impact: 0, note: "Permit history exports more easily than claimed." },
         },
+        notes: {
+          "v2.s1": "A feed stops at the data and the chase is the work, so the defense holds.",
+          "v2.s2": "Short-staffed departments are named, but no hiring memo is cited.",
+        },
       },
       B: {
         v1: [
@@ -193,6 +211,10 @@ function permitPlans(): Record<RoundNumber, Record<Slot, SidePlan>> {
         verdicts: {
           "v1.s2": { verdict: "glancing", impact: 1, note: "Cheap sensors help, but commitments stay short." },
           "v2.s2": { verdict: "glancing", impact: 1, note: "A station network is a thin moat." },
+        },
+        notes: {
+          "v1.s1": "Public feeds do carry the data, though no feed is named.",
+          "v2.s1": "Public data is enough to forecast, so the feature framing is answered.",
         },
       },
     },
@@ -210,6 +232,10 @@ function permitPlans(): Record<RoundNumber, Record<Slot, SidePlan>> {
           "v1.s1": { verdict: "landed", impact: 3, note: "The expediter channel is named and already paying." },
           "v2.s2": { verdict: "whiff", impact: 0, note: "Public data shortens the install." },
         },
+        notes: {
+          "v1.s2": "No second city is cited, so the repeat claim stays thin.",
+          "v2.s1": "The locker holds no forty percent figure, so the defense is right.",
+        },
       },
       B: {
         v1: [
@@ -222,6 +248,11 @@ function permitPlans(): Record<RoundNumber, Record<Slot, SidePlan>> {
         ],
         verdicts: {
           "v2.s2": { verdict: "whiff", impact: 0, note: "Coastal patios are a narrow slice." },
+        },
+        notes: {
+          "v1.s1": "E404 is not in the locker, so the ten-thousand figure cannot be checked.",
+          "v1.s2": "Public data does make a launch quick, with no build risk named.",
+          "v2.s1": "A long cycle through incumbents is asserted, not dated.",
         },
       },
     },
@@ -242,6 +273,12 @@ function tiedPlans(): Record<RoundNumber, Record<Slot, SidePlan>> {
         pitch(first, `${slot} answers back`, "The counter keeps the same estimate."),
         pitch(second, `${slot} presses on`, "Nothing here separates the two ideas."),
       ],
+      notes: {
+        "v1.s1": `Both sides name a real customer on ${first}, so the pain claim ties.`,
+        "v1.s2": `Both sides name a buyer for ${second}, so the size claim ties.`,
+        "v2.s1": `The counter repeats the ${first} estimate and adds no new evidence.`,
+        "v2.s2": `Nothing in this volley separates the two ideas on ${second}.`,
+      },
     });
     plans[round] = { A: side("A"), B: side("B") };
   }

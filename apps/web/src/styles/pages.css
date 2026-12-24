@@ -85,7 +85,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center 30%;
   image-rendering: pixelated;
 }
 
@@ -1589,3 +1589,436 @@
     width: 100%;
   }
 }
+
+.sfc-episode {
+  width: 100%;
+  margin-block: 1rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border: 1px solid var(--line, currentColor);
+}
+
+.sfc-episode :is(h2, h3, p, ul) {
+  margin-block: 0 0.45rem;
+}
+
+.sfc-episode li + li {
+  margin-top: 0.3rem;
+}
+
+.sfc-slip__prediction {
+  display: grid;
+  gap: 0.45rem;
+  margin-block: 0.8rem;
+}
+
+.sfc-slip__prediction label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sfc-slip__prediction input {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+}
+
+.sfc-slip__prediction p {
+  margin: 0;
+}
+
+.phase2-page {
+  padding-block: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.phase2-panel {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid currentColor;
+  overflow-wrap: anywhere;
+}
+
+.phase2-panel h2,
+.phase2-panel h3 {
+  margin: 0 0 var(--space-2);
+}
+
+.phase2-panel p,
+.phase2-panel details,
+.phase2-panel form {
+  margin: var(--space-2) 0;
+}
+
+.phase2-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.phase2-panel a {
+  text-decoration: underline;
+}
+
+.phase2-panel label {
+  display: grid;
+  gap: var(--space-1);
+  width: min(100%, 32rem);
+  margin-block: var(--space-2);
+  font-weight: 700;
+}
+
+.phase2-panel input,
+.phase2-panel select {
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-2);
+  border: 1px solid currentColor;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.phase2-grid,
+.phase2-sharks,
+.phase2-market {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.phase2-market dd {
+  margin: 0;
+}
+
+.phase2-market dt {
+  font-weight: 700;
+}
+
+.phase2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+
+.phase2-capital {
+  height: 0.6rem;
+  background: var(--sun-3);
+  margin-block: var(--space-3);
+}
+
+.phase2-capital > span {
+  display: block;
+  height: 100%;
+  background: #277cb3;
+}
+
+.phase2-thread {
+  padding-inline-start: var(--space-4);
+}
+
+.phase2-floor .phase2-panel {
+  background: var(--night);
+  color: var(--paper);
+}
+
+/* Redesign: tonight's card, bout anatomy, tale compare ------------------ */
+
+.sfc-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.sfc-boutcard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: var(--space-4);
+  border: var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+  text-decoration: none;
+}
+
+.sfc-boutcard:hover {
+  background: var(--paper-2);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard);
+}
+
+.sfc-boutcard__round {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-11);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.sfc-boutcard__names {
+  font-family: var(--font-pixel);
+  font-size: var(--type-28);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.sfc-boutcard__names em {
+  font-style: normal;
+  color: var(--sun-4);
+}
+
+.sfc-boutcard__meta {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-11);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.sfc-card-list__empty {
+  padding: var(--space-4);
+  border: 2px dashed var(--line-2);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-13);
+  color: var(--ink-3);
+}
+
+.sfc-progress__pips {
+  display: flex;
+  gap: 4px;
+}
+
+.sfc-progress__pips i {
+  width: 22px;
+  height: 10px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.sfc-progress__pips i[data-filled="true"] {
+  background: var(--sun-3);
+}
+
+.sfc-home__scoring-note {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-13);
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+
+.sfc-fieldcard__meta {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-11);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.sfc-fieldcard__clout {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+  margin-top: 2px;
+}
+
+.sfc-fieldcard__clout-fill {
+  display: block;
+  height: 100%;
+  background: var(--stripe-bands-x);
+}
+
+/* Bout anatomy (shared by home + pre-fight) ------------------------------ */
+
+.sfc-bout-anatomy__rounds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.sfc-bout-round {
+  border: var(--border);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-hard-sm);
+  padding: var(--space-4);
+  min-width: 0;
+}
+
+.sfc-bout-round[data-element="market"] {
+  border-top: 8px solid var(--el-market);
+}
+
+.sfc-bout-round[data-element="moat"] {
+  border-top: 8px solid var(--el-moat);
+}
+
+.sfc-bout-round[data-element="execution"] {
+  border-top: 8px solid var(--el-execution);
+}
+
+.sfc-bout-round header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  border-bottom: var(--border);
+  padding-bottom: 6px;
+}
+
+.sfc-bout-round__tag {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-11);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.sfc-bout-round h3 {
+  font-family: var(--font-pixel);
+  font-size: var(--type-28);
+  line-height: 1;
+}
+
+.sfc-bout-round__stakes {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-11);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.sfc-bout-round__tagline {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.sfc-bout-round ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sfc-bout-round li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.sfc-bout-round li em {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-11);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.sfc-bout-round li strong {
+  font-family: var(--font-pixel);
+  font-size: var(--type-20);
+  font-weight: 400;
+}
+
+.sfc-bout-anatomy__identity {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 2px dashed var(--line-2);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-13);
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+/* Tale compare (pre-fight) ------------------------------------------------ */
+
+.sfc-tale-compare {
+  border: var(--border);
+  background: var(--paper);
+  box-shadow: var(--shadow-hard-sm);
+  padding: var(--space-4) var(--space-5);
+}
+
+.sfc-tale-compare__title {
+  font-family: var(--font-pixel);
+  font-size: var(--type-28);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.sfc-tale-compare__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-13);
+}
+
+.sfc-tale-compare__table th,
+.sfc-tale-compare__table td {
+  padding: 7px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.sfc-tale-compare__table th {
+  text-align: center;
+  font-size: var(--type-mono-11);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  width: 34%;
+}
+
+.sfc-tale-compare__table td[data-corner="a"] {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.sfc-tale-compare__table td[data-corner="b"] {
+  text-align: right;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.sfc-tale-compare__note {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-11);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .sfc-bout-anatomy__rounds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .sfc-card-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sfc-hero-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sfc-hero-actions .sfc-hero__cta { margin: 0; }
+.sfc-hero-actions > a:last-child { background: #151524; color: #fff8de; border: 2px solid; }
+.sfc-brief summary { cursor: pointer; color: var(--sun-1); padding: 8px 0; }
+.sfc-brief[open] > * { margin-bottom: 12px; }

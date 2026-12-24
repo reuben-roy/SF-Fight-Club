@@ -7,12 +7,12 @@
  * stamp, so nothing on this page can place a bet once the match is locked.
  */
 
-import { useState, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 
 import { Icon } from "../art/icons.js";
-import type { MatchOdds } from "../data/store.js";
+import { HOST_REASON_LIMIT, type HostPick, type MatchOdds } from "../data/store.js";
 import { classNames, Stamp } from "../styles/components.js";
-import { CHIP_VALUES, STARTING_WALLET } from "./odds.js";
+import { CHIP_VALUES, isValidStake } from "./odds.js";
 
 export interface SlipBet {
   id: string;
@@ -29,22 +29,36 @@ export interface BetSlipProps {
   wallet: number;
   canBet: boolean;
   bets?: readonly SlipBet[];
+  hostPick: HostPick | null;
+  onPick: (entrantId: string, reason: string) => void;
   onPlace: (entrantId: string, stake: number) => void;
 }
 
 export function BetSlip(props: BetSlipProps): ReactElement {
-  const [side, setSide] = useState<string>(props.aId);
+  const [draft, setDraft] = useState({ entrantId: props.hostPick?.entrantId ?? props.aId, text: props.hostPick?.reason ?? "" });
   const [custom, setCustom] = useState("");
   const [preview, setPreview] = useState(0);
 
-  const selectedIsA = side !== props.bId;
+  const selectedIsA = props.hostPick?.entrantId !== props.bId;
+  const selectedId = selectedIsA ? props.aId : props.bId;
+  const savedReason = props.hostPick?.reason ?? "";
+  const reason = draft.entrantId === selectedId ? draft.text : savedReason;
+  useEffect(() => {
+    setDraft((previous) => previous.entrantId === selectedId ? previous : { entrantId: selectedId, text: savedReason });
+  }, [selectedId, savedReason]);
+
+  const pick = (entrantId: string): void => {
+    const nextReason = props.hostPick?.entrantId === entrantId ? reason : "";
+    setDraft({ entrantId, text: nextReason });
+    props.onPick(entrantId, nextReason);
+  };
   const selectedOdds = props.odds ? (selectedIsA ? props.odds.oddsA : props.odds.oddsB) : null;
   const estimate = selectedOdds === null ? 0 : Math.floor(preview * selectedOdds);
 
   const place = (stake: number): void => {
-    if (!props.canBet) return;
+    if (!props.canBet || !isValidStake(stake, props.wallet)) return;
     setPreview(stake);
-    props.onPlace(selectedIsA ? props.aId : props.bId, stake);
+    props.onPlace(selectedId, stake);
   };
 
   const placeMax = (): void => place(props.wallet);
@@ -67,7 +81,7 @@ export function BetSlip(props: BetSlipProps): ReactElement {
       <header className="sfc-slip__head">
         <h2>Bet slip</h2>
         <span className="sfc-slip__wallet">
-          wallet S${props.wallet} of S${STARTING_WALLET}
+          wallet S${props.wallet}
         </span>
       </header>
 
@@ -82,7 +96,7 @@ export function BetSlip(props: BetSlipProps): ReactElement {
             name="bet-side"
             className="sfc-slip__radio"
             checked={selectedIsA}
-            onChange={() => setSide(props.aId)}
+            onChange={() => pick(props.aId)}
             disabled={!props.canBet}
           />
           <span className="sfc-slip__pick">Left corner</span>
@@ -99,13 +113,38 @@ export function BetSlip(props: BetSlipProps): ReactElement {
             name="bet-side"
             className="sfc-slip__radio"
             checked={!selectedIsA}
-            onChange={() => setSide(props.bId)}
+            onChange={() => pick(props.bId)}
             disabled={!props.canBet}
           />
           <span className="sfc-slip__pick">Right corner</span>
           <span className="sfc-slip__name">{props.bName}</span>
           <span className="sfc-slip__odds">{props.odds ? `${props.odds.oddsB.toFixed(2)}x` : "—"}</span>
         </label>
+      </div>
+
+      <div className="sfc-slip__prediction">
+        <label>
+          Host pick reason (optional)
+          <input
+            type="text"
+            value={reason}
+            maxLength={HOST_REASON_LIMIT}
+            placeholder="Why this side in one sentence?"
+            disabled={!props.canBet}
+            onChange={(event) => {
+              const text = event.target.value;
+              setDraft({ entrantId: selectedId, text });
+              props.onPick(selectedId, text);
+            }}
+          />
+        </label>
+        {props.hostPick ? (
+          <p>Host pick · {nameOf(props.hostPick.entrantId)}</p>
+        ) : (
+          <button type="button" className="sfc-slip__chip" onClick={() => pick(selectedId)} disabled={!props.canBet}>
+            Pick {nameOf(selectedId)}
+          </button>
+        )}
       </div>
 
       <div className="sfc-slip__chips" aria-label="Stake chips">
@@ -115,12 +154,12 @@ export function BetSlip(props: BetSlipProps): ReactElement {
             type="button"
             className="sfc-slip__chip"
             onClick={() => place(chip)}
-            disabled={!props.canBet}
+            disabled={!props.canBet || chip > props.wallet}
           >
             S${chip}
           </button>
         ))}
-        <button type="button" className="sfc-slip__chip" onClick={placeMax} disabled={!props.canBet}>
+        <button type="button" className="sfc-slip__chip" onClick={placeMax} disabled={!props.canBet || props.wallet === 0}>
           MAX
         </button>
       </div>
@@ -145,7 +184,7 @@ export function BetSlip(props: BetSlipProps): ReactElement {
           type="button"
           className="sfc-slip__chip"
           onClick={placeCustom}
-          disabled={!props.canBet}
+          disabled={!props.canBet || !isValidStake(Number(custom), props.wallet)}
         >
           Place S${custom || "0"}
         </button>
@@ -159,7 +198,7 @@ export function BetSlip(props: BetSlipProps): ReactElement {
         </span>
         <strong>S${estimate}</strong>
       </div>
-      <p className="sfc-slip__closed">Odds move until the bell. Play money only.</p>
+      <p className="sfc-slip__closed">Fixed odds. Play money only.</p>
 
       {props.bets && props.bets.length > 0 ? (
         <ul className="sfc-slip__bets" aria-label="My bets">

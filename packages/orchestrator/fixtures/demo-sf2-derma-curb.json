@@ -388,7 +388,7 @@
                 "shotId": "r1.v2.A.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "A court order is not a patient, so the pain comparison holds."
               },
               {
                 "shotId": "r1.v2.A.s2",
@@ -400,7 +400,7 @@
                 "shotId": "r1.v1.B.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E26 prices settlements above every survey quote."
               },
               {
                 "shotId": "r1.v1.B.s2",
@@ -505,7 +505,7 @@
                 "shotId": "r1.v2.A.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "A court order is not a patient, so the pain comparison holds."
               },
               {
                 "shotId": "r1.v2.A.s2",
@@ -517,7 +517,7 @@
                 "shotId": "r1.v1.B.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E26 prices settlements above every survey quote."
               },
               {
                 "shotId": "r1.v1.B.s2",
@@ -894,7 +894,7 @@
                 "shotId": "r2.v2.A.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "A photo without a grading standard decides nothing, so the jab holds."
               },
               {
                 "shotId": "r2.v2.A.s2",
@@ -906,13 +906,13 @@
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E25 shows no scored ramp inventory existed before."
               },
               {
                 "shotId": "r2.v1.B.s2",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E8 puts the inventory dates inside this budget cycle."
               },
               {
                 "shotId": "r2.v1.B.s3",
@@ -1011,7 +1011,7 @@
                 "shotId": "r2.v2.A.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "A photo without a grading standard decides nothing, so the jab holds."
               },
               {
                 "shotId": "r2.v2.A.s2",
@@ -1023,13 +1023,13 @@
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E25 shows no scored ramp inventory existed before."
               },
               {
                 "shotId": "r2.v1.B.s2",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E8 puts the inventory dates inside this budget cycle."
               },
               {
                 "shotId": "r2.v1.B.s3",
@@ -1382,7 +1382,7 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "No locker item supports ninety percent, so the backlog number fails the check."
               },
               {
                 "shotId": "r3.v1.A.s2",
@@ -1406,13 +1406,13 @@
                 "shotId": "r3.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E19 shows real clinics already grading real photos."
               },
               {
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E26 shows each surveyed mile converting to an annual subscription."
               },
               {
                 "shotId": "r3.v1.B.s2",
@@ -1499,7 +1499,7 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "No locker item supports ninety percent, so the backlog number fails the check."
               },
               {
                 "shotId": "r3.v1.A.s2",
@@ -1523,13 +1523,13 @@
                 "shotId": "r3.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E19 shows real clinics already grading real photos."
               },
               {
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E26 shows each surveyed mile converting to an annual subscription."
               },
               {
                 "shotId": "r3.v1.B.s2",

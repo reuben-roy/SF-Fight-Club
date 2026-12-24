@@ -17,6 +17,7 @@ interface SlideState {
   offsets: Record<string, TileOffset>;
   moving: Record<string, true>;
   winning: Record<string, true>;
+  acquired: ReadonlySet<string>;
   promoted: Record<string, true>;
   headcountFrom: Record<string, number>;
   championId: string | null;
@@ -125,7 +126,6 @@ export function TowerScreen({
   useEffect(() => {
     if (!previousChart || !previousLayout || !diff || !diff.changed) return;
     if (animatedRef.current === chart) return;
-    animatedRef.current = chart;
 
     const { offsets, moving } = slideOffsets({ diff, before: previousLayout.tiles, after: layout.tiles });
     const winning: Record<string, true> = {};
@@ -139,21 +139,25 @@ export function TowerScreen({
       offsets: reducedRef.current ? {} : offsets,
       moving,
       winning,
+      acquired: new Set(diff.acquisitions.map(({ loserId }) => loserId)),
       promoted,
       headcountFrom,
       championId: chart.championId,
     });
-    if (!reducedRef.current) sound.play("promotion");
 
     let frame = 0;
     if (!reducedRef.current) {
       frame = requestAnimationFrame(() => {
+        sound.play("promotion");
         frame = requestAnimationFrame(() => {
           setSlide((current) => (current ? { ...current, offsets: {} } : current));
         });
       });
     }
-    const timer = window.setTimeout(() => setSlide(null), reducedRef.current ? 600 : ANIMATION_MS);
+    const timer = window.setTimeout(() => {
+      animatedRef.current = chart;
+      setSlide(null);
+    }, reducedRef.current ? 600 : ANIMATION_MS);
     return () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
@@ -277,7 +281,12 @@ export function TowerScreen({
                     slide={slide !== null}
                     countFrom={slide?.headcountFrom[placement.entrantId] ?? null}
                     promoted={slide !== null && slide.promoted[placement.entrantId] === true}
-                    showStamp={slide !== null && slide.winning[placement.entrantId] === true}
+                    showStamp={
+                      !node.alive &&
+                      championId !== placement.entrantId &&
+                      slide?.winning[placement.entrantId] !== true &&
+                      slide?.acquired.has(placement.entrantId) === true
+                    }
                     champion={championId === placement.entrantId}
                     acquiredByName={
                       node.defeatedBy === null ? null : entrants[node.defeatedBy]?.name ?? node.defeatedBy

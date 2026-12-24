@@ -65,8 +65,13 @@ export type {
 export { outcomeFromDelta, resolveMatch, resolveRound, stabilityOf } from "./resolve.js";
 export type { JudgeCallInput, ResolveMatchInput, ResolveRoundInput, ResolvedMatch } from "./resolve.js";
 
+export { WEEKLY_WEIGHIN_TOTAL, weeklyDraw } from "./weekly.js";
+export type { WeeklyDraw } from "./weekly.js";
+
 export { DIRECTOR_VERSION, direct } from "./director.js";
 export type { ComputeLog, DirectorFighter } from "./director.js";
+
+export { buildShowCut } from "./showcut.js";
 
 export { elementOf, moveFor, verdictLine } from "./moves.js";
 export type { ShotOutcome } from "./moves.js";

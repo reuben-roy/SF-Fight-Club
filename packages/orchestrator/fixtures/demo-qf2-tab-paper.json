@@ -362,13 +362,13 @@
                 "shotId": "r1.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E3 puts a nightly tab loss next to the staff hours it costs."
               },
               {
                 "shotId": "r1.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Three apps on one strip is a real ceiling, though the count is unsourced."
               },
               {
                 "shotId": "r1.v1.A.s3",
@@ -386,7 +386,7 @@
                 "shotId": "r1.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E15 shows the processor line already exists, so the budget is proven."
               },
               {
                 "shotId": "r1.v1.B.s1",
@@ -410,7 +410,7 @@
                 "shotId": "r1.v2.B.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "E18 shows three corridors already batching, so the one-zip-code jab misses."
               },
               {
                 "shotId": "r1.v2.B.s2",
@@ -479,13 +479,13 @@
                 "shotId": "r1.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E3 puts a nightly tab loss next to the staff hours it costs."
               },
               {
                 "shotId": "r1.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Three apps on one strip is a real ceiling, though the count is unsourced."
               },
               {
                 "shotId": "r1.v1.A.s3",
@@ -503,7 +503,7 @@
                 "shotId": "r1.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E15 shows the processor line already exists, so the budget is proven."
               },
               {
                 "shotId": "r1.v1.B.s1",
@@ -527,7 +527,7 @@
                 "shotId": "r1.v2.B.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "E18 shows three corridors already batching, so the one-zip-code jab misses."
               },
               {
                 "shotId": "r1.v2.B.s2",
@@ -878,7 +878,7 @@
                 "shotId": "r2.v2.A.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "Cheap bikes cut rider costs, not the dispatch moat the jab targets."
               },
               {
                 "shotId": "r2.v2.A.s2",
@@ -890,7 +890,7 @@
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E17 dates the subsidy drop and shows shops already batching."
               },
               {
                 "shotId": "r2.v1.B.s2",
@@ -995,7 +995,7 @@
                 "shotId": "r2.v2.A.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "Cheap bikes cut rider costs, not the dispatch moat the jab targets."
               },
               {
                 "shotId": "r2.v2.A.s2",
@@ -1007,7 +1007,7 @@
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E17 dates the subsidy drop and shows shops already batching."
               },
               {
                 "shotId": "r2.v1.B.s2",
@@ -1366,7 +1366,7 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E16 names twenty bars already settling, which is a channel and not a hope."
               },
               {
                 "shotId": "r3.v1.A.s2",
@@ -1396,7 +1396,7 @@
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E18 shows the fleet already rolling, so nothing exotic has to be built."
               },
               {
                 "shotId": "r3.v1.B.s2",
@@ -1483,7 +1483,7 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E16 names twenty bars already settling, which is a channel and not a hope."
               },
               {
                 "shotId": "r3.v1.A.s2",
@@ -1513,7 +1513,7 @@
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E18 shows the fleet already rolling, so nothing exotic has to be built."
               },
               {
                 "shotId": "r3.v1.B.s2",

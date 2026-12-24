@@ -4,3 +4,14 @@ dist/
 .DS_Store
 test-results/
 playwright-report/
+.env
+.env.*
+!.env.example
+.tmp/
+.tmp-verify/
+.wrangler/
+videos/
+packages/video/prepared-media/
+apps/web/public/media/h3/previs/
+apps/web/public/media/h3/seeds/
+apps/web/screenshots/h3/

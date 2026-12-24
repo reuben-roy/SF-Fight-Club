@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Fake match orchestrator. Replays canned model outputs into a compute log and broadcast script. No network.",
+  "description": "Match orchestrator: deterministic fixture replay and live Mistral structured-output runner.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -14,7 +14,9 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
     "test": "pnpm --filter @sf-fight-club/schemas build && pnpm --filter @sf-fight-club/engine build && pnpm typecheck && vitest run",
-    "generate:fixtures": "tsx scripts/generate-fixtures.ts"
+    "generate:fixtures": "tsx scripts/generate-fixtures.ts",
+    "run:bout": "tsx scripts/run-bout.ts",
+    "run:hn": "tsx scripts/run-hn-season.ts"
   },
   "dependencies": {
     "@sf-fight-club/engine": "workspace:*",

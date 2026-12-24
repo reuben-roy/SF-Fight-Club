@@ -378,7 +378,7 @@
                 "shotId": "r1.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E1 shows crews idling behind a slow packet queue."
               },
               {
                 "shotId": "r1.v1.A.s2",
@@ -426,7 +426,7 @@
                 "shotId": "r1.v2.B.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "E12 shows the same forms queueing in other cities."
               },
               {
                 "shotId": "r1.v2.B.s2",
@@ -495,7 +495,7 @@
                 "shotId": "r1.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E1 shows crews idling behind a slow packet queue."
               },
               {
                 "shotId": "r1.v1.A.s2",
@@ -543,7 +543,7 @@
                 "shotId": "r1.v2.B.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "E12 shows the same forms queueing in other cities."
               },
               {
                 "shotId": "r1.v2.B.s2",
@@ -910,7 +910,7 @@
                 "shotId": "r2.v2.A.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "Pictures without a standard decide nothing, so the photo claim is answered."
               },
               {
                 "shotId": "r2.v2.A.s2",
@@ -922,7 +922,7 @@
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E25 confirms no scored curb inventory came before."
               },
               {
                 "shotId": "r2.v1.B.s2",
@@ -1027,7 +1027,7 @@
                 "shotId": "r2.v2.A.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "Pictures without a standard decide nothing, so the photo claim is answered."
               },
               {
                 "shotId": "r2.v2.A.s2",
@@ -1039,7 +1039,7 @@
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E25 confirms no scored curb inventory came before."
               },
               {
                 "shotId": "r2.v1.B.s2",
@@ -1390,7 +1390,7 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E11 shows the channel already charging for this work today."
               },
               {
                 "shotId": "r3.v1.A.s2",
@@ -1420,7 +1420,7 @@
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E25 shows the robot already photographing real blocks."
               },
               {
                 "shotId": "r3.v1.B.s2",
@@ -1438,7 +1438,7 @@
                 "shotId": "r3.v2.B.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "A rejected packet burns weeks, so the build risk is real."
               },
               {
                 "shotId": "r3.v2.B.s2",
@@ -1507,7 +1507,7 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E11 shows the channel already charging for this work today."
               },
               {
                 "shotId": "r3.v1.A.s2",
@@ -1537,7 +1537,7 @@
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E25 shows the robot already photographing real blocks."
               },
               {
                 "shotId": "r3.v1.B.s2",
@@ -1555,7 +1555,7 @@
                 "shotId": "r3.v2.B.s1",
                 "verdict": "parried",
                 "impact": 1,
-                "note": "The answer stands."
+                "note": "A rejected packet burns weeks, so the build risk is real."
               },
               {
                 "shotId": "r3.v2.B.s2",

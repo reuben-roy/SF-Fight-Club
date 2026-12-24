@@ -9,5 +9,6 @@ export interface FighterCardProps {
   headcount: number;
   seed: number;
   tier: string;
-  buildHash: string;
+  /** Hash of the frozen fighter build, or null before the API has served it. */
+  buildHash: string | null;
 }

@@ -1,0 +1,648 @@
+@font-face {
+  font-family: BarlowFight;
+  src: url(/media/show/barlow-condensed-latin-800-italic.woff2) format("woff2");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+.show {
+  --cream: #fff6dd;
+  --gold: #ffcc43;
+  --black: #11111e;
+  --orange: #ff5320;
+  --blue: #62ccff;
+  --block: italic 800 1em/0.9 BarlowFight, Impact, sans-serif;
+  --type: 700 clamp(11px, 1.05vw, 18px)/1.25 ui-monospace, monospace;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  background: var(--black);
+  color: var(--cream);
+  min-height: 100svh;
+  isolation: isolate;
+}
+.show header,
+.show footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.35vh 3.6vw;
+  gap: 10px;
+  font: var(--type);
+  letter-spacing: 0.04em;
+}
+.show header a {
+  font: var(--block);
+  font-size: clamp(20px, 2.1vw, 42px);
+  text-decoration: none;
+  color: var(--gold);
+}
+.show button {
+  background: #242437;
+  color: var(--cream);
+  border: 1px solid #474756;
+  padding: 0.8em 1.2em;
+  font: var(--type);
+  border-radius: 3px;
+}
+.show button:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.show button:disabled {
+  opacity: 0.4;
+}
+.show .advance,
+.show .advance:hover:not(:disabled),
+.show button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+.show footer {
+  border-top: 1px solid #37374a;
+  padding-block: 2vh;
+}
+.show footer span {
+  color: #c5c3ce;
+}
+.show .ring {
+  position: relative;
+  overflow: hidden;
+  min-height: 35vh;
+  container-type: size;
+  border-block: 3px solid var(--black);
+}
+.skyline,
+.duel {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.skyline {
+  object-position: 50% 57%;
+}
+.duel {
+  background: linear-gradient(0deg, #110a2599, transparent 30%);
+}
+.sprite {
+  position: absolute;
+  bottom: 4%;
+  height: min(86cqh, 44cqw);
+  aspect-ratio: 0.75;
+  background: url(/media/show/corners.png) no-repeat;
+  background-size: 200% 100%;
+  background-position: left center;
+  filter: drop-shadow(0 0.8cqh 0 #0c0d1b88);
+  animation: enter-red 0.45s cubic-bezier(0.18, 0.75, 0.25, 1) both;
+}
+.Kanly {
+  left: 5%;
+  transform-origin: 45% 90%;
+}
+.Pryzmera {
+  right: 5%;
+  background-position: right center;
+  animation-name: enter-blue;
+  transform-origin: 50% 90%;
+}
+.poster,
+.shout {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 44%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  text-align: center;
+  font: var(--block);
+  font-size: min(9.8cqw, 21cqh);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  color: var(--cream);
+  -webkit-text-stroke: 0.085em var(--black);
+  paint-order: stroke fill;
+  text-shadow: 0 0.075em var(--black);
+  animation: land 0.35s cubic-bezier(0.2, 0.88, 0.4, 1.3) both;
+}
+.poster i {
+  color: var(--gold);
+  font-size: 0.64em;
+}
+.shout {
+  font-size: min(8.3cqw, 20cqh);
+  color: var(--gold);
+}
+.mic {
+  padding: 2.2vh 4vw;
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 22vh;
+  background: #19192a;
+  border-top: 4px solid var(--gold);
+}
+.mic > div:first-child {
+  animation: rise 0.22s ease-out;
+}
+.mic p {
+  font-size: clamp(22px, 2.45vw, 58px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.byline {
+  color: var(--gold);
+  font: var(--type);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1vh;
+}
+.show[data-speaker="Kanly"] .byline {
+  color: #ff8158;
+}
+.show[data-speaker="Pryzmera"] .byline {
+  color: var(--blue);
+}
+.call {
+  display: flex;
+  gap: 8px;
+}
+@keyframes enter-red {
+  from {
+    translate: -30% 0;
+    opacity: 0;
+  }
+}
+@keyframes enter-blue {
+  from {
+    translate: 30% 0;
+    opacity: 0;
+  }
+}
+@keyframes land {
+  from {
+    scale: 1.24;
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 8px;
+    opacity: 0;
+  }
+}
+@media (max-width: 780px) {
+  .show .mic {
+    display: grid;
+    min-height: 26svh;
+    padding: 18px 5vw;
+  }
+  .show .ring {
+    min-height: 330px;
+  }
+  .show .sprite {
+    height: 63cqw;
+    bottom: 2%;
+  }
+  .show .Kanly {
+    left: 2%;
+  }
+  .show .Pryzmera {
+    right: 0;
+  }
+  .show .poster {
+    top: 24%;
+    font-size: min(13cqw, 15cqh);
+    width: 92%;
+  }
+  .show .shout {
+    font-size: 12cqw;
+  }
+  .show header,
+  .show footer {
+    letter-spacing: 0;
+    gap: 5px;
+  }
+  .show button {
+    padding: 12px 9px;
+  }
+  .show .advance {
+    white-space: nowrap;
+  }
+}
+.show-sound {
+  display: flex;
+  gap: 6px;
+}
+.show select {
+  background: #242437;
+  color: var(--cream);
+  border: 1px solid #474756;
+  border-radius: 3px;
+  font: var(--type);
+  padding: 0.65em;
+}
+.show footer span {
+  flex: 1;
+  text-align: left;
+  padding-left: 1em;
+}
+.show .proof {
+  margin-left: 1.5em;
+  padding: 0.2em 0.65em;
+  border: 0;
+  color: var(--cream);
+  background: #333349;
+  font-size: 0.95em;
+}
+.show .mic {
+  min-height: 25vh;
+}
+.show .mic p {
+  font-size: clamp(21px, 2.22vw, 52px);
+}
+.show[data-scene="kanji"] .Pryzmera,
+.show[data-scene="drawing"] .Kanly,
+.show[data-scene="save"] .Pryzmera,
+.show[data-scene="win"] .Kanly {
+  display: none;
+}
+.show:is([data-scene="kanji"], [data-scene="drawing"], [data-scene="save"], [data-scene="win"]) .sprite {
+  height: min(107cqh, 52cqw);
+  bottom: -7%;
+}
+.show[data-scene="save"] .poster {
+  left: 69%;
+}
+.show[data-scene="win"] .poster {
+  left: 31%;
+}
+.lesson,
+.blueprints {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) rotate(-3deg);
+  border: 5px solid var(--black);
+  box-shadow: 0 8px var(--black);
+  overflow: hidden;
+  animation: rise 0.32s both;
+}
+.lesson {
+  background: #fff5d9;
+  color: var(--black);
+  right: 16%;
+  width: min(38cqw, 82cqh);
+  text-align: center;
+  display: grid;
+  height: 82cqh;
+  align-content: center;
+  gap: 4cqh;
+}
+.lesson span {
+  font:
+    800 47cqh/1 "Hiragino Mincho ProN",
+    serif;
+  animation: land 0.53s both;
+}
+.lesson small {
+  font: var(--block);
+  font-size: 12cqh;
+  text-transform: uppercase;
+  color: #bc2412;
+}
+.blueprints {
+  left: 6%;
+  width: 51%;
+  height: 78%;
+  background: #113e8b;
+  color: #a6d3ff;
+}
+.blueprints svg {
+  fill: none;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.12);
+}
+.blueprints[data-detail="true"] svg {
+  animation: planZoom 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.blueprints strong,
+.blueprints small {
+  position: absolute;
+  bottom: 8%;
+  left: 4%;
+  background: #112752;
+  color: white;
+  padding: 0.5em;
+  font: var(--type);
+}
+.blueprints strong {
+  top: 6%;
+  bottom: auto;
+  color: #ffe17e;
+  font-size: 2cqw;
+}
+.blueprints[data-detail="true"] strong {
+  left: 50%;
+  transform: translateX(-50%);
+  animation: rise 0.25s 1s both;
+}
+.show[data-scene="fight"] .duel {
+  background: linear-gradient(0deg, #100c27cc, transparent 80%);
+}
+.show[data-scene="fight"] .sprite {
+  height: min(67cqh, 33cqw);
+  bottom: 19%;
+}
+.show[data-scene="fight"][data-speaker="Kanly"] .Kanly,
+.show[data-scene="fight"][data-speaker="Pryzmera"] .Pryzmera {
+  height: min(136cqh, 60cqw);
+  bottom: -31%;
+  left: 4%;
+  right: auto;
+  animation: charge 0.62s cubic-bezier(0.3, 0.9, 0.25, 1) both;
+}
+.show[data-scene="fight"][data-speaker="Pryzmera"] .Pryzmera {
+  scale: -1 1;
+  left: 0;
+}
+.show[data-scene="fight"][data-speaker="Pryzmera"] .Kanly {
+  scale: -1 1;
+  left: auto;
+  right: 5%;
+  animation-name: enter-blue;
+}
+.show[data-scene="fight"] .shout {
+  left: 56%;
+  width: 35%;
+  top: 49%;
+  font-size: min(8cqw, 17cqh);
+  animation-delay: 0.19s;
+  text-wrap: balance;
+}
+.round-no,
+.result-strip,
+.seconds {
+  background: #121222;
+  color: var(--gold);
+  padding: 0.48em 1.1em;
+  font: var(--type);
+  font-size: clamp(13px, 1.3cqw, 26px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.round-no,
+.result-strip {
+  position: absolute;
+  left: 55%;
+  top: 9%;
+  transform: translateX(-50%);
+}
+.result-strip {
+  left: 50%;
+  top: auto;
+  bottom: 4%;
+  white-space: nowrap;
+  animation: rise 0.3s 0.6s both;
+}
+.seconds {
+  display: block;
+  letter-spacing: 0;
+  width: fit-content;
+  margin: 0.5em auto 0;
+  font-size: min(4cqw, 8cqh);
+}
+.score-bars {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.5cqh 3cqw;
+  top: 1%;
+}
+.score-bars > div {
+  width: 28%;
+  padding: 0.65em 1em;
+  background: var(--black);
+  color: var(--cream);
+  font: var(--type);
+  font-size: clamp(12px, 1.4cqw, 30px);
+}
+.score-bars > div > div {
+  background: #44445d;
+  height: 2.5cqh;
+  margin-top: 5px;
+}
+.score-bars i {
+  display: block;
+  background: var(--orange);
+  height: 100%;
+  animation: drain 0.85s ease-out both;
+}
+.score-bars > div + div i {
+  background: var(--blue);
+}
+@keyframes drain {
+  from {
+    width: var(--prior);
+  }
+}
+@keyframes planZoom {
+  to {
+    transform: scale(6) translateY(9%);
+  }
+}
+@keyframes charge {
+  0% {
+    translate: -22% 0;
+  }
+  40% {
+    translate: 12% -2%;
+  }
+  60% {
+    translate: 9% -2%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@media (max-width: 780px) {
+  .show header > span,
+  .show footer span {
+    display: none;
+  }
+  .show footer {
+    gap: 8px;
+  }
+  .show select {
+    font-size: 13px;
+  }
+  .show[data-scene="fight"] .sprite {
+    height: 44cqw;
+    bottom: 12%;
+    right: 0;
+  }
+  .show[data-scene="fight"][data-speaker] .shout {
+    font-size: min(11cqw, 12cqh);
+    width: 95%;
+    left: 50%;
+    top: 32%;
+  }
+  .show[data-scene="fight"][data-speaker="Kanly"] .Kanly,
+  .show[data-scene="fight"][data-speaker="Pryzmera"] .Pryzmera {
+    height: 79cqw;
+    bottom: -13%;
+    left: 0;
+  }
+  .round-no {
+    left: 50%;
+    top: 5%;
+  }
+  .show[data-scene="win"] .poster,
+  .show[data-scene="score"] .poster {
+    top: 33%;
+    left: 50%;
+  }
+  .show[data-scene="save"] .poster {
+    left: 50%;
+    top: 27%;
+  }
+  .score-bars > div {
+    width: 46%;
+  }
+  .result-strip {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .lesson,
+  .blueprints {
+    top: 27%;
+    height: 42cqh;
+    width: 72%;
+    right: 6%;
+    left: auto;
+  }
+  .blueprints {
+    left: 6%;
+  }
+  .lesson span {
+    font-size: 26cqh;
+  }
+  .lesson small {
+    font-size: 6cqh;
+  }
+  .blueprints strong {
+    font-size: 15px;
+  }
+  .show:is([data-scene="kanji"], [data-scene="drawing"], [data-scene="save"], [data-scene="win"]) .sprite {
+    height: min(63cqh, 84cqw);
+  }
+  .show .mic p {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  .show .mic {
+    min-height: 23svh;
+  }
+  .show footer button {
+    font-size: 11px;
+  }
+}
+.shower i {
+  position: absolute;
+  top: -6%;
+  height: 3cqh;
+  width: 1.6cqh;
+  animation: shower-fall 2.5s linear both;
+}
+@keyframes shower-fall {
+  to {
+    translate: -10cqw 112cqh;
+    rotate: 620deg;
+  }
+}
+.show .clash {
+  --flash: #c0faff;
+  position: absolute;
+  left: 84%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.show[data-speaker="Kanly"] .clash {
+  --flash: #ffde82;
+}
+.clash .rush,
+.clash i {
+  position: absolute;
+  display: block;
+  background: var(--flash);
+  box-shadow: 0 0 1.3cqh var(--flash);
+}
+.clash .rush {
+  width: 14cqw;
+  height: 4cqh;
+  clip-path: polygon(0 100%, 70% 0, 100% 40%, 70% 100%);
+  animation: show-dash 0.35s 0.36s cubic-bezier(0.52, 0, 0.88, 0.48) both;
+}
+.clash i {
+  width: 1cqw;
+  height: 1cqh;
+  rotate: calc(var(--i) * 27deg);
+  animation: show-spark 0.42s 0.67s ease-out both;
+}
+.show[data-scene="fight"][data-speaker="Kanly"] .Pryzmera,
+.show[data-scene="fight"][data-speaker="Pryzmera"] .Kanly {
+  animation:
+    enter-blue 0.35s both,
+    show-dodge 0.48s 0.68s;
+}
+.show[data-scene="fight"] .shout {
+  animation-delay: 0.72s;
+}
+@keyframes show-spark {
+  0% {
+    transform: translateX(0) scale(0);
+  }
+  20% {
+    transform: translateX(4cqh) scale(2);
+  }
+  100% {
+    transform: translateX(24cqh) scale(0.1);
+    opacity: 0;
+  }
+}
+@keyframes show-dash {
+  0% {
+    transform: translate(-59cqw, 6cqh) scaleX(0.1);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-12cqw, 0) scaleX(1.4);
+    opacity: 0;
+  }
+}
+@keyframes show-dodge {
+  30% {
+    translate: 4cqw -5cqh;
+  }
+  80% {
+    translate: -1cqw 0;
+  }
+}
+@media (max-width: 780px) {
+  .show .clash {
+    top: 68%;
+  }
+}

@@ -269,6 +269,8 @@ export const cueSchema = z.discriminatedUnion("kind", [
     impact: impactSchema,
     outcome: z.enum(["hit", "crit", "partial", "parried", "glancing", "whiff", "backfire"]),
     headline: z.string(),
+    claim: z.string().optional().describe("The shooter's claim, shown as debate copy."),
+    judgeNote: z.string().optional().describe("The judge's one-line rationale for this shot's verdict."),
     evidence: z.array(
       z.strictObject({
         id: z.string().min(1),
@@ -280,6 +282,8 @@ export const cueSchema = z.discriminatedUnion("kind", [
         defenseShotId: z.string().min(1),
         headline: z.string(),
         move: moveSchema,
+        claim: z.string().optional().describe("The defender's claim."),
+        judgeNote: z.string().optional().describe("The judge's rationale for the defense verdict."),
       })
       .optional(),
     damage: z.number(),

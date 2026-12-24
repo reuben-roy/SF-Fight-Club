@@ -7,10 +7,11 @@ export const GROUND = 205;
 const LAYER_WIDTH = 560;
 const LAYER_OFFSET = 40;
 
-export const TIMES_OF_DAY = ["sunset", "dusk", "night"] as const;
+export const TIMES_OF_DAY = ["sunset", "dusk", "night", "day"] as const;
 export type TimeOfDay = (typeof TIMES_OF_DAY)[number];
 
 export const TIME_OF_DAY_LABELS: Record<TimeOfDay, string> = {
+  day: "Daylight",
   sunset: "Sunset",
   dusk: "Dusk",
   night: "Night",
@@ -39,16 +40,37 @@ interface StagePalette {
 }
 
 const PALETTES: Record<TimeOfDay, StagePalette> = {
+  day: {
+    bands: ["#69B4EC", "#81C7F3", "#9BD6F5", "#B1DEF4", "#C6E7F3", "#D6EDF1", "#EAF3EC"],
+    sun: "#FFFBE7",
+    sunCore: "#FFF1BA",
+    sunY: 42,
+    sunRadius: 20,
+    moon: false,
+    hillFar: "#A2BDCA",
+    hillNear: "#7899AC",
+    bridge: "#B9462F",
+    skyline: "#486B83",
+    skylineFar: "#8BA8BB",
+    window: "#C8E8F4",
+    windowWarm: "#F4D6A5",
+    water: "#508EAC",
+    reflection: ["#C9E9F5", "#95C6E1", "#74A9CA", "#5389AA"],
+    pier: "#495B6D",
+    pierTop: "#91A9B3",
+    lamp: "#F7DC8F",
+    mist: "#D9EEF0",
+  },
   sunset: {
     bands: ["#FFF4D2", "#FFDD73", "#FEC63A", "#FFAF01", "#FF8204", "#FA500F", "#E51300"],
     sun: "#FAFAF4",
     sunCore: "#FFF4D2",
-    sunY: 126,
-    sunRadius: 44,
+    sunY: 124,
+    sunRadius: 48,
     moon: false,
-    hillFar: "#4A3F55",
+    hillFar: "#552F4E",
     hillNear: "#343446",
-    bridge: "#242433",
+    bridge: "#8C2F1B",
     skyline: "#151524",
     skylineFar: "#3A3450",
     window: "#FFDD73",
@@ -162,6 +184,16 @@ function drawSun(ctx: CanvasRenderingContext2D, palette: StagePalette, cx: numbe
     ctx.fillRect(cx - 9, cy - 5, 1, 2);
     return;
   }
+  const haloRadius = Math.round(radius * 1.3);
+  ctx.save();
+  ctx.globalAlpha = 0.3;
+  ctx.fillStyle = palette.sunCore;
+  for (let y = cy - haloRadius; y < cy + haloRadius; y += 1) {
+    const dy = cy - y;
+    const span = Math.floor(Math.sqrt(Math.max(0, haloRadius * haloRadius - dy * dy)));
+    ctx.fillRect(cx - span, y, span * 2, 1);
+  }
+  ctx.restore();
   ctx.fillStyle = palette.sun;
   for (let y = cy - radius; y < cy + radius; y += 1) {
     const dy = cy - y;
@@ -275,9 +307,32 @@ function buildMid(palette: StagePalette, timeOfDay: TimeOfDay): HTMLCanvasElemen
   ctx.fillRect(offset + 356, 82, 15, HORIZON - 82);
   ctx.fillRect(offset + 357, 79, 13, 3);
   ctx.fillRect(offset + 359, 77, 9, 2);
+  // Coit Tower: slim column with a fluted cap, west of the skyline.
+  const coitX = offset + 196;
+  ctx.fillStyle = palette.skyline;
+  ctx.fillRect(coitX, 100, 6, HORIZON - 100);
+  ctx.fillRect(coitX - 1, 94, 8, 6);
+  ctx.fillRect(coitX + 2, 90, 2, 4);
+  ctx.fillStyle = palette.windowWarm;
+  ctx.fillRect(coitX + 2, 88, 2, 2);
+  ctx.fillRect(coitX + 1, 104, 1, 3);
+  ctx.fillRect(coitX + 4, 112, 1, 3);
+
+  // Ferry Building: clock tower at the east end of the waterfront.
+  const ferryX = offset + 448;
+  ctx.fillStyle = palette.skyline;
+  ctx.fillRect(ferryX, 94, 11, HORIZON - 94);
+  ctx.fillRect(ferryX + 2, 86, 7, 8);
+  ctx.fillRect(ferryX + 5, 84, 1, 2);
+  ctx.fillStyle = palette.windowWarm;
+  ctx.fillRect(ferryX + 2, 100, 7, 7);
+  ctx.fillStyle = palette.skyline;
+  ctx.fillRect(ferryX + 5, 102, 1, 3);
+  ctx.fillRect(ferryX + 3, 103, 2, 1);
   ctx.fillStyle = palette.window;
 
-  const windowChance = timeOfDay === "night" ? 0.85 : timeOfDay === "dusk" ? 0.42 : 0.18;
+  const windowChance =
+    timeOfDay === "night" ? 0.85 : timeOfDay === "dusk" ? 0.42 : timeOfDay === "sunset" ? 0.5 : 0.18;
   for (const building of buildings) {
     for (let wy = building.y + 3; wy < HORIZON - 2; wy += 4) {
       for (let wx = building.x + 2; wx < building.x + building.width - 2; wx += 3) {
@@ -351,6 +406,14 @@ function buildNear(palette: StagePalette, timeOfDay: TimeOfDay): HTMLCanvasEleme
   lamp(offset + 28);
   lamp(offset + 452);
 
+  // Alcatraz: low island with its lighthouse, in the channel between the piers.
+  ctx.fillStyle = palette.pier;
+  ctx.fillRect(offset + 196, HORIZON + 18, 48, 5);
+  ctx.fillRect(offset + 206, HORIZON + 15, 28, 3);
+  ctx.fillRect(offset + 224, HORIZON + 2, 3, 14);
+  ctx.fillStyle = palette.lamp;
+  ctx.fillRect(offset + 223, HORIZON, 5, 2);
+
   return layer;
 }
 
@@ -359,10 +422,10 @@ function buildReflections(palette: StagePalette, timeOfDay: TimeOfDay): StageLay
   const out: StageLayers["reflections"] = [];
   for (let y = HORIZON + 3; y < GROUND; y += 3) {
     const depth = (y - HORIZON) / (GROUND - HORIZON);
-    const span = 72 * (1 - depth * 0.6);
+    const span = 58 * (1 - depth * 0.6);
     const color = palette.reflection[Math.min(palette.reflection.length - 1, Math.floor(depth * palette.reflection.length))] ?? palette.reflection[0]!;
     for (let x = 240 - span; x < 240 + span; ) {
-      const length = 3 + Math.floor(rng() * 11);
+      const length = 2 + Math.floor(rng() * 7);
       if (rng() < 0.75) out.push({ x: Math.round(x), y, length, color });
       x += length + 2 + Math.floor(rng() * 7);
     }
@@ -394,6 +457,23 @@ function drawStars(ctx: CanvasRenderingContext2D, timeMs: number): void {
     const twinkle = Math.floor(timeMs / 900 + index) % 7;
     ctx.fillStyle = twinkle === 0 ? "#8FB8FF" : twinkle < 3 ? "#B8B8CC" : "#FAFAF4";
     ctx.fillRect(x, y, 1, 1);
+  }
+}
+
+function drawGulls(ctx: CanvasRenderingContext2D, palette: StagePalette, timeMs: number): void {
+  const rng = rngFromSeed("gulls");
+  ctx.fillStyle = palette.skyline;
+  for (let index = 0; index < 6; index += 1) {
+    const speed = 5 + rng() * 7;
+    const baseX = rng() * (STAGE_WIDTH + 80);
+    const x = Math.floor(((baseX + (timeMs / 1000) * speed) % (STAGE_WIDTH + 80)) - 40);
+    const y = 26 + Math.floor(rng() * 54) + Math.round(Math.sin(timeMs / 650 + index * 1.7) * 2);
+    const flap = Math.floor(timeMs / 280 + index) % 2 === 0 ? 1 : 0;
+    ctx.fillRect(x, y + flap, 1, 1);
+    ctx.fillRect(x + 1, y, 1, 1);
+    ctx.fillRect(x + 2, y + flap, 1, 1);
+    ctx.fillRect(x + 3, y, 1, 1);
+    ctx.fillRect(x + 4, y + flap, 1, 1);
   }
 }
 
@@ -492,7 +572,7 @@ export function drawStage(ctx: CanvasRenderingContext2D, options: StageOptions):
   for (let index = 0; index < layers.reflections.length; index += 1) {
     const reflection = layers.reflections[index];
     if (!reflection) continue;
-    if ((Math.floor(timeMs / 420) + index) % 5 === 0) continue;
+    if ((Math.floor(timeMs / 650) + index) % 9 === 0) continue;
     ctx.fillStyle = reflection.color;
     ctx.fillRect(reflection.x, reflection.y, reflection.length, 1);
   }
@@ -506,6 +586,8 @@ export function drawStage(ctx: CanvasRenderingContext2D, options: StageOptions):
 
   ctx.drawImage(layers.near, shift(0.26), 0);
 
+  if (options.timeOfDay !== "night") drawGulls(ctx, palette, timeMs);
+
   if (options.timeOfDay === "dusk") {
     drawFogBank(ctx, palette.mist, timeMs, 0.35, HORIZON - 4, 1, 26, 0.2);
   }
@@ -514,6 +596,111 @@ export function drawStage(ctx: CanvasRenderingContext2D, options: StageOptions):
     drawFogBank(ctx, palette.mist, timeMs + 900, 0.8, HORIZON + 8, 3, 40, 0.22);
   }
   if (options.spotlight) drawSpotlight(ctx, timeMs);
+
+  ctx.restore();
+}
+
+export const BATTLE_MEDALLION = { x: 352, y: 170, rx: 60, ry: 15 } as const;
+export const BATTLE_DECK_Y = 214;
+
+export interface BattleBackdropOptions {
+  timeOfDay: TimeOfDay;
+  fog: boolean;
+  timeMs: number;
+  reducedMotion?: boolean;
+}
+
+/**
+ * Arena-only backdrop for the diagonal battle staging: banded sky, skyline at
+ * the horizon, a water strip, a round dock medallion for the distant fighter,
+ * and the near pier deck the foreground fighter stands cropped on.
+ */
+export function drawBattleBackdrop(ctx: CanvasRenderingContext2D, options: BattleBackdropOptions): void {
+  const palette = PALETTES[options.timeOfDay];
+  const layers = layersFor(options.timeOfDay);
+  const timeMs = options.reducedMotion ? 0 : options.timeMs;
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+
+  const bandHeight = Math.ceil(HORIZON / palette.bands.length);
+  for (let index = 0; index < palette.bands.length; index += 1) {
+    const color = palette.bands[index] ?? palette.bands[0]!;
+    const y = index * bandHeight;
+    const next = index + 1 < palette.bands.length ? (index + 1) * bandHeight : HORIZON;
+    ctx.fillStyle = color;
+    ctx.fillRect(0, y, STAGE_WIDTH, next - y);
+    if (index > 0) {
+      const previous = palette.bands[index - 1] ?? color;
+      ctx.fillStyle = previous;
+      for (let x = index % 2; x < STAGE_WIDTH; x += 2) ctx.fillRect(x, y, 1, 1);
+      for (let x = (index + 1) % 2; x < STAGE_WIDTH; x += 4) ctx.fillRect(x, y + 1, 1, 1);
+    }
+  }
+
+  if (options.timeOfDay === "night") drawStars(ctx, timeMs);
+  drawSun(ctx, palette, 255, 52, Math.round(palette.sunRadius * 0.45));
+
+  ctx.drawImage(layers.far, -LAYER_OFFSET, 0);
+  ctx.drawImage(layers.mid, -LAYER_OFFSET, 0);
+
+  const halo = ctx.createRadialGradient(
+    BATTLE_MEDALLION.x, 118, 10,
+    BATTLE_MEDALLION.x, 118, 96,
+  );
+  halo.addColorStop(0, palette.mist);
+  halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.save();
+  ctx.globalAlpha = 0.32;
+  ctx.fillStyle = halo;
+  ctx.fillRect(BATTLE_MEDALLION.x - 96, 22, 192, 192);
+  ctx.restore();
+
+  ctx.fillStyle = palette.water;
+  ctx.fillRect(0, HORIZON, STAGE_WIDTH, BATTLE_DECK_Y - HORIZON);
+  for (let index = 0; index < layers.reflections.length; index += 1) {
+    const reflection = layers.reflections[index];
+    if (!reflection) continue;
+    if (reflection.y > BATTLE_DECK_Y) continue;
+    if ((Math.floor(timeMs / 650) + index) % 9 === 0) continue;
+    ctx.fillStyle = reflection.color;
+    ctx.fillRect(reflection.x, reflection.y, reflection.length, 1);
+  }
+  for (let index = 0; index < 16; index += 1) {
+    const rng = rngFromSeed(`battle-wave:${index}`);
+    const x = Math.floor(rng() * STAGE_WIDTH);
+    const y = HORIZON + 4 + Math.floor(rng() * (BATTLE_DECK_Y - HORIZON - 8));
+    ctx.fillStyle = palette.reflection[index % palette.reflection.length] ?? palette.water;
+    ctx.fillRect(x, y, 3 + Math.floor(rng() * 9), 1);
+  }
+
+  const { x: mx, y: my, rx, ry } = BATTLE_MEDALLION;
+  ctx.fillStyle = palette.pier;
+  for (const px of [mx - rx + 12, mx + rx - 18, mx - 3]) ctx.fillRect(px, my + 4, 6, 14);
+  ctx.fillStyle = palette.pier;
+  ctx.beginPath();
+  ctx.ellipse(mx, my, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = palette.pierTop;
+  ctx.beginPath();
+  ctx.ellipse(mx, my - 3, rx - 8, ry - 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(250, 250, 244, 0.35)";
+  ctx.fillRect(mx - rx + 14, my - 4, rx - 28, 1);
+
+  ctx.fillStyle = palette.pier;
+  ctx.fillRect(0, BATTLE_DECK_Y, STAGE_WIDTH, STAGE_HEIGHT - BATTLE_DECK_Y);
+  ctx.fillStyle = palette.pierTop;
+  ctx.fillRect(0, BATTLE_DECK_Y, STAGE_WIDTH, 3);
+  ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+  for (let x = 12; x < STAGE_WIDTH; x += 24) ctx.fillRect(x, BATTLE_DECK_Y + 3, 1, STAGE_HEIGHT - BATTLE_DECK_Y - 3);
+  ctx.fillRect(0, STAGE_HEIGHT - 4, STAGE_WIDTH, 4);
+
+  if (options.timeOfDay !== "night") drawGulls(ctx, palette, timeMs);
+  if (options.fog) {
+    drawFogBank(ctx, palette.mist, timeMs, 1, HORIZON - 20, 2, 46, 0.32);
+    drawFogBank(ctx, palette.mist, timeMs + 900, 0.8, HORIZON + 8, 3, 40, 0.22);
+  }
 
   ctx.restore();
 }

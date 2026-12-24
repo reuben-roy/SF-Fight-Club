@@ -416,7 +416,7 @@
                 "shotId": "r1.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E3 prices the weekend loss, and it lands tonight."
               },
               {
                 "shotId": "r1.v1.B.s2",
@@ -440,7 +440,7 @@
                 "shotId": "r1.v2.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E15 shows the cut already taken on every tab, so the payer is proven."
               }
             ],
             "injectionSuspected": false,
@@ -533,7 +533,7 @@
                 "shotId": "r1.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E3 prices the weekend loss, and it lands tonight."
               },
               {
                 "shotId": "r1.v1.B.s2",
@@ -557,7 +557,7 @@
                 "shotId": "r1.v2.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E15 shows the cut already taken on every tab, so the payer is proven."
               }
             ],
             "injectionSuspected": false,
@@ -884,13 +884,13 @@
                 "shotId": "r2.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E11 shows the follow-up chase is the product, not the form."
               },
               {
                 "shotId": "r2.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Filing history could compound, but no filing volume is offered."
               },
               {
                 "shotId": "r2.v1.A.s3",
@@ -908,7 +908,7 @@
                 "shotId": "r2.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E12 dates the reviewer shortage that opens this year's window."
               },
               {
                 "shotId": "r2.v1.B.s1",
@@ -1001,13 +1001,13 @@
                 "shotId": "r2.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E11 shows the follow-up chase is the product, not the form."
               },
               {
                 "shotId": "r2.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Filing history could compound, but no filing volume is offered."
               },
               {
                 "shotId": "r2.v1.A.s3",
@@ -1025,7 +1025,7 @@
                 "shotId": "r2.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E12 dates the reviewer shortage that opens this year's window."
               },
               {
                 "shotId": "r2.v1.B.s1",
@@ -1390,7 +1390,7 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E11 shows expediters already charging for the same chase."
               },
               {
                 "shotId": "r3.v1.A.s2",
@@ -1507,7 +1507,7 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E11 shows expediters already charging for the same chase."
               },
               {
                 "shotId": "r3.v1.A.s2",

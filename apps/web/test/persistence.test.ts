@@ -6,11 +6,14 @@ import {
   initialAppState,
   loadPersistedState,
   resetRequested,
+  selectSeasonRecord,
   savePersistedState,
   STORAGE_KEY,
 } from "../src/data/store.js";
+import { DEMO_RESULTS, TOURNAMENT } from "./tournament-fixture.js";
 
 const bundle = DEMO_BUNDLE;
+const matchId = "demo-r0s0";
 
 describe("demo bundle drift", () => {
   it("parses the committed bundle through the zod schema", () => {
@@ -91,21 +94,95 @@ describe("persistence", () => {
 
   it("round-trips state through localStorage", () => {
     fakeWindow();
-    const state = { ...initialAppState(bundle), wallet: 850, nextBetId: 3 };
+    const state = {
+      ...initialAppState(TOURNAMENT), wallet: 850, nextBetId: 3,
+      hostPicks: { "demo-r0s0": { entrantId: "permitpilot", reason: "It saves contractors time." } },
+    };
     savePersistedState(state);
     expect(store.has(STORAGE_KEY)).toBe(true);
-    expect(loadPersistedState(bundle)).toEqual(state);
+    expect(loadPersistedState(TOURNAMENT)).toEqual(state);
+  });
+
+  it("round-trips an installed result and its settlement", () => {
+    fakeWindow();
+    const result = DEMO_RESULTS[matchId];
+    if (!result) throw new Error("no recorded match");
+    const state = {
+      ...initialAppState(TOURNAMENT),
+      statuses: { ...initialAppState(TOURNAMENT).statuses, [matchId]: "complete" as const },
+      results: { [matchId]: result },
+      bets: [{ id: "bet-1", matchId, entrantId: result.winnerId, stake: 100 }],
+      // The settled payout of that stake, kept verbatim across the reload.
+      payouts: { [matchId]: 117 },
+      wallet: 900,
+      completedOrder: [matchId],
+      nextBetId: 2,
+    };
+    savePersistedState(state);
+    expect(loadPersistedState(TOURNAMENT)).toEqual(state);
+  });
+
+  it("loads a store written before host picks and payouts existed", () => {
+    fakeWindow();
+    const result = DEMO_RESULTS[matchId];
+    if (!result) throw new Error("no recorded match");
+    const loser = result.winnerId === result.entrantA ? result.entrantB : result.entrantA;
+    const fresh = initialAppState(TOURNAMENT);
+    // A store written before host picks and payouts existed: those fields are absent.
+    const legacy = {
+      version: fresh.version,
+      statuses: { ...fresh.statuses, [matchId]: "complete" },
+      results: { [matchId]: result },
+      bets: [{ id: "bet-1", matchId, entrantId: loser, stake: 100 }],
+      wallet: fresh.wallet,
+      completedOrder: [matchId],
+      turnsSeen: fresh.turnsSeen,
+      nextBetId: 2,
+    };
+    store.set(STORAGE_KEY, JSON.stringify(legacy));
+    const loaded = loadPersistedState(TOURNAMENT);
+    if (!loaded) throw new Error("legacy state did not load");
+    expect(loaded.hostPicks).toEqual({});
+    expect(loaded.wallet).toBe(1000);
+    // A losing solo bet pays nothing: the settlement is re-derived from the result.
+    expect(loaded.payouts[matchId]).toBe(0);
+    expect(selectSeasonRecord(loaded)).toEqual({ wins: 0, losses: 1, netProfit: -100 });
+  });
+
+  it("drops a stored result the bracket does not resolve to", () => {
+    fakeWindow();
+    const result = DEMO_RESULTS[matchId];
+    if (!result) throw new Error("no recorded match");
+    const loser = result.winnerId === result.entrantA ? result.entrantB : result.entrantA;
+    const fresh = initialAppState(TOURNAMENT);
+    store.set(STORAGE_KEY, JSON.stringify({
+      ...fresh,
+      statuses: { ...fresh.statuses, [matchId]: "complete" },
+      results: { [matchId]: { ...result, winnerId: loser } },
+      completedOrder: [matchId],
+    }));
+    const loaded = loadPersistedState(TOURNAMENT);
+    if (!loaded) throw new Error("tampered state did not load");
+    expect(loaded.results).toEqual({});
+    expect(loaded.statuses[matchId]).toBe("locked");
+    expect(loaded.completedOrder).toEqual([]);
   });
 
   it("starts fresh on corrupt, foreign, or missing data", () => {
     fakeWindow();
-    expect(loadPersistedState(bundle)).toBeNull();
+    expect(loadPersistedState(TOURNAMENT)).toBeNull();
     store.set(STORAGE_KEY, "not json{");
-    expect(loadPersistedState(bundle)).toBeNull();
+    expect(loadPersistedState(TOURNAMENT)).toBeNull();
     store.set(STORAGE_KEY, JSON.stringify({ version: 2, nope: true }));
-    expect(loadPersistedState(bundle)).toBeNull();
-    store.set(STORAGE_KEY, JSON.stringify({ ...initialAppState(bundle), wallet: -5 }));
-    expect(loadPersistedState(bundle)).toBeNull();
+    expect(loadPersistedState(TOURNAMENT)).toBeNull();
+    store.set(STORAGE_KEY, JSON.stringify({ ...initialAppState(TOURNAMENT), wallet: -5 }));
+    expect(loadPersistedState(TOURNAMENT)).toBeNull();
+  });
+
+  it("starts fresh on a store from an older app version", () => {
+    fakeWindow();
+    store.set(STORAGE_KEY, JSON.stringify({ ...initialAppState(TOURNAMENT), version: 1 }));
+    expect(loadPersistedState(TOURNAMENT)).toBeNull();
   });
 });
 

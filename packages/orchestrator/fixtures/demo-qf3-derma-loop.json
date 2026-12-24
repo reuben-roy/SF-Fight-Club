@@ -362,13 +362,13 @@
                 "shotId": "r1.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E5 puts a two-month wait on urgent cases, which is harm and not annoyance."
               },
               {
                 "shotId": "r1.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "No payer with budget is named, so the room market stays a hobby claim."
               },
               {
                 "shotId": "r1.v1.A.s3",
@@ -386,7 +386,7 @@
                 "shotId": "r1.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E19 shows per-screen pricing already cleared in the pilot."
               },
               {
                 "shotId": "r1.v1.B.s1",
@@ -479,13 +479,13 @@
                 "shotId": "r1.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E5 puts a two-month wait on urgent cases, which is harm and not annoyance."
               },
               {
                 "shotId": "r1.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "No payer with budget is named, so the room market stays a hobby claim."
               },
               {
                 "shotId": "r1.v1.A.s3",
@@ -503,7 +503,7 @@
                 "shotId": "r1.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E19 shows per-screen pricing already cleared in the pilot."
               },
               {
                 "shotId": "r1.v1.B.s1",
@@ -876,13 +876,13 @@
                 "shotId": "r2.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E19 backs urgency ranking as the product rather than a chat add-on."
               },
               {
                 "shotId": "r2.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Compounding is plausible, but no screened-photo count backs it."
               },
               {
                 "shotId": "r2.v1.A.s3",
@@ -900,7 +900,7 @@
                 "shotId": "r2.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E20 dates the camera threshold that makes screening possible now."
               },
               {
                 "shotId": "r2.v1.B.s1",
@@ -993,13 +993,13 @@
                 "shotId": "r2.v1.A.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E19 backs urgency ranking as the product rather than a chat add-on."
               },
               {
                 "shotId": "r2.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Compounding is plausible, but no screened-photo count backs it."
               },
               {
                 "shotId": "r2.v1.A.s3",
@@ -1017,7 +1017,7 @@
                 "shotId": "r2.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E20 dates the camera threshold that makes screening possible now."
               },
               {
                 "shotId": "r2.v1.B.s1",
@@ -1382,13 +1382,13 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E19 names three clinics and a halved review time per referral."
               },
               {
                 "shotId": "r3.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "With no payer named, the room story stops at the neighborhood."
               },
               {
                 "shotId": "r3.v1.A.s3",
@@ -1406,7 +1406,7 @@
                 "shotId": "r3.v2.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E5 shows the queue repeats, though the desert map stays thin."
               },
               {
                 "shotId": "r3.v1.B.s1",
@@ -1499,13 +1499,13 @@
                 "shotId": "r3.v1.A.s1",
                 "verdict": "landed",
                 "impact": 3,
-                "note": "Scored from the claim."
+                "note": "E19 names three clinics and a halved review time per referral."
               },
               {
                 "shotId": "r3.v1.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "With no payer named, the room story stops at the neighborhood."
               },
               {
                 "shotId": "r3.v1.A.s3",
@@ -1523,7 +1523,7 @@
                 "shotId": "r3.v2.A.s2",
                 "verdict": "partial",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E5 shows the queue repeats, though the desert map stays thin."
               },
               {
                 "shotId": "r3.v1.B.s1",

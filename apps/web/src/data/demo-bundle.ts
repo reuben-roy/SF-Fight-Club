@@ -75,7 +75,7 @@ const bundleEntrantSchema = z.strictObject({
   cloutTier: z.enum(["S", "A", "B", "C"]),
 });
 
-const publicFighterSchema = z.strictObject({
+export const publicFighterSchema = z.strictObject({
   name: z.string().min(1),
   seed: z.number().int().positive(),
   tier: z.string().min(1),
@@ -118,13 +118,14 @@ export const filmDataSchema = z.strictObject({
   tiebreak: z.array(tiebreakRecordSchema),
 });
 
-const bundleMatchSchema = z.strictObject({
+export const bundleMatchSchema = z.strictObject({
   roundIndex: z.number().int().nonnegative(),
   slotIndex: z.number().int().nonnegative(),
   matchId: z.string().min(1),
   entrantA: z.string().min(1),
   entrantB: z.string().min(1),
   winnerId: z.string().min(1),
+  resultHash: z.string().min(1).optional(),
   fighters: z.strictObject({ A: publicFighterSchema, B: publicFighterSchema }),
   corners: z.strictObject({ left: slotSchema, right: slotSchema }).nullable(),
   script: broadcastScriptSchema,

@@ -1,0 +1,1407 @@
+{
+  "version": 1,
+  "basePath": "/media/h3",
+  "generatedAt": "2026-12-04T18:32:47.138Z",
+  "roundCards": [
+    {
+      "src": "/media/h3/round-1.mp4",
+      "mode": "h3",
+      "durationMs": 4458,
+      "width": 1344,
+      "height": 768,
+      "posterSrc": "/media/h3/posters/round-1.png",
+      "model": "MiniMax-H3",
+      "taskId": "470448548880745",
+      "prompt": "subject_definitions:\n<Subject 1>: The adult ring-card presenter from <Video 1> — a ringside official in a dark tailored suit and white shirt, standing upright, holding a large rectangular placard with both hands.\n<Subject 2>: The blank placard from <Video 1> — a rigid, flat, bright off-white rectangular board with a thin dark edge, held at chest height and then squared up to the camera.\n<Video 1>: The supplied pre-vis motion reference. Its camera move, the presenter's walk-in path and the placard's motion are the motion guide for the target video.\n\nsummary:\n[reference generation] A televised boxing ring-card presentation for round 1. <Video 1> supplies the motion; the target video renders the same choreography as a clean ringside broadcast shot with a real arena, real lighting and a real adult presenter.\n\nretention_analysis:\n<Video 1>: partially_preserved — the camera move, the presenter's walk-in path and the placard's raise-and-settle motion are preserved; the flat pre-vis rendering is replaced by a photographed broadcast look.\n<Subject 1>: attribute_transfer — the pre-vis figure becomes a realistic adult ringside official with the same proportions, path and timing.\n<Subject 2>: fully_preserved — the placard keeps its size, position, flat surface and blank face. The placard stays completely blank for the whole shot: no text, no letters, no numbers, no logos, no sponsor marks, no scribbles, no reflections of lettering.\n\ndetailed_description:\nClean televised sports broadcast aesthetic, sharp focus, high-contrast arena lighting, realistic skin, fabric and rope textures, no stylisation, no cartoon look.\n[Shot 1] Ringside broadcast camera at mat level in a dark boxing arena: the presenter walks in from the left and stops at the centre mark, exactly following the camera path and timing of <Video 1>. The crowd is a dim, out-of-focus mass behind the ropes, and a hard overhead spotlight pools on the canvas. <Subject 1> stops, raises <Subject 2> from chest height to present it square to the camera, and holds it steady with both hands while the camera pushes in slowly. The placard stays completely blank for the whole shot: no text, no letters, no numbers, no logos, no sponsor marks, no scribbles, no reflections of lettering. The shot ends with the placard filling the centre of frame, completely blank, evenly lit and free of glare.\n\noverall_soundscape:\nA low arena crowd murmur and distant air-conditioning hum, leather shoes stepping on canvas, a soft fabric rustle as the placard is raised, and scattered camera shutters. No speech and no bell.\n\nnon_diegetic_music:\nN/A",
+      "referenceSrc": "/media/h3/previs/round-1.mp4",
+      "id": "round-1",
+      "cardTrack": [
+        {
+          "tMs": 0,
+          "x": 0.13616071428571427,
+          "y": 0.8580729166666666,
+          "width": 0.6927083333333334,
+          "height": 0.10416666666666667,
+          "rotateDeg": 0.05
+        },
+        {
+          "tMs": 114,
+          "x": 0.13616071428571427,
+          "y": 0.8580729166666666,
+          "width": 0.6927083333333334,
+          "height": 0.10416666666666667,
+          "rotateDeg": 0.03
+        },
+        {
+          "tMs": 229,
+          "x": 0.13690476190476192,
+          "y": 0.8580729166666666,
+          "width": 0.6941964285714286,
+          "height": 0.10416666666666667,
+          "rotateDeg": -0.06
+        },
+        {
+          "tMs": 343,
+          "x": 0,
+          "y": 0.83984375,
+          "width": 1,
+          "height": 0.16015625,
+          "rotateDeg": 0.04
+        },
+        {
+          "tMs": 457,
+          "x": 0,
+          "y": 0.8411458333333334,
+          "width": 1,
+          "height": 0.15885416666666666,
+          "rotateDeg": 0.05
+        },
+        {
+          "tMs": 572,
+          "x": 0,
+          "y": 0.83984375,
+          "width": 1,
+          "height": 0.16015625,
+          "rotateDeg": 0.1
+        },
+        {
+          "tMs": 686,
+          "x": 0,
+          "y": 0.84375,
+          "width": 1,
+          "height": 0.15625,
+          "rotateDeg": 0.1
+        },
+        {
+          "tMs": 800,
+          "x": 0,
+          "y": 0.8411458333333334,
+          "width": 1,
+          "height": 0.15885416666666666,
+          "rotateDeg": 0.14
+        },
+        {
+          "tMs": 914,
+          "x": 0,
+          "y": 0.8411458333333334,
+          "width": 1,
+          "height": 0.15885416666666666,
+          "rotateDeg": 0.1
+        },
+        {
+          "tMs": 1029,
+          "x": 0,
+          "y": 0.8385416666666666,
+          "width": 1,
+          "height": 0.16145833333333334,
+          "rotateDeg": -0.03
+        },
+        {
+          "tMs": 1143,
+          "x": 0,
+          "y": 0.83984375,
+          "width": 1,
+          "height": 0.16015625,
+          "rotateDeg": 0.14
+        },
+        {
+          "tMs": 1257,
+          "x": 0,
+          "y": 0.8411458333333334,
+          "width": 1,
+          "height": 0.15885416666666666,
+          "rotateDeg": 0.25
+        },
+        {
+          "tMs": 1372,
+          "x": 0.3705357142857143,
+          "y": 0.4361979166666667,
+          "width": 0.18080357142857142,
+          "height": 0.23177083333333334,
+          "rotateDeg": 6.1
+        },
+        {
+          "tMs": 1486,
+          "x": 0,
+          "y": 0.8450520833333334,
+          "width": 1,
+          "height": 0.15494791666666666,
+          "rotateDeg": 0.26
+        },
+        {
+          "tMs": 1600,
+          "x": 0.38244047619047616,
+          "y": 0.4244791666666667,
+          "width": 0.20982142857142858,
+          "height": 0.23567708333333334,
+          "rotateDeg": 1.77
+        },
+        {
+          "tMs": 1715,
+          "x": 0.37648809523809523,
+          "y": 0.4153645833333333,
+          "width": 0.23809523809523808,
+          "height": 0.23697916666666666,
+          "rotateDeg": 0.69
+        },
+        {
+          "tMs": 1829,
+          "x": 0.3854166666666667,
+          "y": 0.4036458333333333,
+          "width": 0.2418154761904762,
+          "height": 0.23567708333333334,
+          "rotateDeg": 0.72
+        },
+        {
+          "tMs": 1943,
+          "x": 0.3854166666666667,
+          "y": 0.3828125,
+          "width": 0.24404761904761904,
+          "height": 0.23697916666666666,
+          "rotateDeg": 1.15
+        },
+        {
+          "tMs": 2058,
+          "x": 0.3794642857142857,
+          "y": 0.3567708333333333,
+          "width": 0.26264880952380953,
+          "height": 0.24088541666666666,
+          "rotateDeg": 1.27
+        },
+        {
+          "tMs": 2172,
+          "x": 0.38839285714285715,
+          "y": 0.34375,
+          "width": 0.25595238095238093,
+          "height": 0.24088541666666666,
+          "rotateDeg": 1.2
+        },
+        {
+          "tMs": 2286,
+          "x": 0.37797619047619047,
+          "y": 0.3346354166666667,
+          "width": 0.25892857142857145,
+          "height": 0.23828125,
+          "rotateDeg": 0.38
+        },
+        {
+          "tMs": 2400,
+          "x": 0.3757440476190476,
+          "y": 0.3346354166666667,
+          "width": 0.2611607142857143,
+          "height": 0.23828125,
+          "rotateDeg": -0.08
+        },
+        {
+          "tMs": 2515,
+          "x": 0.3794642857142857,
+          "y": 0.3385416666666667,
+          "width": 0.2544642857142857,
+          "height": 0.23958333333333334,
+          "rotateDeg": -0.4
+        },
+        {
+          "tMs": 2629,
+          "x": 0.37648809523809523,
+          "y": 0.3463541666666667,
+          "width": 0.25595238095238093,
+          "height": 0.24348958333333334,
+          "rotateDeg": -0.49
+        },
+        {
+          "tMs": 2743,
+          "x": 0.375,
+          "y": 0.3502604166666667,
+          "width": 0.2611607142857143,
+          "height": 0.24348958333333334,
+          "rotateDeg": -0.39
+        },
+        {
+          "tMs": 2858,
+          "x": 0.37202380952380953,
+          "y": 0.35546875,
+          "width": 0.2619047619047619,
+          "height": 0.24479166666666666,
+          "rotateDeg": -0.47
+        },
+        {
+          "tMs": 2972,
+          "x": 0.3705357142857143,
+          "y": 0.35546875,
+          "width": 0.25595238095238093,
+          "height": 0.24609375,
+          "rotateDeg": -0.29
+        },
+        {
+          "tMs": 3086,
+          "x": 0.37202380952380953,
+          "y": 0.3541666666666667,
+          "width": 0.26413690476190477,
+          "height": 0.24739583333333334,
+          "rotateDeg": -0.5
+        },
+        {
+          "tMs": 3201,
+          "x": 0.37351190476190477,
+          "y": 0.3528645833333333,
+          "width": 0.26264880952380953,
+          "height": 0.24869791666666666,
+          "rotateDeg": -0.5
+        },
+        {
+          "tMs": 3315,
+          "x": 0.37351190476190477,
+          "y": 0.3515625,
+          "width": 0.26785714285714285,
+          "height": 0.24869791666666666,
+          "rotateDeg": -0.52
+        },
+        {
+          "tMs": 3429,
+          "x": 0.37648809523809523,
+          "y": 0.34765625,
+          "width": 0.265625,
+          "height": 0.2513020833333333,
+          "rotateDeg": -0.54
+        },
+        {
+          "tMs": 3544,
+          "x": 0.37648809523809523,
+          "y": 0.3463541666666667,
+          "width": 0.2604166666666667,
+          "height": 0.2513020833333333,
+          "rotateDeg": -0.36
+        },
+        {
+          "tMs": 3658,
+          "x": 0.37648809523809523,
+          "y": 0.3463541666666667,
+          "width": 0.2604166666666667,
+          "height": 0.2513020833333333,
+          "rotateDeg": -0.44
+        },
+        {
+          "tMs": 3772,
+          "x": 0.37648809523809523,
+          "y": 0.3463541666666667,
+          "width": 0.2648809523809524,
+          "height": 0.2526041666666667,
+          "rotateDeg": -0.31
+        },
+        {
+          "tMs": 3886,
+          "x": 0.37648809523809523,
+          "y": 0.3463541666666667,
+          "width": 0.2648809523809524,
+          "height": 0.25390625,
+          "rotateDeg": -0.45
+        },
+        {
+          "tMs": 4001,
+          "x": 0.37648809523809523,
+          "y": 0.3463541666666667,
+          "width": 0.265625,
+          "height": 0.2565104166666667,
+          "rotateDeg": -0.43
+        },
+        {
+          "tMs": 4115,
+          "x": 0.375,
+          "y": 0.3450520833333333,
+          "width": 0.26785714285714285,
+          "height": 0.2565104166666667,
+          "rotateDeg": -0.4
+        },
+        {
+          "tMs": 4229,
+          "x": 0.375,
+          "y": 0.3411458333333333,
+          "width": 0.26785714285714285,
+          "height": 0.2591145833333333,
+          "rotateDeg": -0.42
+        },
+        {
+          "tMs": 4344,
+          "x": 0.375,
+          "y": 0.3372395833333333,
+          "width": 0.2693452380952381,
+          "height": 0.2604166666666667,
+          "rotateDeg": -0.36
+        },
+        {
+          "tMs": 4458,
+          "x": 0.37351190476190477,
+          "y": 0.3372395833333333,
+          "width": 0.2708333333333333,
+          "height": 0.2591145833333333,
+          "rotateDeg": -0.28
+        }
+      ],
+      "cardTrackSource": "measured"
+    },
+    {
+      "src": "/media/h3/round-2.mp4",
+      "mode": "h3",
+      "durationMs": 4458,
+      "width": 1344,
+      "height": 768,
+      "posterSrc": "/media/h3/posters/round-2.png",
+      "model": "MiniMax-H3",
+      "taskId": "470449012052304",
+      "prompt": "subject_definitions:\n<Subject 1>: The adult ring-card presenter from <Video 1> — a ringside official in a dark tailored suit and white shirt, standing upright, holding a large rectangular placard with both hands.\n<Subject 2>: The blank placard from <Video 1> — a rigid, flat, bright off-white rectangular board with a thin dark edge, held at chest height and then squared up to the camera.\n<Video 1>: The supplied pre-vis motion reference. Its camera move, the presenter's walk-in path and the placard's motion are the motion guide for the target video.\n\nsummary:\n[reference generation] A televised boxing ring-card presentation for round 2. <Video 1> supplies the motion; the target video renders the same choreography as a clean ringside broadcast shot with a real arena, real lighting and a real adult presenter.\n\nretention_analysis:\n<Video 1>: partially_preserved — the camera move, the presenter's walk-in path and the placard's raise-and-settle motion are preserved; the flat pre-vis rendering is replaced by a photographed broadcast look.\n<Subject 1>: attribute_transfer — the pre-vis figure becomes a realistic adult ringside official with the same proportions, path and timing.\n<Subject 2>: fully_preserved — the placard keeps its size, position, flat surface and blank face. The placard stays completely blank for the whole shot: no text, no letters, no numbers, no logos, no sponsor marks, no scribbles, no reflections of lettering.\n\ndetailed_description:\nClean televised sports broadcast aesthetic, sharp focus, high-contrast arena lighting, realistic skin, fabric and rope textures, no stylisation, no cartoon look.\n[Shot 1] Ringside broadcast camera at mat level in a dark boxing arena: the presenter walks in from the right and stops at the centre mark, exactly following the camera path and timing of <Video 1>. The crowd is a dim, out-of-focus mass behind the ropes, and a hard overhead spotlight pools on the canvas. <Subject 1> stops, raises <Subject 2> from chest height to present it square to the camera, and holds it steady with both hands while the camera pushes in slowly. The placard stays completely blank for the whole shot: no text, no letters, no numbers, no logos, no sponsor marks, no scribbles, no reflections of lettering. The shot ends with the placard filling the centre of frame, completely blank, evenly lit and free of glare.\n\noverall_soundscape:\nA low arena crowd murmur and distant air-conditioning hum, leather shoes stepping on canvas, a soft fabric rustle as the placard is raised, and scattered camera shutters. No speech and no bell.\n\nnon_diegetic_music:\nN/A",
+      "referenceSrc": "/media/h3/previs/round-2.mp4",
+      "id": "round-2",
+      "cardTrack": [
+        {
+          "tMs": 0,
+          "x": 0.7998511904761905,
+          "y": 0.5911458333333334,
+          "width": 0.20014880952380953,
+          "height": 0.2721354166666667,
+          "rotateDeg": 8.13
+        },
+        {
+          "tMs": 114,
+          "x": 0.7827380952380952,
+          "y": 0.59375,
+          "width": 0.21726190476190477,
+          "height": 0.2604166666666667,
+          "rotateDeg": 3.39
+        },
+        {
+          "tMs": 229,
+          "x": 0.7626488095238095,
+          "y": 0.5911458333333334,
+          "width": 0.23735119047619047,
+          "height": 0.2526041666666667,
+          "rotateDeg": -0.32
+        },
+        {
+          "tMs": 343,
+          "x": 0.7217261904761905,
+          "y": 0.5833333333333334,
+          "width": 0.2693452380952381,
+          "height": 0.26953125,
+          "rotateDeg": -2.18
+        },
+        {
+          "tMs": 457,
+          "x": 0.6941964285714286,
+          "y": 0.5859375,
+          "width": 0.27529761904761907,
+          "height": 0.2786458333333333,
+          "rotateDeg": -3.01
+        },
+        {
+          "tMs": 572,
+          "x": 0.6584821428571429,
+          "y": 0.5833333333333334,
+          "width": 0.2767857142857143,
+          "height": 0.2890625,
+          "rotateDeg": -4.37
+        },
+        {
+          "tMs": 686,
+          "x": 0.6324404761904762,
+          "y": 0.578125,
+          "width": 0.27529761904761907,
+          "height": 0.2877604166666667,
+          "rotateDeg": -3.83
+        },
+        {
+          "tMs": 800,
+          "x": 0.6071428571428571,
+          "y": 0.5768229166666666,
+          "width": 0.27157738095238093,
+          "height": 0.2734375,
+          "rotateDeg": -1.87
+        },
+        {
+          "tMs": 914,
+          "x": 0.5639880952380952,
+          "y": 0.57421875,
+          "width": 0.2693452380952381,
+          "height": 0.2760416666666667,
+          "rotateDeg": 2.77
+        },
+        {
+          "tMs": 1029,
+          "x": 0.5290178571428571,
+          "y": 0.5638020833333334,
+          "width": 0.2775297619047619,
+          "height": 0.3046875,
+          "rotateDeg": 6.37
+        },
+        {
+          "tMs": 1143,
+          "x": 0.4851190476190476,
+          "y": 0.5625,
+          "width": 0.28273809523809523,
+          "height": 0.3268229166666667,
+          "rotateDeg": 9.34
+        },
+        {
+          "tMs": 1257,
+          "x": 0.4575892857142857,
+          "y": 0.5598958333333334,
+          "width": 0.28422619047619047,
+          "height": 0.3346354166666667,
+          "rotateDeg": 10.43
+        },
+        {
+          "tMs": 1372,
+          "x": 0.43526785714285715,
+          "y": 0.5494791666666666,
+          "width": 0.2849702380952381,
+          "height": 0.3359375,
+          "rotateDeg": 10.68
+        },
+        {
+          "tMs": 1486,
+          "x": 0.40476190476190477,
+          "y": 0.53125,
+          "width": 0.28943452380952384,
+          "height": 0.3411458333333333,
+          "rotateDeg": 10.94
+        },
+        {
+          "tMs": 1600,
+          "x": 0.39360119047619047,
+          "y": 0.5260416666666666,
+          "width": 0.28869047619047616,
+          "height": 0.3372395833333333,
+          "rotateDeg": 10.32
+        },
+        {
+          "tMs": 1715,
+          "x": 0.3861607142857143,
+          "y": 0.5169270833333334,
+          "width": 0.2857142857142857,
+          "height": 0.3216145833333333,
+          "rotateDeg": 7.39
+        },
+        {
+          "tMs": 1829,
+          "x": 0.38839285714285715,
+          "y": 0.5065104166666666,
+          "width": 0.28125,
+          "height": 0.3020833333333333,
+          "rotateDeg": 4.51
+        },
+        {
+          "tMs": 1943,
+          "x": 0.39360119047619047,
+          "y": 0.4973958333333333,
+          "width": 0.27901785714285715,
+          "height": 0.2838541666666667,
+          "rotateDeg": 2.14
+        },
+        {
+          "tMs": 2058,
+          "x": 0.40327380952380953,
+          "y": 0.48828125,
+          "width": 0.27455357142857145,
+          "height": 0.2721354166666667,
+          "rotateDeg": -1.03
+        },
+        {
+          "tMs": 2172,
+          "x": 0.4055059523809524,
+          "y": 0.4817708333333333,
+          "width": 0.2767857142857143,
+          "height": 0.28125,
+          "rotateDeg": -2.17
+        },
+        {
+          "tMs": 2286,
+          "x": 0.40922619047619047,
+          "y": 0.484375,
+          "width": 0.2775297619047619,
+          "height": 0.2838541666666667,
+          "rotateDeg": -2.34
+        },
+        {
+          "tMs": 2400,
+          "x": 0.4099702380952381,
+          "y": 0.4869791666666667,
+          "width": 0.2775297619047619,
+          "height": 0.2838541666666667,
+          "rotateDeg": -2.14
+        },
+        {
+          "tMs": 2515,
+          "x": 0.4107142857142857,
+          "y": 0.4921875,
+          "width": 0.2760416666666667,
+          "height": 0.2786458333333333,
+          "rotateDeg": -1.65
+        },
+        {
+          "tMs": 2629,
+          "x": 0.4099702380952381,
+          "y": 0.5,
+          "width": 0.2760416666666667,
+          "height": 0.2708333333333333,
+          "rotateDeg": -0.9
+        },
+        {
+          "tMs": 2743,
+          "x": 0.40922619047619047,
+          "y": 0.5026041666666666,
+          "width": 0.2775297619047619,
+          "height": 0.26953125,
+          "rotateDeg": -0.55
+        },
+        {
+          "tMs": 2858,
+          "x": 0.40848214285714285,
+          "y": 0.50390625,
+          "width": 0.27827380952380953,
+          "height": 0.26953125,
+          "rotateDeg": -0.36
+        },
+        {
+          "tMs": 2972,
+          "x": 0.40773809523809523,
+          "y": 0.50390625,
+          "width": 0.27901785714285715,
+          "height": 0.2708333333333333,
+          "rotateDeg": -0.31
+        },
+        {
+          "tMs": 3086,
+          "x": 0.4069940476190476,
+          "y": 0.50390625,
+          "width": 0.2805059523809524,
+          "height": 0.2721354166666667,
+          "rotateDeg": -0.49
+        },
+        {
+          "tMs": 3201,
+          "x": 0.4055059523809524,
+          "y": 0.5013020833333334,
+          "width": 0.28273809523809523,
+          "height": 0.2799479166666667,
+          "rotateDeg": -0.74
+        },
+        {
+          "tMs": 3315,
+          "x": 0.4055059523809524,
+          "y": 0.5013020833333334,
+          "width": 0.28348214285714285,
+          "height": 0.28125,
+          "rotateDeg": -0.83
+        },
+        {
+          "tMs": 3429,
+          "x": 0.40476190476190477,
+          "y": 0.5,
+          "width": 0.2857142857142857,
+          "height": 0.28515625,
+          "rotateDeg": -0.85
+        },
+        {
+          "tMs": 3544,
+          "x": 0.40401785714285715,
+          "y": 0.5,
+          "width": 0.28794642857142855,
+          "height": 0.2864583333333333,
+          "rotateDeg": -0.72
+        },
+        {
+          "tMs": 3658,
+          "x": 0.40401785714285715,
+          "y": 0.5,
+          "width": 0.28869047619047616,
+          "height": 0.2877604166666667,
+          "rotateDeg": -0.73
+        },
+        {
+          "tMs": 3772,
+          "x": 0.40401785714285715,
+          "y": 0.5013020833333334,
+          "width": 0.29092261904761907,
+          "height": 0.2890625,
+          "rotateDeg": -0.69
+        },
+        {
+          "tMs": 3886,
+          "x": 0.40401785714285715,
+          "y": 0.5013020833333334,
+          "width": 0.2916666666666667,
+          "height": 0.2903645833333333,
+          "rotateDeg": -0.71
+        },
+        {
+          "tMs": 4001,
+          "x": 0.40401785714285715,
+          "y": 0.5026041666666666,
+          "width": 0.2931547619047619,
+          "height": 0.2903645833333333,
+          "rotateDeg": -0.65
+        },
+        {
+          "tMs": 4115,
+          "x": 0.40401785714285715,
+          "y": 0.5026041666666666,
+          "width": 0.29389880952380953,
+          "height": 0.2916666666666667,
+          "rotateDeg": -0.68
+        },
+        {
+          "tMs": 4229,
+          "x": 0.40327380952380953,
+          "y": 0.5026041666666666,
+          "width": 0.29538690476190477,
+          "height": 0.29296875,
+          "rotateDeg": -0.64
+        },
+        {
+          "tMs": 4344,
+          "x": 0.40327380952380953,
+          "y": 0.5026041666666666,
+          "width": 0.296875,
+          "height": 0.2942708333333333,
+          "rotateDeg": -0.52
+        },
+        {
+          "tMs": 4458,
+          "x": 0.40327380952380953,
+          "y": 0.5026041666666666,
+          "width": 0.2976190476190476,
+          "height": 0.2942708333333333,
+          "rotateDeg": -0.63
+        }
+      ],
+      "cardTrackSource": "measured"
+    },
+    {
+      "src": "/media/h3/round-3.mp4",
+      "mode": "h3",
+      "durationMs": 4458,
+      "width": 1344,
+      "height": 768,
+      "posterSrc": "/media/h3/posters/round-3.png",
+      "model": "MiniMax-H3",
+      "taskId": "470448388964476",
+      "prompt": "subject_definitions:\n<Subject 1>: The adult ring-card presenter from <Video 1> — a ringside official in a dark tailored suit and white shirt, standing upright, holding a large rectangular placard with both hands.\n<Subject 2>: The blank placard from <Video 1> — a rigid, flat, bright off-white rectangular board with a thin dark edge, held at chest height and then squared up to the camera.\n<Video 1>: The supplied pre-vis motion reference. Its camera move, the presenter's walk-in path and the placard's motion are the motion guide for the target video.\n\nsummary:\n[reference generation] A televised boxing ring-card presentation for round 3. <Video 1> supplies the motion; the target video renders the same choreography as a clean ringside broadcast shot with a real arena, real lighting and a real adult presenter.\n\nretention_analysis:\n<Video 1>: partially_preserved — the camera move, the presenter's walk-in path and the placard's raise-and-settle motion are preserved; the flat pre-vis rendering is replaced by a photographed broadcast look.\n<Subject 1>: attribute_transfer — the pre-vis figure becomes a realistic adult ringside official with the same proportions, path and timing.\n<Subject 2>: fully_preserved — the placard keeps its size, position, flat surface and blank face. The placard stays completely blank for the whole shot: no text, no letters, no numbers, no logos, no sponsor marks, no scribbles, no reflections of lettering.\n\ndetailed_description:\nClean televised sports broadcast aesthetic, sharp focus, high-contrast arena lighting, realistic skin, fabric and rope textures, no stylisation, no cartoon look.\n[Shot 1] Ringside broadcast camera at mat level in a dark boxing arena: the presenter walks in from the left with a slight camera roll that settles level, exactly following the camera path and timing of <Video 1>. The crowd is a dim, out-of-focus mass behind the ropes, and a hard overhead spotlight pools on the canvas. <Subject 1> stops, raises <Subject 2> from chest height to present it square to the camera, and holds it steady with both hands while the camera pushes in slowly. The placard stays completely blank for the whole shot: no text, no letters, no numbers, no logos, no sponsor marks, no scribbles, no reflections of lettering. The shot ends with the placard filling the centre of frame, completely blank, evenly lit and free of glare.\n\noverall_soundscape:\nA low arena crowd murmur and distant air-conditioning hum, leather shoes stepping on canvas, a soft fabric rustle as the placard is raised, and scattered camera shutters. No speech and no bell.\n\nnon_diegetic_music:\nN/A",
+      "referenceSrc": "/media/h3/previs/round-3.mp4",
+      "id": "round-3",
+      "cardTrack": [
+        {
+          "tMs": 0,
+          "x": 0,
+          "y": 0.6048354265699822,
+          "width": 0.29315584547638773,
+          "height": 0.3529518772784987,
+          "rotateDeg": -10.5
+        },
+        {
+          "tMs": 114,
+          "x": 0,
+          "y": 0.6041666666666666,
+          "width": 0.2105654761904762,
+          "height": 0.3294270833333333,
+          "rotateDeg": -11.89
+        },
+        {
+          "tMs": 229,
+          "x": 0,
+          "y": 0.6002604166666666,
+          "width": 0.23139880952380953,
+          "height": 0.3346354166666667,
+          "rotateDeg": -11.14
+        },
+        {
+          "tMs": 343,
+          "x": 0,
+          "y": 0.5885416666666666,
+          "width": 0.2775297619047619,
+          "height": 0.3580729166666667,
+          "rotateDeg": -13.07
+        },
+        {
+          "tMs": 457,
+          "x": 0.008928571428571428,
+          "y": 0.5677083333333334,
+          "width": 0.30654761904761907,
+          "height": 0.375,
+          "rotateDeg": -12.72
+        },
+        {
+          "tMs": 572,
+          "x": 0.06696428571428571,
+          "y": 0.5494791666666666,
+          "width": 0.30505952380952384,
+          "height": 0.3776041666666667,
+          "rotateDeg": -13.45
+        },
+        {
+          "tMs": 686,
+          "x": 0.11086309523809523,
+          "y": 0.5481770833333334,
+          "width": 0.30282738095238093,
+          "height": 0.3684895833333333,
+          "rotateDeg": -11.87
+        },
+        {
+          "tMs": 800,
+          "x": 0.15922619047619047,
+          "y": 0.5481770833333334,
+          "width": 0.29985119047619047,
+          "height": 0.3541666666666667,
+          "rotateDeg": -10.06
+        },
+        {
+          "tMs": 914,
+          "x": 0.21577380952380953,
+          "y": 0.5455729166666666,
+          "width": 0.3013392857142857,
+          "height": 0.3541666666666667,
+          "rotateDeg": -9.11
+        },
+        {
+          "tMs": 1029,
+          "x": 0.2507440476190476,
+          "y": 0.5494791666666666,
+          "width": 0.29985119047619047,
+          "height": 0.3528645833333333,
+          "rotateDeg": -9.06
+        },
+        {
+          "tMs": 1143,
+          "x": 0.3169642857142857,
+          "y": 0.55859375,
+          "width": 0.2976190476190476,
+          "height": 0.3450520833333333,
+          "rotateDeg": -8.21
+        },
+        {
+          "tMs": 1257,
+          "x": 0.3430059523809524,
+          "y": 0.5572916666666666,
+          "width": 0.2961309523809524,
+          "height": 0.3424479166666667,
+          "rotateDeg": -7.69
+        },
+        {
+          "tMs": 1372,
+          "x": 0.36755952380952384,
+          "y": 0.5572916666666666,
+          "width": 0.29538690476190477,
+          "height": 0.3411458333333333,
+          "rotateDeg": -7.21
+        },
+        {
+          "tMs": 1486,
+          "x": 0.37648809523809523,
+          "y": 0.5442708333333334,
+          "width": 0.3020833333333333,
+          "height": 0.3411458333333333,
+          "rotateDeg": -5.75
+        },
+        {
+          "tMs": 1600,
+          "x": 0.3854166666666667,
+          "y": 0.5208333333333334,
+          "width": 0.2924107142857143,
+          "height": 0.3203125,
+          "rotateDeg": -6.21
+        },
+        {
+          "tMs": 1715,
+          "x": 0.38318452380952384,
+          "y": 0.5091145833333334,
+          "width": 0.28720238095238093,
+          "height": 0.2994791666666667,
+          "rotateDeg": -3.54
+        },
+        {
+          "tMs": 1829,
+          "x": 0.38095238095238093,
+          "y": 0.5065104166666666,
+          "width": 0.28348214285714285,
+          "height": 0.2877604166666667,
+          "rotateDeg": -2.15
+        },
+        {
+          "tMs": 1943,
+          "x": 0.37797619047619047,
+          "y": 0.5026041666666666,
+          "width": 0.28125,
+          "height": 0.28125,
+          "rotateDeg": -1.03
+        },
+        {
+          "tMs": 2058,
+          "x": 0.375,
+          "y": 0.4986979166666667,
+          "width": 0.2819940476190476,
+          "height": 0.2760416666666667,
+          "rotateDeg": 0
+        },
+        {
+          "tMs": 2172,
+          "x": 0.37276785714285715,
+          "y": 0.4973958333333333,
+          "width": 0.28422619047619047,
+          "height": 0.28125,
+          "rotateDeg": 0.44
+        },
+        {
+          "tMs": 2286,
+          "x": 0.37276785714285715,
+          "y": 0.5013020833333334,
+          "width": 0.2857142857142857,
+          "height": 0.2838541666666667,
+          "rotateDeg": 0.65
+        },
+        {
+          "tMs": 2400,
+          "x": 0.3742559523809524,
+          "y": 0.50390625,
+          "width": 0.2864583333333333,
+          "height": 0.2838541666666667,
+          "rotateDeg": 0.48
+        },
+        {
+          "tMs": 2515,
+          "x": 0.3757440476190476,
+          "y": 0.5091145833333334,
+          "width": 0.2864583333333333,
+          "height": 0.28125,
+          "rotateDeg": 0.17
+        },
+        {
+          "tMs": 2629,
+          "x": 0.37723214285714285,
+          "y": 0.5143229166666666,
+          "width": 0.28720238095238093,
+          "height": 0.2799479166666667,
+          "rotateDeg": -0.19
+        },
+        {
+          "tMs": 2743,
+          "x": 0.37723214285714285,
+          "y": 0.5143229166666666,
+          "width": 0.28869047619047616,
+          "height": 0.2799479166666667,
+          "rotateDeg": -0.18
+        },
+        {
+          "tMs": 2858,
+          "x": 0.37723214285714285,
+          "y": 0.5130208333333334,
+          "width": 0.29017857142857145,
+          "height": 0.2825520833333333,
+          "rotateDeg": -0.11
+        },
+        {
+          "tMs": 2972,
+          "x": 0.37723214285714285,
+          "y": 0.51171875,
+          "width": 0.29092261904761907,
+          "height": 0.28515625,
+          "rotateDeg": -0.23
+        },
+        {
+          "tMs": 3086,
+          "x": 0.37648809523809523,
+          "y": 0.5104166666666666,
+          "width": 0.2916666666666667,
+          "height": 0.2864583333333333,
+          "rotateDeg": -0.14
+        },
+        {
+          "tMs": 3201,
+          "x": 0.375,
+          "y": 0.5091145833333334,
+          "width": 0.29389880952380953,
+          "height": 0.2877604166666667,
+          "rotateDeg": -0.12
+        },
+        {
+          "tMs": 3315,
+          "x": 0.375,
+          "y": 0.5091145833333334,
+          "width": 0.29389880952380953,
+          "height": 0.2890625,
+          "rotateDeg": -0.23
+        },
+        {
+          "tMs": 3429,
+          "x": 0.37351190476190477,
+          "y": 0.5078125,
+          "width": 0.2961309523809524,
+          "height": 0.2916666666666667,
+          "rotateDeg": -0.19
+        },
+        {
+          "tMs": 3544,
+          "x": 0.37351190476190477,
+          "y": 0.5078125,
+          "width": 0.2961309523809524,
+          "height": 0.2916666666666667,
+          "rotateDeg": -0.29
+        },
+        {
+          "tMs": 3658,
+          "x": 0.37276785714285715,
+          "y": 0.5078125,
+          "width": 0.296875,
+          "height": 0.29296875,
+          "rotateDeg": -0.2
+        },
+        {
+          "tMs": 3772,
+          "x": 0.3712797619047619,
+          "y": 0.5078125,
+          "width": 0.29910714285714285,
+          "height": 0.2942708333333333,
+          "rotateDeg": -0.05
+        },
+        {
+          "tMs": 3886,
+          "x": 0.3705357142857143,
+          "y": 0.5091145833333334,
+          "width": 0.29985119047619047,
+          "height": 0.2942708333333333,
+          "rotateDeg": 0.11
+        },
+        {
+          "tMs": 4001,
+          "x": 0.3705357142857143,
+          "y": 0.5104166666666666,
+          "width": 0.3005952380952381,
+          "height": 0.2955729166666667,
+          "rotateDeg": -0.03
+        },
+        {
+          "tMs": 4115,
+          "x": 0.3697916666666667,
+          "y": 0.51171875,
+          "width": 0.3020833333333333,
+          "height": 0.2942708333333333,
+          "rotateDeg": -0.04
+        },
+        {
+          "tMs": 4229,
+          "x": 0.3697916666666667,
+          "y": 0.5130208333333334,
+          "width": 0.30282738095238093,
+          "height": 0.2942708333333333,
+          "rotateDeg": -0.09
+        },
+        {
+          "tMs": 4344,
+          "x": 0.3697916666666667,
+          "y": 0.5130208333333334,
+          "width": 0.30357142857142855,
+          "height": 0.2955729166666667,
+          "rotateDeg": -0.12
+        },
+        {
+          "tMs": 4458,
+          "x": 0.3697916666666667,
+          "y": 0.5130208333333334,
+          "width": 0.30357142857142855,
+          "height": 0.296875,
+          "rotateDeg": -0.08
+        }
+      ],
+      "cardTrackSource": "measured"
+    },
+    {
+      "src": "/media/h3/sudden-death.mp4",
+      "mode": "h3",
+      "durationMs": 4458,
+      "width": 1344,
+      "height": 768,
+      "posterSrc": "/media/h3/posters/sudden-death.png",
+      "model": "MiniMax-H3",
+      "taskId": "470448912228694",
+      "prompt": "subject_definitions:\n<Subject 1>: The adult ring-card presenter from <Video 1> — a ringside official in a dark tailored suit and white shirt, standing upright, holding a large rectangular placard with both hands.\n<Subject 2>: The blank placard from <Video 1> — a rigid, flat, bright off-white rectangular board with a thin dark edge, held at chest height and then squared up to the camera.\n<Video 1>: The supplied pre-vis motion reference. Its camera move, the presenter's walk-in path and the placard's motion are the motion guide for the target video.\n\nsummary:\n[reference generation] A televised boxing ring-card presentation for sudden death. <Video 1> supplies the motion; the target video renders the same choreography as a clean ringside broadcast shot with a real arena, real lighting and a real adult presenter.\n\nretention_analysis:\n<Video 1>: partially_preserved — the camera move, the presenter's walk-in path and the placard's raise-and-settle motion are preserved; the flat pre-vis rendering is replaced by a photographed broadcast look.\n<Subject 1>: attribute_transfer — the pre-vis figure becomes a realistic adult ringside official with the same proportions, path and timing.\n<Subject 2>: fully_preserved — the placard keeps its size, position, flat surface and blank face. The placard stays completely blank for the whole shot: no text, no letters, no numbers, no logos, no sponsor marks, no scribbles, no reflections of lettering.\n\ndetailed_description:\nClean televised sports broadcast aesthetic, sharp focus, high-contrast arena lighting, realistic skin, fabric and rope textures, no stylisation, no cartoon look.\n[Shot 1] Ringside broadcast camera at mat level in a dark boxing arena: the presenter strides in fast from the right under a hard spotlight, exactly following the camera path and timing of <Video 1>. The crowd is a dim, out-of-focus mass behind the ropes, and a hard overhead spotlight pools on the canvas. <Subject 1> stops, raises <Subject 2> from chest height to present it square to the camera, and holds it steady with both hands while the camera pushes in slowly. The placard stays completely blank for the whole shot: no text, no letters, no numbers, no logos, no sponsor marks, no scribbles, no reflections of lettering. The shot ends with the placard filling the centre of frame, completely blank, evenly lit and free of glare.\n\noverall_soundscape:\nA low arena crowd murmur and distant air-conditioning hum, leather shoes stepping on canvas, a soft fabric rustle as the placard is raised, and scattered camera shutters. No speech and no bell.\n\nnon_diegetic_music:\nN/A",
+      "referenceSrc": "/media/h3/previs/sudden-death.mp4",
+      "id": "sudden-death",
+      "cardTrack": [
+        {
+          "tMs": 0,
+          "x": 0.026041666666666668,
+          "y": 0.7096354166666666,
+          "width": 0.8787202380952381,
+          "height": 0.2903645833333333,
+          "rotateDeg": 0.1
+        },
+        {
+          "tMs": 114,
+          "x": 0.03125,
+          "y": 0.7109375,
+          "width": 0.8735119047619048,
+          "height": 0.2890625,
+          "rotateDeg": 0.1
+        },
+        {
+          "tMs": 229,
+          "x": 0.028273809523809524,
+          "y": 0.7135416666666666,
+          "width": 0.859375,
+          "height": 0.2864583333333333,
+          "rotateDeg": -0.2
+        },
+        {
+          "tMs": 343,
+          "x": 0.03571428571428571,
+          "y": 0.7161458333333334,
+          "width": 0.8050595238095238,
+          "height": 0.2838541666666667,
+          "rotateDeg": -0.88
+        },
+        {
+          "tMs": 457,
+          "x": 0.027529761904761904,
+          "y": 0.71875,
+          "width": 0.8534226190476191,
+          "height": 0.28125,
+          "rotateDeg": -0.6
+        },
+        {
+          "tMs": 572,
+          "x": 0,
+          "y": 0.6953125,
+          "width": 1,
+          "height": 0.3046875,
+          "rotateDeg": 0.61
+        },
+        {
+          "tMs": 686,
+          "x": 0.026041666666666668,
+          "y": 0.7265625,
+          "width": 0.6875,
+          "height": 0.2734375,
+          "rotateDeg": -1.78
+        },
+        {
+          "tMs": 800,
+          "x": 0.03125,
+          "y": 0.7291666666666666,
+          "width": 0.6569940476190477,
+          "height": 0.2708333333333333,
+          "rotateDeg": -2.01
+        },
+        {
+          "tMs": 914,
+          "x": 0.050595238095238096,
+          "y": 0.7356770833333334,
+          "width": 0.6205357142857143,
+          "height": 0.2643229166666667,
+          "rotateDeg": -1.91
+        },
+        {
+          "tMs": 1029,
+          "x": 0.041666666666666664,
+          "y": 0.73828125,
+          "width": 0.6175595238095238,
+          "height": 0.26171875,
+          "rotateDeg": -2.39
+        },
+        {
+          "tMs": 1143,
+          "x": 0,
+          "y": 0.7122395833333334,
+          "width": 1,
+          "height": 0.2877604166666667,
+          "rotateDeg": 0.09
+        },
+        {
+          "tMs": 1257,
+          "x": 0.05580357142857143,
+          "y": 0.75390625,
+          "width": 0.5275297619047619,
+          "height": 0.24609375,
+          "rotateDeg": -3.96
+        },
+        {
+          "tMs": 1372,
+          "x": 0.04836309523809524,
+          "y": 0.7578125,
+          "width": 0.5223214285714286,
+          "height": 0.2421875,
+          "rotateDeg": -3.66
+        },
+        {
+          "tMs": 1486,
+          "x": 0.04985119047619048,
+          "y": 0.7643229166666666,
+          "width": 0.5141369047619048,
+          "height": 0.23567708333333334,
+          "rotateDeg": -2.34
+        },
+        {
+          "tMs": 1600,
+          "x": 0.04985119047619048,
+          "y": 0.76953125,
+          "width": 0.5029761904761905,
+          "height": 0.23046875,
+          "rotateDeg": -2.52
+        },
+        {
+          "tMs": 1715,
+          "x": 0,
+          "y": 0.7330729166666666,
+          "width": 0.48288690476190477,
+          "height": 0.2669270833333333,
+          "rotateDeg": -2.54
+        },
+        {
+          "tMs": 1829,
+          "x": 0.41294642857142855,
+          "y": 0.265625,
+          "width": 0.20386904761904762,
+          "height": 0.23177083333333334,
+          "rotateDeg": 0.5
+        },
+        {
+          "tMs": 1943,
+          "x": 0.4025297619047619,
+          "y": 0.2421875,
+          "width": 0.21800595238095238,
+          "height": 0.23828125,
+          "rotateDeg": -0.61
+        },
+        {
+          "tMs": 2058,
+          "x": 0.3869047619047619,
+          "y": 0.21354166666666666,
+          "width": 0.21502976190476192,
+          "height": 0.24739583333333334,
+          "rotateDeg": -0.5
+        },
+        {
+          "tMs": 2172,
+          "x": 0.390625,
+          "y": 0.20182291666666666,
+          "width": 0.20907738095238096,
+          "height": 0.2513020833333333,
+          "rotateDeg": -0.36
+        },
+        {
+          "tMs": 2286,
+          "x": 0.36532738095238093,
+          "y": 0.18880208333333334,
+          "width": 0.23288690476190477,
+          "height": 0.2630208333333333,
+          "rotateDeg": -0.1
+        },
+        {
+          "tMs": 2400,
+          "x": 0.3757440476190476,
+          "y": 0.1875,
+          "width": 0.22544642857142858,
+          "height": 0.2708333333333333,
+          "rotateDeg": -0.07
+        },
+        {
+          "tMs": 2515,
+          "x": 0.3742559523809524,
+          "y": 0.19140625,
+          "width": 0.23288690476190477,
+          "height": 0.27734375,
+          "rotateDeg": -0.43
+        },
+        {
+          "tMs": 2629,
+          "x": 0.37202380952380953,
+          "y": 0.19921875,
+          "width": 0.2425595238095238,
+          "height": 0.2890625,
+          "rotateDeg": -0.22
+        },
+        {
+          "tMs": 2743,
+          "x": 0.37202380952380953,
+          "y": 0.20182291666666666,
+          "width": 0.26413690476190477,
+          "height": 0.2981770833333333,
+          "rotateDeg": -0.6
+        },
+        {
+          "tMs": 2858,
+          "x": 0.3549107142857143,
+          "y": 0.20052083333333334,
+          "width": 0.27455357142857145,
+          "height": 0.3098958333333333,
+          "rotateDeg": -0.68
+        },
+        {
+          "tMs": 2972,
+          "x": 0.36904761904761907,
+          "y": 0.19791666666666666,
+          "width": 0.28125,
+          "height": 0.31640625,
+          "rotateDeg": -0.84
+        },
+        {
+          "tMs": 3086,
+          "x": 0.34970238095238093,
+          "y": 0.1953125,
+          "width": 0.28869047619047616,
+          "height": 0.3216145833333333,
+          "rotateDeg": -0.5
+        },
+        {
+          "tMs": 3201,
+          "x": 0.36160714285714285,
+          "y": 0.1875,
+          "width": 0.28273809523809523,
+          "height": 0.3346354166666667,
+          "rotateDeg": -0.53
+        },
+        {
+          "tMs": 3315,
+          "x": 0.35714285714285715,
+          "y": 0.18229166666666666,
+          "width": 0.3080357142857143,
+          "height": 0.34375,
+          "rotateDeg": -0.41
+        },
+        {
+          "tMs": 3429,
+          "x": 0.34970238095238093,
+          "y": 0.17838541666666666,
+          "width": 0.30357142857142855,
+          "height": 0.3580729166666667,
+          "rotateDeg": -0.39
+        },
+        {
+          "tMs": 3544,
+          "x": 0.32589285714285715,
+          "y": 0.17838541666666666,
+          "width": 0.3318452380952381,
+          "height": 0.3671875,
+          "rotateDeg": -0.49
+        },
+        {
+          "tMs": 3658,
+          "x": 0.34077380952380953,
+          "y": 0.17838541666666666,
+          "width": 0.34151785714285715,
+          "height": 0.3776041666666667,
+          "rotateDeg": -0.4
+        },
+        {
+          "tMs": 3772,
+          "x": 0.33630952380952384,
+          "y": 0.18229166666666666,
+          "width": 0.33482142857142855,
+          "height": 0.39453125,
+          "rotateDeg": -0.51
+        },
+        {
+          "tMs": 3886,
+          "x": 0.3333333333333333,
+          "y": 0.18359375,
+          "width": 0.34375,
+          "height": 0.4075520833333333,
+          "rotateDeg": -0.78
+        },
+        {
+          "tMs": 4001,
+          "x": 0.32589285714285715,
+          "y": 0.18359375,
+          "width": 0.3601190476190476,
+          "height": 0.4270833333333333,
+          "rotateDeg": -0.86
+        },
+        {
+          "tMs": 4115,
+          "x": 0.32142857142857145,
+          "y": 0.18359375,
+          "width": 0.39211309523809523,
+          "height": 0.4375,
+          "rotateDeg": -0.78
+        },
+        {
+          "tMs": 4229,
+          "x": 0.3169642857142857,
+          "y": 0.18359375,
+          "width": 0.37797619047619047,
+          "height": 0.4479166666666667,
+          "rotateDeg": -0.58
+        },
+        {
+          "tMs": 4344,
+          "x": 0.2857142857142857,
+          "y": 0.18489583333333334,
+          "width": 0.4166666666666667,
+          "height": 0.4661458333333333,
+          "rotateDeg": -0.56
+        },
+        {
+          "tMs": 4458,
+          "x": 0.27976190476190477,
+          "y": 0.1875,
+          "width": 0.42857142857142855,
+          "height": 0.48046875,
+          "rotateDeg": -0.51
+        }
+      ],
+      "cardTrackSource": "measured"
+    }
+  ],
+  "finishers": {
+    "defaults": {
+      "ko": {
+        "src": "/media/h3/finisher-ko.mp4",
+        "mode": "h3",
+        "durationMs": 4458,
+        "width": 1344,
+        "height": 768,
+        "posterSrc": "/media/h3/posters/finisher-ko.png",
+        "model": "MiniMax-H3",
+        "taskId": "470448548880747",
+        "prompt": "I2VA:\nFor the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] The pixel-art boxing arena of <Picture 1> stays exactly as it is: the same fighters, ring, ropes, palette and lighting, rendered in the same chunky pixel style. Immediately from the first frame, the red-corner fighter lands one clean finishing blow, the blue-corner fighter staggers back and drops to the canvas, and the red-corner fighter raises both arms. The camera holds the arena framing with a slight handheld shake and a slow push in. No text, no captions, no scoreboards, no logos and no lettering appear anywhere in the frame. The shot ends on the result, held and readable.\n\noverall_soundscape: A sharp leather impact, a body hitting canvas, a rope twang, then a swelling crowd roar. No speech.\n\nnon_diegetic_music:\nN/A",
+        "referenceSrc": "/media/h3/seeds/seed-ko.png",
+        "outcome": "ko"
+      },
+      "decision": {
+        "src": "/media/h3/finisher-decision.mp4",
+        "mode": "h3",
+        "durationMs": 4458,
+        "width": 1344,
+        "height": 768,
+        "posterSrc": "/media/h3/posters/finisher-decision.png",
+        "model": "MiniMax-H3",
+        "taskId": "470449839386898",
+        "prompt": "I2VA:\nFor the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] The pixel-art boxing arena of <Picture 1> stays exactly as it is: the same fighters, ring, ropes, palette and lighting, rendered in the same chunky pixel style. Immediately from the first frame, the referee steps between the two fighters, takes the red-corner fighter's wrist and raises it high while the blue-corner fighter stands still with head lowered. The camera holds the arena framing with a slight handheld shake and a slow push in. No text, no captions, no scoreboards, no logos and no lettering appear anywhere in the frame. The shot ends on the result, held and readable.\n\noverall_soundscape: A referee's firm grip, a canvas creak, then a rising crowd cheer. No speech.\n\nnon_diegetic_music:\nN/A",
+        "referenceSrc": "/media/h3/seeds/seed-decision.png",
+        "outcome": "decision"
+      },
+      "sudden_death": {
+        "src": "/media/h3/finisher-sudden-death.mp4",
+        "mode": "h3",
+        "durationMs": 4458,
+        "width": 1344,
+        "height": 768,
+        "posterSrc": "/media/h3/posters/finisher-sudden-death.png",
+        "model": "MiniMax-H3",
+        "taskId": "470449354641709",
+        "prompt": "I2VA:\nFor the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] The pixel-art boxing arena of <Picture 1> stays exactly as it is: the same fighters, ring, ropes, palette and lighting, rendered in the same chunky pixel style. Immediately from the first frame, both fighters lunge at once under a strobing spotlight, the red-corner fighter lands the deciding blow, the blue-corner fighter falls to the canvas and the red-corner fighter turns to the crowd. The camera holds the arena framing with a slight handheld shake and a slow push in. No text, no captions, no scoreboards, no logos and no lettering appear anywhere in the frame. The shot ends on the result, held and readable.\n\noverall_soundscape: Two fast footwork scuffs, one heavy impact, a body hitting canvas, then a roaring crowd. No speech.\n\nnon_diegetic_music:\nN/A",
+        "referenceSrc": "/media/h3/seeds/seed-sudden-death.png",
+        "outcome": "sudden_death"
+      }
+    },
+    "byMatchResult": {}
+  },
+  "fallbacks": {
+    "roundCard": {
+      "strategy": "dom-card",
+      "label": "Render the round card as a DOM overlay",
+      "reason": "No round-card clip is present for this round; render the card as a DOM overlay."
+    },
+    "finisher": {
+      "strategy": "arena-sprite-cutscene",
+      "label": "Play the in-engine arena result cutscene",
+      "reason": "No finisher clip is present for this outcome; play the in-engine arena result cutscene."
+    }
+  }
+}

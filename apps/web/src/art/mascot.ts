@@ -1,6 +1,6 @@
 import { rngFromSeed } from "@sf-fight-club/engine";
 
-import { addOutline, createGrid, flashWhite, pixels, type PixelGrid } from "./grid.js";
+import { addOutline, cloneGrid, createGrid, flashWhite, pixels, SLOT, type PixelGrid } from "./grid.js";
 import { drawMascotBody, type MascotBody, type MascotPose } from "./mascotClasses.js";
 import {
   ACCENTS,
@@ -49,6 +49,43 @@ export interface Mascot {
   accent: AccentPalette;
   palette: MascotPalette;
   frames: Record<MascotState, readonly PixelGrid[]>;
+  /** Same silhouettes as `frames` with face pixels removed: seen from behind. */
+  rearFrames: Record<MascotState, readonly PixelGrid[]>;
+}
+
+const REAR_FACE_MAX_Y = 28;
+
+function rearFrame(grid: PixelGrid): PixelGrid {
+  const rear = cloneGrid(grid);
+  for (let y = 0; y < grid.length; y += 1) {
+    const row = grid[y];
+    if (!row) continue;
+    for (let x = 0; x < row.length; x += 1) {
+      const slot = row[x] ?? SLOT.transparent;
+      if (slot === SLOT.eye) {
+        rear[y]![x] = SLOT.bodyShade;
+      } else if (slot === SLOT.trim && y <= REAR_FACE_MAX_Y) {
+        rear[y]![x] = SLOT.bodyShade;
+      } else if (slot === SLOT.white && y <= REAR_FACE_MAX_Y) {
+        rear[y]![x] = SLOT.bodyShade;
+      } else if ((slot === SLOT.accent || slot === SLOT.accentLight) && y <= REAR_FACE_MAX_Y) {
+        const nearEye =
+          (grid[y - 1]?.[x] ?? SLOT.transparent) === SLOT.eye ||
+          (grid[y + 1]?.[x] ?? SLOT.transparent) === SLOT.eye ||
+          (row[x - 1] ?? SLOT.transparent) === SLOT.eye ||
+          (row[x + 1] ?? SLOT.transparent) === SLOT.eye;
+        if (nearEye) rear[y]![x] = SLOT.bodyShade;
+      } else if (slot === SLOT.ink && y <= REAR_FACE_MAX_Y) {
+        const interior =
+          (grid[y - 1]?.[x] ?? SLOT.transparent) !== SLOT.transparent &&
+          (grid[y + 1]?.[x] ?? SLOT.transparent) !== SLOT.transparent &&
+          (row[x - 1] ?? SLOT.transparent) !== SLOT.transparent &&
+          (row[x + 1] ?? SLOT.transparent) !== SLOT.transparent;
+        if (interior) rear[y]![x] = SLOT.bodyShade;
+      }
+    }
+  }
+  return rear;
 }
 
 const POSE_BASE: MascotPose = { lean: 0, bob: 0, reach: 0, raise: 0, hop: 0, blink: false };
@@ -93,6 +130,8 @@ export function buildMascot({ spriteSeed, category }: BuildMascotInput): Mascot 
       frame(body, classId, { hop: -2, raise: -4 }),
     ],
   };
+  const rearFrames = {} as Record<MascotState, readonly PixelGrid[]>;
+  for (const state of MASCOT_STATES) rearFrames[state] = frames[state].map(rearFrame);
 
   return {
     classId,
@@ -104,6 +143,7 @@ export function buildMascot({ spriteSeed, category }: BuildMascotInput): Mascot 
     accent,
     palette: paletteFor(classId, accent),
     frames,
+    rearFrames,
   };
 }
 
@@ -117,11 +157,12 @@ export interface DrawMascotOptions {
   scale?: number;
   silhouette?: boolean;
   reducedMotion?: boolean;
+  view?: "front" | "rear";
 }
 
-function stateFrame(mascot: Mascot, state: MascotState, timeMs: number, reducedMotion: boolean): PixelGrid {
-  const frames = mascot.frames[state];
-  if (frames.length === 0) return mascot.frames.idle[0] ?? createGrid();
+function stateFrame(mascot: Mascot, state: MascotState, timeMs: number, reducedMotion: boolean, rear: boolean): PixelGrid {
+  const frames = (rear ? mascot.rearFrames : mascot.frames)[state];
+  if (frames.length === 0) return (rear ? mascot.rearFrames : mascot.frames).idle[0] ?? createGrid();
   if (state === "hurt" && reducedMotion) return frames[0]!;
   if (state === "idle") return frames[Math.floor(timeMs / 160) % frames.length] ?? frames[0]!;
   if (state === "victory") return frames[Math.floor(timeMs / 220) % frames.length] ?? frames[0]!;
@@ -186,7 +227,7 @@ function drawWear(ctx: CanvasRenderingContext2D, mascot: Mascot, state: MascotSt
 
 function drawKo(ctx: CanvasRenderingContext2D, mascot: Mascot, opts: DrawMascotOptions): void {
   const scale = opts.scale ?? 2;
-  const frame = mascot.frames.ko[0];
+  const frame = (opts.view === "rear" ? mascot.rearFrames : mascot.frames).ko[0];
   if (!frame) return;
   const progress = Math.min(1, opts.timeMs / 1500);
   if (progress >= 1) return;
@@ -214,15 +255,17 @@ function drawKo(ctx: CanvasRenderingContext2D, mascot: Mascot, opts: DrawMascotO
 
 export function drawMascot(ctx: CanvasRenderingContext2D, mascot: Mascot, opts: DrawMascotOptions): void {
   const resolved = { ...opts, scale: opts.scale ?? 2, silhouette: opts.silhouette ?? false, reducedMotion: opts.reducedMotion ?? false };
+  const rear = resolved.view === "rear";
   if (resolved.state === "ko") {
     if (resolved.reducedMotion) {
-      drawGrid(ctx, mascot.frames.ko[0] ?? mascot.frames.idle[0] ?? createGrid(), mascot, resolved);
+      const source = rear ? mascot.rearFrames : mascot.frames;
+      drawGrid(ctx, source.ko[0] ?? source.idle[0] ?? createGrid(), mascot, resolved);
       return;
     }
     drawKo(ctx, mascot, resolved);
     return;
   }
-  const grid = stateFrame(mascot, resolved.state, resolved.timeMs, resolved.reducedMotion);
+  const grid = stateFrame(mascot, resolved.state, resolved.timeMs, resolved.reducedMotion, rear);
   drawGrid(ctx, grid, mascot, resolved);
   drawWear(ctx, mascot, resolved.state, resolved);
 }

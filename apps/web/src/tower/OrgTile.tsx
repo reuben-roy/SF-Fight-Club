@@ -151,7 +151,7 @@ export function OrgTile({
           <Icon name="briefcase" size={14} />
         </span>
       ) : null}
-      {showStamp ? (
+      {showStamp && slide && !node.alive && !champion ? (
         <span className="tower-tile__stamp" aria-hidden="true">
           <Stamp tone="sun">ACQUIRED</Stamp>
         </span>

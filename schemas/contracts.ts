@@ -429,8 +429,10 @@ export type Cue =
       impact: 0 | 1 | 2 | 3;
       outcome: "hit" | "crit" | "partial" | "parried" | "glancing" | "whiff" | "backfire";
       headline: string;
+      claim?: string; // the shooter's Shot.claim, for the debate copy on air
+      judgeNote?: string; // the judge's ShotVerdict.note for this shot
       evidence: { id: string; status: "supported" | "partial" | "estimate" | "fabricated" }[];
-      parry?: { defenseShotId: string; headline: string; move: Move };
+      parry?: { defenseShotId: string; headline: string; move: Move; claim?: string; judgeNote?: string };
       damage: number; // displayed integer HP to the target (or to the shooter on backfire)
       hpAfter: Record<Slot, number>;
       turn: number; // 1-based, counts shot cues across the whole match in airing order
@@ -483,4 +485,69 @@ export interface OrgChart {
   rounds: number;
   roots: OrgNode[]; // alive fighters, in bracket order left to right
   championId: string | null;
+}
+
+// ---------------------------------------------------------------------------
+// Investor panel & live shark rebuttals
+// ---------------------------------------------------------------------------
+
+export type InvestorRiskStyle = "conservative" | "balanced" | "high_conviction" | "contrarian";
+
+export interface InvestorPersona {
+  id: string;
+  name: string;
+  fundName: string;
+  domain: string;
+  secondaryDomains: string[];
+  motivation: string;
+  thesisLens: string;
+  maxCheckUsd: number;
+  fundSizeUsd: number;
+  stageFocus: string;
+  riskStyle: InvestorRiskStyle;
+}
+
+export interface InvestorEvaluation {
+  investorId: string;
+  pick: Slot; // "A" | "B"
+  scoreA: number; // 0..100
+  scoreB: number; // 0..100
+  convictionPct: number; // 0..100 (% of maxCheckUsd budget)
+  checkSizeUsd: number;
+  oneLineThesis: string;
+  redFlag: string;
+  pushbackToA: string;
+  pushbackToB: string;
+  sourcesUsed: string[];
+}
+
+export interface InvestorFloorSummary {
+  matchId: string;
+  totalInvestors: number;
+  votesA: number;
+  votesB: number;
+  avgConvictionPctA: number;
+  avgConvictionPctB: number;
+  capitalDeployedA: number;
+  capitalDeployedB: number;
+  capitalShareA: number; // 0..1
+  evaluations: InvestorEvaluation[];
+  spotlightIds: string[];
+}
+
+export type SharkRebuttalStance = "held_firm" | "doubled_down" | "conceded_point";
+
+export interface SharkRebuttalRequest {
+  matchId: string;
+  investorId: string;
+  hostArgument: string;
+  hostPick?: Slot;
+}
+
+export interface SharkRebuttalResponse {
+  investorId: string;
+  stance: SharkRebuttalStance;
+  reply: string;
+  updatedConvictionPct: number; // 0..100
+  citedPoint?: string;
 }

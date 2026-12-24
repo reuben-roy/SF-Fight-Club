@@ -1,6 +1,6 @@
 import { WEAPON_IDS, type WeaponId } from "./fx.js";
 
-export const SOUND_NAMES = ["tick", "select", ...WEAPON_IDS, "hit", "crit", "parry", "ko", "promotion"] as const;
+export const SOUND_NAMES = ["tick", "select", ...WEAPON_IDS, "hit", "crit", "parry", "ko", "promotion", "bell", "factcheck", "verdict"] as const;
 
 export type SoundName = (typeof SOUND_NAMES)[number];
 
@@ -21,6 +21,9 @@ export const SOUND_LABELS: Record<SoundName, string> = {
   parry: "Parry",
   ko: "K.O.",
   promotion: "Promotion jingle",
+  bell: "Round bell",
+  factcheck: "Fact-check sting",
+  verdict: "Verdict sting",
 };
 
 export interface SoundKit {
@@ -199,6 +202,22 @@ export function createSoundKit(): SoundKit {
       });
       return;
     }
+    if (name === "bell") {
+      playTone({ frequency: 735, duration: 0.48, type: "sine", volume: 0.22 });
+      playTone({ frequency: 1630, duration: 0.2, type: "sine", volume: 0.12 });
+      return;
+    }
+    if (name === "factcheck") {
+      playTone({ frequency: 860, toFrequency: 290, duration: 0.17, type: "triangle", volume: 0.23 });
+      playTone({ frequency: 155, duration: 0.11, type: "square", volume: 0.08, delay: 0.09 });
+      return;
+    }
+    if (name === "verdict") {
+      [330, 440, 660].forEach((frequency, index) => {
+        playTone({ frequency, duration: 0.23, type: "triangle", volume: 0.16, delay: index * 0.08 });
+      });
+      return;
+    }
     const weapon = WEAPON_TONES[name];
     if (weapon) weapon(playTone, playNoise);
   };
@@ -208,6 +227,7 @@ export function createSoundKit(): SoundKit {
     setMuted(value: boolean) {
       muted = value;
       if (!value && typeof window !== "undefined") ensureContext();
+      if (master) master.gain.value = value ? 0 : 0.55;
     },
     isMuted() {
       return muted;

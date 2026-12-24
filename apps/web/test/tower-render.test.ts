@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 
 import { AppProviders } from "../src/styles/app-state.js";
 import { BracketView, bracketWinner } from "../src/tower/BracketView.js";
+import { OrgTile } from "../src/tower/OrgTile.js";
+import { layoutOrgChart } from "../src/tower/layout.js";
 import { TowerScreen } from "../src/tower/TowerScreen.js";
 import { DEMO_FIXTURE } from "../src/tower/fixtures/index.js";
 import { chartAt, matchesAt, tournamentFromFixture } from "../src/tower/fixtures/tournament.js";
@@ -71,5 +73,30 @@ describe("Tower sealed results", () => {
     expect(
       bracketWinner({ match: finalMatch, matches, championId: chartAt(DATA, 7).championId, finalRound: 2 }),
     ).toBe("permitpilot");
+  });
+});
+
+describe("Tower acquisition stamps", () => {
+  it("keeps the champion clean at rest and during a slide, while stamping the defeated tile", () => {
+    const chart = chartAt(DATA, 7);
+    const champion = chart.roots.find((node) => node.entrantId === chart.championId);
+    const defeated = champion?.reports.at(-1);
+    if (!champion || !defeated) throw new Error("missing finalists");
+    const layout = layoutOrgChart({ chart });
+    const renderTile = (node: OrgNode, slide: boolean) => {
+      const placement = layout.tiles.find((tile) => tile.entrantId === node.entrantId);
+      const entrant = DATA.entrants[node.entrantId];
+      if (!placement || !entrant) throw new Error("missing tile");
+      return renderTower(createElement(OrgTile, {
+        node, entrant, placement, slide, offset: null, countFrom: null,
+        promoted: false, showStamp: true, champion: node === champion,
+        acquiredByName: node === defeated ? champion.entrantId : null,
+        onOpen: () => undefined,
+      }));
+    };
+    expect(renderTile(champion, false)).not.toContain("tower-tile__stamp");
+    expect(renderTile(champion, true)).not.toContain("tower-tile__stamp");
+    expect(renderTile(defeated, false)).not.toContain("tower-tile__stamp");
+    expect(renderTile(defeated, true)).toContain("ACQUIRED");
   });
 });

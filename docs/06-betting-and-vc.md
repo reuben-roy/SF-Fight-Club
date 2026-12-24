@@ -72,8 +72,28 @@ open -> locked -> settled
 
 - Spectators and founders can bet. Founders can bet on their own idea, which shows a FOUNDER badge on the live bet ticker. They can't influence the result, since judges see no betting data and bets lock before compute.
 - One account per verified email. The host can ban an account.
-- Hosts can't bet in a tournament they run.
+- Hosts can't bet in a tournament they run, with the Show-Host Anchor Mode exception below.
 - VCs on a tournament's tiebreak panel can't bet in that tournament.
+
+### Show-Host Anchor Mode (approved exception)
+
+A show host running a match **solo** may place tracked play-money wagers on that match. This is the one exception to "hosts can't bet in a tournament they run", and it changes the market, not the match.
+
+- **Fixed odds, not a pool.** The host is quoted the weigh-in price from the house seed alone:
+
+  ```
+  odds_i = 500 / house on side i
+  payout(winning bet, stake s) = floor(s * odds_i)
+  ```
+
+  The host's own stake never enters the price, so the number on the slip is the number paid. The clamp in the house split keeps a heavy favorite above 1.18x and a long shot under 6.67x.
+- **Real losses.** A wrong pick pays nothing. There is no crowd to refund it, so the "nobody backed the winner" refund rule does not apply in solo mode.
+- **Locks before compute**, exactly like every other market. The host's wager is recorded, timestamped and visible in the ledger.
+- **Play money only**, like everything else here.
+
+Unchanged by this exception: spectator markets stay parimutuel with the house seed and the nobody-backed-the-winner refund; bets still lock before compute; judges still never see odds, bets or crowd data; and anyone on a tournament's tiebreak panel still cannot bet in that tournament.
+
+Implementation: `computeFixedOdds` and `settleHostBets` in `apps/web/src/bets/odds.ts`. `settleBets` stays the crowd pool and is untouched.
 
 ## The VC panel (v2)
 

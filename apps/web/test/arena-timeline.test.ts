@@ -1,11 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import type { Slot } from "@sf-fight-club/schemas";
+import { anchorBeats } from "../src/arena/playback.js";
+import { DEMO_BUNDLE } from "../src/data/generated/demo.js";
+import { BACKGROUND_SPOT, FOREGROUND_SPOT, spotForSlot } from "../src/arena/effects.js";
 import { DEMO_MATCHES } from "../src/arena/fixtures/index.js";
+import { battleLayout } from "../src/arena/scene.js";
 import {
   TURN_PHASES,
   advancePlayback,
   buildTimeline,
+  displayForegroundSlot,
+  foregroundSlot,
+  lastShooterAt,
   impactTimeOf,
   phaseKey,
   stateAt,
@@ -103,12 +110,80 @@ function phaseSequence(timeline: ArenaTimeline, speed: 1 | 2 | 4): string[] {
 describe.each(DEMO_MATCHES.map((match) => [match.matchId, match] as const))("%s", (_matchId, match) => {
   const timeline = buildTimeline(match.script);
 
+  it("holds at decisive impacts and scorecards, and immediately before outcome and winner", () => {
+    const holds = anchorBeats(timeline, "Pause on Beats");
+    expect(anchorBeats(timeline, "Auto")).toEqual([]);
+    for (const turn of timeline.turns) {
+      const hold = holds.find((beat) => beat.at === turn.impactAt);
+      if (turn.cue.outcome === "crit") expect(hold?.label).toBe("Critical hit");
+      else if (turn.cue.outcome === "backfire") expect(hold?.label).toBe("Fact-check");
+      else expect(hold).toBeUndefined();
+    }
+    for (const cue of timeline.cues) {
+      if (cue.kind === "scorecard") {
+        expect(holds).toContainEqual({ at: cue.t, label: "Round scorecard" });
+      } else if (cue.kind === "outcome" || cue.kind === "winner") {
+        const hold = holds.find((beat) => beat.revealAt === cue.t);
+        expect(hold?.at).toBe(cue.t - 1);
+        const preReveal = stateAt(timeline, cue.t - 1);
+        expect(cue.kind === "outcome" ? preReveal.outcomeCue : preReveal.winnerCue).toBeNull();
+      }
+    }
+  });
+
   it("should end on the last cue's hpAfter", () => {
     const finalCue = [...timeline.cues].reverse().find((cue) => cue.kind === "shot" || cue.kind === "hammer");
     expect(finalCue).toBeDefined();
     if (!finalCue || (finalCue.kind !== "shot" && finalCue.kind !== "hammer")) throw new Error("no damage cue");
     const state = stateAt(timeline, timeline.durationMs);
     expect(state.hp).toEqual(finalCue.hpAfter);
+  });
+
+  it("keeps the last shooter in the foreground between turns, so between-turn FX land on the staged fighter", () => {
+    for (const cue of timeline.cues) {
+      if (cue.kind !== "scorecard" && cue.kind !== "hammer") continue;
+      const state = stateAt(timeline, cue.t + 1);
+      expect(state.turn).toBeNull();
+      const foreground = foregroundSlot(state, timeline);
+      expect(foreground).toBe(lastShooterAt(timeline, cue.t));
+      if (cue.kind === "hammer") {
+        expect(spotForSlot(cue.target, foreground)).toBe(
+          cue.target === foreground ? FOREGROUND_SPOT : BACKGROUND_SPOT,
+        );
+      }
+    }
+  });
+
+  it("flips staging at the turn_start midpoint without the fighters coinciding, and skips the glide under reduced motion", () => {
+    const index = timeline.turns.findIndex(
+      (turn, turnIndex) => turnIndex > 0 && turn.cue.shooter !== timeline.turns[turnIndex - 1]!.cue.shooter,
+    );
+    expect(index).toBeGreaterThan(0);
+    const turn = timeline.turns[index]!;
+    const incoming = turn.cue.shooter;
+    const outgoing = incoming === "A" ? "B" : "A";
+    const phase = turn.phases.find((entry) => entry.phase === "turn_start")!;
+    const at = (fraction: number): ArenaState =>
+      stateAt(timeline, phase.startMs + (phase.endMs - phase.startMs) * fraction);
+
+    const early = at(0.25);
+    expect(early.turn?.phase).toBe("turn_start");
+    const earlyLayout = battleLayout(early, timeline, false);
+    expect(earlyLayout[incoming]).toMatchObject({ role: "background", view: "front" });
+    expect(earlyLayout[outgoing]).toMatchObject({ role: "foreground", view: "rear" });
+    expect(displayForegroundSlot(early, timeline)).toBe(outgoing);
+
+    const late = at(0.8);
+    expect(late.turn?.phase).toBe("turn_start");
+    const lateLayout = battleLayout(late, timeline, false);
+    expect(lateLayout[incoming]).toMatchObject({ role: "foreground", view: "rear" });
+    expect(lateLayout[outgoing]).toMatchObject({ role: "background", view: "front" });
+    expect(displayForegroundSlot(late, timeline)).toBe(incoming);
+
+    const mid = battleLayout(at(0.5), timeline, false);
+    expect(Math.hypot(mid.A.x - mid.B.x, mid.A.y - mid.B.y)).toBeGreaterThan(40);
+
+    expect(battleLayout(early, timeline, true)[incoming]).toMatchObject({ role: "foreground", view: "rear" });
   });
 
   it("should take every hp reading from the last aired damage cue", () => {
@@ -176,5 +251,19 @@ describe.each(DEMO_MATCHES.map((match) => [match.matchId, match] as const))("%s"
     expect(phaseSequence(timeline, 2)).toEqual(slow);
     expect(phaseSequence(timeline, 4)).toEqual(slow);
     expect(slow[slow.length - 1]).toBe(phaseKey(stateAt(timeline, timeline.durationMs)));
+  });
+});
+
+describe("demo bundle hammer staging", () => {
+  const timeline = buildTimeline(DEMO_BUNDLE.matches[0]!.script);
+
+  it("stages the round-one hammer target in the foreground when they fired the last turn", () => {
+    const hammer = timeline.cues.find((cue) => cue.id === "r1.hammer.market.B");
+    if (!hammer || hammer.kind !== "hammer") throw new Error("demo bundle lost its round-one hammer");
+    const state = stateAt(timeline, hammer.t + 1);
+    expect(state.turn).toBeNull();
+    expect(foregroundSlot(state, timeline)).toBe("B");
+    expect(spotForSlot(hammer.target, "B")).toBe(FOREGROUND_SPOT);
+    expect(battleLayout(state, timeline, false).B).toMatchObject({ role: "foreground", view: "rear" });
   });
 });

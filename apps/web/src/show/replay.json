@@ -1,0 +1,57 @@
+{
+  "resultHash": "42c3e2d349f2cb5d376dd5ad7cd37e7e7024d6cafd3b39ebc645aea46c979c6d",
+  "winner": "pryzmera",
+  "outcome": "KO",
+  "rounds": [
+    {
+      "A": 65,
+      "B": 100
+    },
+    {
+      "A": 27,
+      "B": 100
+    },
+    {
+      "A": 0,
+      "B": 96
+    }
+  ],
+  "quotes": {
+    "r1.v1.A.s3": {
+      "claim": "The product is Windows-only and viewer-only with no annotation, measurement or collaboration (SA2) — features enterprise CAD teams actually buy. That narrows the buyer to individual engineers, and the $60 pushback shows price resistance (SA1). A bottom-up serviceable market here is small and flat.",
+      "note": "SA2 confirms Windows-only viewer-only; correctly narrows Pryzmera's buyer pool."
+    },
+    "r1.v1.B.s4": {
+      "claim": "Kanly's model is free, open-source, no account, no subscription",
+      "note": "E_kanly_2/E_kanly_3 confirm free and open-source; no payer exists."
+    },
+    "r2.v1.A.s2": {
+      "claim": "Pryzmera is viewer-only — no markup, measurement, annotation or collaboration (SA2). CAD teams buy Bluebeam Revu for exactly those. Being faster at panning a drawing nobody can mark up is a feature, not a product: Acrobat, PDF-XChange and MuPDF already open these files, and HN commenters said free alternatives cover most users (SA4).",
+      "note": "SA2, SA4 supported; workflow gap real but speed still matters."
+    },
+    "r2.v1.B.s1": {
+      "claim": "Acrobat, PDF-XChange, Bluebeam and MuPDF all render on CPU paths; Pryzmera tessellates pages into static GPU triangles at 3-4 draw calls per page (E_pryzmera_1), yielding >1000x faster rendering and <=0.03s search across 1,000 pages (E_pryzmera_2). That is a 10x-plus gap on the one dimension CAD reviewers feel every session, in a segment incumbents serve badly.",
+      "note": "1000x render and 0.03s search supported (E_pryzmera_2); strong on one axis."
+    },
+    "r2.v1.B.s3": {
+      "claim": "Kanly publishes its full codebase openly (E_kanly_3) with no accounts and browser-local storage — anyone can fork it in a weekend and users take their data with them.",
+      "note": "Open source, no accounts, forkable — accurate moat critique (E_kanly_3)."
+    },
+    "r3.v1.A.s3": {
+      "claim": "Kanly launched on Show HN (E_kanly_1) into a named, dense community: Japanese learners on r/LearnJapanese, WaniKani forums, and JLPT study Discords. Zero-account, installable PWA means the funnel from post to daily use has no signup wall — the cheapest possible activation. Open-source repo (E_kanly_3) adds a second discovery surface via GitHub search and forks.",
+      "note": "Named communities and zero-friction activation are real; E_kanly_1/3 support."
+    },
+    "r3.v1.B.s3": {
+      "claim": "The engine already handles billion-pixel images and arbitrary rotation (E_pryzmera_2), so expansion runs from CAD PDFs to medical imaging, GIS, and large-format technical review on the same codebase. Team per-seat licensing (E_pryzmera_3) adds expansion revenue inside accounts. Software margins plus perpetual+updates is a credible path toward $100M ARR.",
+      "note": "Engine reuse plausible, but medical/GIS expansion is estimate-flagged and unsupported."
+    },
+    "r3.v2.A.s3": {
+      "claim": "The scale pitch is estimate-flagged and unsupported: 'medical imaging, GIS' appear nowhere in the evidence — E_pryzmera_2 only lists PDF and billion-pixel image viewing. Perpetual licenses cap recurring revenue, and with no enterprise admin/SSO tier (SA3) there is no seat-expansion motion inside accounts to compound toward $100M ARR.",
+      "note": "Medical/GIS pivots unsupported by evidence; perpetual+no SSO caps expansion. SA3/E_pryzmera_2 support."
+    },
+    "r3.v2.B.s3": {
+      "claim": "Kanly is explicitly free, open-source, no account, no subscription (E_kanly_2, E_kanly_3). There is no payer, no pricing, no expansion revenue — so no path to $100M ARR, let alone $1B. Open-sourcing the codebase also means forks compete for free. This is a public good, not a venture-scale company.",
+      "note": "Free/open-source with no payer kills scale path; E_kanly_2/3 support."
+    }
+  }
+}

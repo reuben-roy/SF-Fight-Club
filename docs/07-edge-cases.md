@@ -99,6 +99,9 @@ A starting register for the reviewing agent. Each row has an expected behavior. 
 | BC-13 | A fabricated defense never plays as a shot | Its backfire cue names the real defense move and uses its volley for the menu. | Decided. [02 Turn presentation](02-fight-system.md#turn-presentation), `director-turns.test.ts` |
 | BC-14 | A backfire names a shot found in no volley | The cue falls back to a plain attack move on `problem` in volley 1, with a menu of one. | Decided. `director-turns.test.ts` |
 | BC-15 | One cue starts two statuses, or would start and end one | Two statuses may start on the same cue (a backfire can expose a fighter and drop it to last stand). One status never starts and ends on the same cue: ending takes damage, which a dealing turn never takes. | Decided. `director-turns.test.ts` |
+| BC-16 | The host interrupts a fighter | Pause the show. Only the aired line, host question and that fighter’s recent interview context enter the interview. No effect on scoring or settlement. | Decided. [Host the pilot](../README.md#host-the-pilot), [browser checks](../apps/web/e2e/show.spec.ts) |
+| BC-17 | A fighter cites an unknown source, or live interviews are unavailable | Reject unknown references. With no provider, expose the launch file and label live answers unavailable. | Decided. [Interview checks](../apps/web/test/interview.test.ts), [offline checks](../apps/web/e2e/show.spec.ts) |
+| BC-18 | Rehearsal loses an argument during loading | Read the shared broadcast contract and check the loaded script against the recording, including rebuttals and judge notes. | Decided. [Rehearsal check](../apps/web/test/rehearsal.test.ts) |
 
 ## Betting
 

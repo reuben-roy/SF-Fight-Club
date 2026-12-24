@@ -58,5 +58,12 @@ export type FidelityChecks = [
   Expect<Assignable<Schemas.OrgTitle, Contracts.OrgTitle>>,
   Expect<Assignable<Schemas.OrgNode, Contracts.OrgNode>>,
   Expect<Assignable<Schemas.OrgChart, Contracts.OrgChart>>,
+  Expect<Assignable<Schemas.InvestorRiskStyle, Contracts.InvestorRiskStyle>>,
+  Expect<Assignable<Schemas.InvestorPersona, Contracts.InvestorPersona>>,
+  Expect<Assignable<Schemas.InvestorEvaluation, Contracts.InvestorEvaluation>>,
+  Expect<Assignable<Schemas.InvestorFloorSummary, Contracts.InvestorFloorSummary>>,
+  Expect<Assignable<Schemas.SharkRebuttalStance, Contracts.SharkRebuttalStance>>,
+  Expect<Assignable<Schemas.SharkRebuttalRequest, Contracts.SharkRebuttalRequest>>,
+  Expect<Assignable<Schemas.SharkRebuttalResponse, Contracts.SharkRebuttalResponse>>,
   Expect<Assignable<typeof Schemas.WEAPON_BY_CRITERION, typeof Contracts.WEAPON_BY_CRITERION>>,
 ];

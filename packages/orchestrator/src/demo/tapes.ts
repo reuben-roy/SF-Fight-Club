@@ -11,7 +11,7 @@ function p(
   claim: string,
   extra?: Partial<DemoShot>,
 ): DemoShot {
-  return { type: "pitch", criterion, headline, claim, verdict: "landed", impact: 2, note: "Scored from the claim.", ...extra };
+  return { type: "pitch", criterion, headline, claim, verdict: "landed", impact: 2, ...note(extra, headline) };
 }
 
 function a(
@@ -20,7 +20,7 @@ function a(
   claim: string,
   extra?: Partial<DemoShot>,
 ): DemoShot {
-  return { type: "attack", criterion, headline, claim, verdict: "landed", impact: 2, note: "Scored from the claim.", ...extra };
+  return { type: "attack", criterion, headline, claim, verdict: "landed", impact: 2, ...note(extra, headline) };
 }
 
 function d(
@@ -38,9 +38,15 @@ function d(
     respondsTo,
     verdict: "parried",
     impact: 1,
-    note: "The answer stands.",
-    ...extra,
+    ...note(extra, headline),
   };
+}
+
+/** Every demo shot carries a grounded judge note. A stub here would air as debate copy. */
+function note(extra: Partial<DemoShot> | undefined, headline: string): { note: string } & Partial<DemoShot> {
+  const text = extra?.note;
+  if (!text) throw new Error(`demo shot "${headline}" needs a grounded judge note`);
+  return { ...extra, note: text };
 }
 
 function rounds(
@@ -69,13 +75,13 @@ export function tabVsPaperTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("problem", "Walkout tabs bleed bars dry", "Bars lose full tabs nightly and burn staff hours closing them out.", { evidence: ["E3"], impact: 3 }),
-            a("market", "Dispatch fights over one zip code", "Three apps already split the same few commercial strips.", { estimate: true, verdict: "partial" }),
+            p("problem", "Walkout tabs bleed bars dry", "Bars lose full tabs nightly and burn staff hours closing them out.", { note: "E3 puts a nightly tab loss next to the staff hours it costs.", evidence: ["E3"], impact: 3 }),
+            a("market", "Dispatch fights over one zip code", "Three apps already split the same few commercial strips.", { note: "Three apps on one strip is a real ceiling, though the count is unsourced.", estimate: true, verdict: "partial" }),
             a("problem", "Tabs walk out nightly", "Unsettled tabs leave with the crowd.", { estimate: true, verdict: "whiff", impact: 0, note: "Restates the opener." }),
           ],
           v2: [
             d("problem", "Cold fries are a luxury problem", "A lukewarm order stings; an unpaid hundred-dollar tab kills.", "r1.v1.B.s1", { verdict: "landed", note: "TabClear swats the sympathy play aside." }),
-            p("wtp", "Bars already pay processors", "The register statement proves the budget TabClear redirects.", { evidence: ["E15"] }),
+            p("wtp", "Bars already pay processors", "The register statement proves the budget TabClear redirects.", { note: "E15 shows the processor line already exists, so the budget is proven.", evidence: ["E15"] }),
           ],
         },
         B: {
@@ -85,7 +91,7 @@ export function tabVsPaperTape(): ReturnType<typeof buildDemoTape> {
             a("wtp", "Tabs already have rails", "Card networks settle every bar tab.", { estimate: true, verdict: "whiff", impact: 0, note: "Rails exist; the pitch is the product." }),
           ],
           v2: [
-            d("market", "Three strips run our routes", "The pilot already batches across three commercial corridors.", "r1.v1.A.s2", { evidence: ["E18"], verdict: "parried" }),
+            d("market", "Three strips run our routes", "The pilot already batches across three commercial corridors.", "r1.v1.A.s2", { note: "E18 shows three corridors already batching, so the one-zip-code jab misses.", evidence: ["E18"], verdict: "parried" }),
             a("wtp", "Bartenders will not push apps", "Staff ignore anything that slows a rush.", { estimate: true, verdict: "glancing", impact: 1, note: "Plausible friction, no evidence." }),
           ],
         },
@@ -98,13 +104,13 @@ export function tabVsPaperTape(): ReturnType<typeof buildDemoTape> {
             a("timing", "Subsidy lines favor incumbents", "Rebate paperwork rewards fleets already operating.", { estimate: true, verdict: "glancing", impact: 1, note: "True, but helps both sides." }),
           ],
           v2: [
-            d("timing", "Subsidies do not sell software", "Cheap bikes help riders, not a dispatch app's moat.", "r2.v1.B.s1", { verdict: "parried" }),
+            d("timing", "Subsidies do not sell software", "Cheap bikes help riders, not a dispatch app's moat.", "r2.v1.B.s1", { note: "Cheap bikes cut rider costs, not the dispatch moat the jab targets.", verdict: "parried" }),
             a("differentiation", "Riders already multi-app", "Batching loses when every courier runs three apps.", { estimate: true, verdict: "glancing", impact: 1, note: "True of the market, not of this product." }),
           ],
         },
         B: {
           v1: [
-            p("timing", "E-bike subsidies just landed", "Fleet costs dropped this year, and shops already batch informally.", { evidence: ["E17"] }),
+            p("timing", "E-bike subsidies just landed", "Fleet costs dropped this year, and shops already batch informally.", { note: "E17 dates the subsidy drop and shows shops already batching.", evidence: ["E17"] }),
             a("differentiation", "Tabs are a processor feature", "Registers will add settlement before startups scale.", { estimate: true, verdict: "whiff", impact: 0, note: "Assertion without a source." }),
             a("moat", "Switching takes an afternoon", "Export tools move ledger history in hours.", { estimate: true, verdict: "whiff", impact: 0, note: "No venue confirmed the export." }),
           ],
@@ -117,7 +123,7 @@ export function tabVsPaperTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("gtm", "Launch with twenty register partners", "The pilot bars already settle tabs through the product.", { evidence: ["E16"], impact: 3 }),
+            p("gtm", "Launch with twenty register partners", "The pilot bars already settle tabs through the product.", { note: "E16 names twenty bars already settling, which is a channel and not a hope.", evidence: ["E16"], impact: 3 }),
             a("feasibility", "Bikes break, batteries die", "Hardware fleets miss SLAs every winter.", { estimate: true, verdict: "glancing", impact: 1, note: "Real risk, thinly argued." }),
             a("scale", "Groups split every bill", "Shared tabs multiply the counter.", { estimate: true, verdict: "glancing", impact: 1, note: "True of groups, thinly tied." }),
           ],
@@ -128,7 +134,7 @@ export function tabVsPaperTape(): ReturnType<typeof buildDemoTape> {
         },
         B: {
           v1: [
-            p("feasibility", "Phones and bikes ship today", "No permits, no hardware build, just an app and a fleet deal.", { evidence: ["E18"] }),
+            p("feasibility", "Phones and bikes ship today", "No permits, no hardware build, just an app and a fleet deal.", { note: "E18 shows the fleet already rolling, so nothing exotic has to be built.", evidence: ["E18"] }),
             a("gtm", "Registers gate every bar", "Two vendors own the counter and ignore startups.", { estimate: true, verdict: "glancing", impact: 1, note: "A real gate, asserted not shown." }),
             a("scale", "Counters belong to incumbents", "Register vendors will ship settlement themselves.", { estimate: true, verdict: "whiff", impact: 0, note: "Assertion without a source." }),
           ],
@@ -229,13 +235,13 @@ export function dermaVsLoopTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("problem", "Urgent lesions wait months unseen", "Waitlists pass two months while urgent cases sit in queue.", { evidence: ["E5"], impact: 3 }),
-            a("market", "Voice rooms monetize like a hobby", "Freemium moderation tools have no payer with budget.", { estimate: true, verdict: "partial" }),
+            p("problem", "Urgent lesions wait months unseen", "Waitlists pass two months while urgent cases sit in queue.", { note: "E5 puts a two-month wait on urgent cases, which is harm and not annoyance.", evidence: ["E5"], impact: 3 }),
+            a("market", "Voice rooms monetize like a hobby", "Freemium moderation tools have no payer with budget.", { note: "No payer with budget is named, so the room market stays a hobby claim.", estimate: true, verdict: "partial" }),
             a("wtp", "Triage bills per screen", "Urgency ranking fits existing billing codes.", { estimate: true, verdict: "glancing", impact: 1, note: "Billing fit asserted, not shown." }),
           ],
           v2: [
             d("problem", "Muted threads are not triage", "A mute button never escalated a single lesion.", "r1.v1.B.s1", { verdict: "landed", note: "Dermalens swats the thread talk aside." }),
-            p("wtp", "Clinics already pay per screen", "The pilot priced per-screen above included volume.", { evidence: ["E19"] }),
+            p("wtp", "Clinics already pay per screen", "The pilot priced per-screen above included volume.", { note: "E19 shows per-screen pricing already cleared in the pilot.", evidence: ["E19"] }),
           ],
         },
         B: {
@@ -253,13 +259,13 @@ export function dermaVsLoopTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("differentiation", "Triage ranks, chat only scrolls", "Urgency ranking is the product, not a feature.", { evidence: ["E19"] }),
-            a("moat", "Clinic data compounds", "Every screened photo sharpens the next rank.", { estimate: true, verdict: "partial" }),
+            p("differentiation", "Triage ranks, chat only scrolls", "Urgency ranking is the product, not a feature.", { note: "E19 backs urgency ranking as the product rather than a chat add-on.", evidence: ["E19"] }),
+            a("moat", "Clinic data compounds", "Every screened photo sharpens the next rank.", { note: "Compounding is plausible, but no screened-photo count backs it.", estimate: true, verdict: "partial" }),
             a("moat", "Rank data compounds", "Each resolved case sharpens the next rank.", { estimate: true, verdict: "glancing", impact: 1, note: "Compounding asserted, not measured." }),
           ],
           v2: [
             d("differentiation", "Voice notes decide nothing", "Notes pile up without urgency or ownership.", "r2.v1.B.s1", { verdict: "landed", note: "Dermalens mutes the voice-note defense." }),
-            p("timing", "Cameras crossed the bar", "Phone detail now meets screening standards.", { evidence: ["E20"] }),
+            p("timing", "Cameras crossed the bar", "Phone detail now meets screening standards.", { note: "E20 dates the camera threshold that makes screening possible now.", evidence: ["E20"] }),
           ],
         },
         B: {
@@ -277,13 +283,13 @@ export function dermaVsLoopTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("gtm", "Three clinics already screen", "The pilot cut review time per referral in half.", { evidence: ["E19"], impact: 3 }),
-            a("scale", "Rooms cap at neighborhoods", "No payer, no expansion, no acquirer.", { estimate: true, verdict: "partial" }),
+            p("gtm", "Three clinics already screen", "The pilot cut review time per referral in half.", { note: "E19 names three clinics and a halved review time per referral.", evidence: ["E19"], impact: 3 }),
+            a("scale", "Rooms cap at neighborhoods", "No payer, no expansion, no acquirer.", { note: "With no payer named, the room story stops at the neighborhood.", estimate: true, verdict: "partial" }),
             a("feasibility", "Pilot cleared the board", "Ethics review passed on first submission.", { estimate: true, verdict: "glancing", impact: 1, note: "One board, not every board." }),
           ],
           v2: [
             d("gtm", "Regulars are not distribution", "A steady crowd of thirty is not a channel.", "r3.v1.B.s1", { verdict: "landed", note: "Dermalens dismisses the regulars claim." }),
-            p("scale", "Every clinic has a queue", "Queues exist in every city with dermatology deserts.", { evidence: ["E5"], verdict: "partial" }),
+            p("scale", "Every clinic has a queue", "Queues exist in every city with dermatology deserts.", { note: "E5 shows the queue repeats, though the desert map stays thin.", evidence: ["E5"], verdict: "partial" }),
           ],
         },
         B: {
@@ -405,13 +411,13 @@ export function flakeVsCurbTape(): ReturnType<typeof buildDemoTape> {
             a("wtp", "Retries burn real money", "Failed runs bill by the minute.", { estimate: true, verdict: "whiff", impact: 0, note: "Plausible, unmeasured." }),
           ],
           v2: [
-            d("problem", "Decrees do not buy software", "A court order is not a purchase order.", "r1.v1.B.s1", { verdict: "parried" }),
-            p("wtp", "CI minutes already burn cash", "Retries eat a visible slice of CI spend today.", { evidence: ["E7"] }),
+            d("problem", "Decrees do not buy software", "A court order is not a purchase order.", "r1.v1.B.s1", { note: "A decree sets a deadline, not a budget line, so the jab lands.", verdict: "parried" }),
+            p("wtp", "CI minutes already burn cash", "Retries eat a visible slice of CI spend today.", { note: "E7 shows retry minutes already billed, so the spend is visible.", evidence: ["E7"] }),
           ],
         },
         B: {
           v1: [
-            p("problem", "Missing ramps bring lawsuits", "Settlements price each missing audit far above a survey.", { evidence: ["E26"], impact: 3 }),
+            p("problem", "Missing ramps bring lawsuits", "Settlements price each missing audit far above a survey.", { note: "E26 prices settlements far above a survey, which makes the pain expensive.", evidence: ["E26"], impact: 3 }),
             a("market", "CI tools crowd the shelf", "Flake detection ships inside every platform now.", { evidence: ["E25"], verdict: "partial", impact: 2, note: "Crowded shelf, sourced." }),
             a("problem", "Decrees name dollar amounts", "Noncompliance fines scale per missing ramp.", { estimate: true, verdict: "glancing", impact: 1, note: "Fines exist; amounts vary." }),
           ],
@@ -425,18 +431,18 @@ export function flakeVsCurbTape(): ReturnType<typeof buildDemoTape> {
         A: {
           v1: [
             p("differentiation", "Quarantine is the product", "Isolation plus repro data beats another dashboard.", { evidence: ["E24"], verdict: "glancing", impact: 1, note: "Better, not ten times." }),
-            a("moat", "Robots rust, software compounds", "Every quarantine rule improves every customer.", { estimate: true, verdict: "partial" }),
+            a("moat", "Robots rust, software compounds", "Every quarantine rule improves every customer.", { note: "Software compounding is argued, but no rule reuse is shown.", estimate: true, verdict: "partial" }),
             a("timing", "Flakes block every release", "Red builds gate Friday deploys.", { estimate: true, verdict: "glancing", impact: 1, note: "True of cadence, not of buying." }),
           ],
           v2: [
-            d("differentiation", "A photo is not ten times", "Clipboards with cameras already exist.", "r2.v1.B.s1", { verdict: "parried" }),
-            p("moat", "Quarantine rules travel", "One team's flake pattern saves the next team.", { evidence: ["E24"] }),
+            d("differentiation", "A photo is not ten times", "Clipboards with cameras already exist.", "r2.v1.B.s1", { note: "Cameras on clipboards already exist, so the photo claim is not ten times.", verdict: "parried" }),
+            p("moat", "Quarantine rules travel", "One team's flake pattern saves the next team.", { note: "E24 shows one team's flake pattern repeating in the next team.", evidence: ["E24"] }),
           ],
         },
         B: {
           v1: [
             a("differentiation", "Robot survey is ten times", "A route grades in hours what crews take weeks to walk.", { evidence: ["E25"], verdict: "partial", impact: 2, note: "Sourced speed gap." }),
-            p("timing", "Decree deadlines are binding", "Courts set dates; cities must inventory now.", { evidence: ["E8"] }),
+            p("timing", "Decree deadlines are binding", "Courts set dates; cities must inventory now.", { note: "E8 dates the inventory deadline, which is a window and not a trend.", evidence: ["E8"] }),
             a("moat", "Mile maps compound", "Each surveyed block sharpens the next estimate.", { estimate: true, verdict: "whiff", impact: 0, note: "Compounding asserted, not measured." }),
           ],
           v2: [
@@ -453,13 +459,13 @@ export function flakeVsCurbTape(): ReturnType<typeof buildDemoTape> {
             a("scale", "Monorepos multiply flakes", "One repo can bleed a thousand suites.", { estimate: true, verdict: "whiff", impact: 0, note: "Scales the pain, not the budget." }),
           ],
           v2: [
-            d("gtm", "Mile contracts crawl too", "Public procurement is slower than any config review.", "r3.v1.B.s1", { verdict: "parried" }),
+            d("gtm", "Mile contracts crawl too", "Public procurement is slower than any config review.", "r3.v1.B.s1", { note: "Procurement is slow on both sides, so the config-speed jab is answered.", verdict: "parried" }),
             p("scale", "Every suite flakes eventually", "The pattern repeats in every large repo.", { evidence: ["E23"], verdict: "glancing", impact: 1, note: "True, capped by seat math." }),
           ],
         },
         B: {
           v1: [
-            p("gtm", "Sell the mile, keep the monitor", "Survey contracts convert to annual monitoring.", { evidence: ["E26"], impact: 3 }),
+            p("gtm", "Sell the mile, keep the monitor", "Survey contracts convert to annual monitoring.", { note: "E26 shows survey contracts converting into recurring monitoring.", evidence: ["E26"], impact: 3 }),
             a("feasibility", "Quarantine needs no science", "Detection is statistics, not research.", { estimate: true, verdict: "glancing", impact: 1, note: "Concedes buildability." }),
             a("scale", "Counties copy the decree", "Each ruling cites the last survey.", { estimate: true, verdict: "glancing", impact: 1, note: "Precedent helps, slowly." }),
           ],
@@ -571,26 +577,26 @@ export function permitVsTabTape(): ReturnType<typeof buildDemoTape> {
         },
         B: {
           v1: [
-            p("problem", "Friday night pays tonight", "Walkouts and slow closes bleed cash every weekend.", { evidence: ["E3"] }),
+            p("problem", "Friday night pays tonight", "Walkouts and slow closes bleed cash every weekend.", { note: "E3 prices the weekend loss, and it lands tonight.", evidence: ["E3"] }),
             a("market", "Permits are one city", "A single desk is a narrow beachhead.", { evidence: ["E15"], verdict: "partial", impact: 2, note: "Narrow today, sourced." }),
             a("wtp", "Tabs pay for themselves", "Tonight's revenue funds the product.", { estimate: true, verdict: "glancing", impact: 1, note: "Tonight pays; tomorrow is thin." }),
           ],
           v2: [
             d("market", "Registers are everywhere", "Every city has bars with the same rush.", "r1.v1.A.s2", { evidence: ["E16"], verdict: "landed", note: "TabClear's reach answers the one-street jab." }),
-            p("wtp", "Processors proved the cut", "Bars already surrender a cut of every tab.", { evidence: ["E15"] }),
+            p("wtp", "Processors proved the cut", "Bars already surrender a cut of every tab.", { note: "E15 shows the cut already taken on every tab, so the payer is proven.", evidence: ["E15"] }),
           ],
         },
       },
       {
         A: {
           v1: [
-            p("differentiation", "We file, then we chase", "The product does the follow-up, not just the form.", { evidence: ["E11"], impact: 3 }),
-            a("moat", "Permit history compounds", "Every filing trains the next chase.", { estimate: true, verdict: "partial" }),
+            p("differentiation", "We file, then we chase", "The product does the follow-up, not just the form.", { note: "E11 shows the follow-up chase is the product, not the form.", evidence: ["E11"], impact: 3 }),
+            a("moat", "Permit history compounds", "Every filing trains the next chase.", { note: "Filing history could compound, but no filing volume is offered.", estimate: true, verdict: "partial" }),
             a("timing", "Hiring freeze opens desks", "Unfilled reviewer posts stall every queue.", { estimate: true, verdict: "glancing", impact: 1, note: "Empty chairs, full inboxes." }),
           ],
           v2: [
             d("differentiation", "Settlement is a feature", "Registers add tabs before startups scale.", "r2.v1.B.s1", { verdict: "landed", note: "PermitPilot blocks the feature framing." }),
-            p("timing", "Desks are empty now", "Reviewer shortages open the window this year.", { evidence: ["E12"] }),
+            p("timing", "Desks are empty now", "Reviewer shortages open the window this year.", { note: "E12 dates the reviewer shortage that opens this year's window.", evidence: ["E12"] }),
           ],
         },
         B: {
@@ -608,7 +614,7 @@ export function permitVsTabTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("gtm", "Sell where fees already flow", "Sell to the shops that already charge for permits.", { evidence: ["E11"], impact: 3 }),
+            p("gtm", "Sell where fees already flow", "Sell to the shops that already charge for permits.", { note: "E11 shows expediters already charging for the same chase.", evidence: ["E11"], impact: 3 }),
             p("scale", "Every city has a desk", "The backlog is not unique to San Francisco.", { evidence: ["E12"], verdict: "partial", impact: 2, note: "Expansion with receipts." }),
             a("feasibility", "Paperwork needs no hardware", "Forms and follow-ups ship as software.", { estimate: true, verdict: "glancing", impact: 1, note: "Software margins, paper cuts." }),
           ],
@@ -725,13 +731,13 @@ export function dermaVsCurbTape(): ReturnType<typeof buildDemoTape> {
             a("wtp", "Waitlists ration care", "Two-month queues turn away the urgent.", { estimate: true, verdict: "whiff", impact: 0, note: "Harm without a payer." }),
           ],
           v2: [
-            d("problem", "Decrees are not patients", "Courts do not feel pain.", "r1.v1.B.s1", { verdict: "parried" }),
+            d("problem", "Decrees are not patients", "Courts do not feel pain.", "r1.v1.B.s1", { note: "A court order is not a patient, so the pain comparison holds.", verdict: "parried" }),
             p("wtp", "Screens already have prices", "Per-screen fees cleared the pilot.", { evidence: ["E19"], verdict: "glancing", impact: 1, note: "Priced, but capped." }),
           ],
         },
         B: {
           v1: [
-            p("problem", "Settlements dwarf the survey", "Settlements dwarf every survey quote.", { evidence: ["E26"], impact: 3 }),
+            p("problem", "Settlements dwarf the survey", "Settlements dwarf every survey quote.", { note: "E26 prices settlements above every survey quote.", evidence: ["E26"], impact: 3 }),
             a("market", "Triage caps at dermatology", "One specialty cannot carry the multiple.", { evidence: ["E25"], verdict: "partial", impact: 2, note: "Sourced ceiling." }),
             a("wtp", "Fines fund the survey", "Penalty budgets dwarf pilot budgets.", { estimate: true, verdict: "glancing", impact: 1, note: "Mandates move money." }),
           ],
@@ -749,14 +755,14 @@ export function dermaVsCurbTape(): ReturnType<typeof buildDemoTape> {
             a("timing", "Queues grow every winter", "Respiratory season swells the backlog.", { estimate: true, verdict: "glancing", impact: 1, note: "Seasonal, not structural." }),
           ],
           v2: [
-            d("differentiation", "Photos are not grades", "A picture without a standard decides nothing.", "r2.v1.B.s1", { verdict: "parried" }),
+            d("differentiation", "Photos are not grades", "A picture without a standard decides nothing.", "r2.v1.B.s1", { note: "A photo without a grading standard decides nothing, so the jab holds.", verdict: "parried" }),
             a("timing", "Decrees have no window", "Courts renew pressure forever.", { estimate: true, verdict: "whiff", impact: 0, note: "Deadlines are the window." }),
           ],
         },
         B: {
           v1: [
-            p("differentiation", "Grades beat clipboards", "A scored ramp inventory never existed.", { evidence: ["E25"] }),
-            p("timing", "Deadlines bind this year", "Inventory dates fall inside this budget cycle.", { evidence: ["E8"], impact: 3 }),
+            p("differentiation", "Grades beat clipboards", "A scored ramp inventory never existed.", { note: "E25 shows no scored ramp inventory existed before.", evidence: ["E25"] }),
+            p("timing", "Deadlines bind this year", "Inventory dates fall inside this budget cycle.", { note: "E8 puts the inventory dates inside this budget cycle.", evidence: ["E8"], impact: 3 }),
             a("moat", "Depot data compounds", "Every route refines the next bid.", { estimate: true, verdict: "whiff", impact: 0, note: "Compounding asserted again." }),
           ],
           v2: [
@@ -768,18 +774,18 @@ export function dermaVsCurbTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("scale", "Ninety percent skip screening", "A national backlog waits past the pilot.", { evidence: ["E9"], verdict: "landed", impact: 2, note: "Scored from the claim." }),
+            p("scale", "Ninety percent skip screening", "A national backlog waits past the pilot.", { evidence: ["E9"], verdict: "landed", impact: 2, note: "No locker item supports ninety percent, so the backlog number fails the check." }),
             a("gtm", "Miles need mayors", "Robots wait on procurement calendars.", { estimate: true, verdict: "glancing", impact: 1, note: "Slow, but funded." }),
             a("feasibility", "Phones are the clinic", "Every pocket holds the screening device.", { estimate: true, verdict: "glancing", impact: 1, note: "Hardware is ready; workflow is not." }),
           ],
           v2: [
             d("gtm", "Monitors renew themselves", "Annual subscriptions beat re-bids.", "r3.v1.B.s1", { estimate: true, verdict: "glancing", impact: 0, note: "Concedes the renewal." }),
-            p("feasibility", "Triage already screens", "Real clinics grade real photos today.", { evidence: ["E19"] }),
+            p("feasibility", "Triage already screens", "Real clinics grade real photos today.", { note: "E19 shows real clinics already grading real photos.", evidence: ["E19"] }),
           ],
         },
         B: {
           v1: [
-            p("gtm", "Surveys become monitoring", "Each mile converts to an annual subscription.", { evidence: ["E26"] }),
+            p("gtm", "Surveys become monitoring", "Each mile converts to an annual subscription.", { note: "E26 shows each surveyed mile converting to an annual subscription.", evidence: ["E26"] }),
             a("scale", "Skin caps at one organ", "No payer funds the whole body.", { evidence: ["E8"], verdict: "partial", impact: 2, note: "Ceiling with a source." }),
             a("feasibility", "Clinics distrust vendors", "Pilots die in committee review.", { estimate: true, verdict: "whiff", impact: 0, note: "Fear without a filing." }),
           ],
@@ -880,7 +886,7 @@ export function finalTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("problem", "Packets stall real builds", "Crews sit idle while packets crawl.", { evidence: ["E1"], impact: 3 }),
+            p("problem", "Packets stall real builds", "Crews sit idle while packets crawl.", { note: "E1 shows crews idling behind a slow packet queue.", evidence: ["E1"], impact: 3 }),
             a("market", "Surveys need councils", "Budgets move at election speed.", { estimate: true, verdict: "glancing", impact: 1, note: "True and matched." }),
             a("wtp", "Chase fees fund the product", "Expediters already charge for the follow-up.", { estimate: true, verdict: "partial", impact: 1, note: "Charged today, priced opaquely." }),
           ],
@@ -896,7 +902,7 @@ export function finalTape(): ReturnType<typeof buildDemoTape> {
             a("problem", "Fines price the pain", "Each missing ramp risks a settlement.", { estimate: true, verdict: "whiff", impact: 0, note: "Priced by courts, not buyers." }),
           ],
           v2: [
-            d("market", "Desks repeat everywhere", "Every city queues the same forms.", "r1.v1.A.s2", { evidence: ["E12"], verdict: "parried" }),
+            d("market", "Desks repeat everywhere", "Every city queues the same forms.", "r1.v1.A.s2", { note: "E12 shows the same forms queueing in other cities.", evidence: ["E12"], verdict: "parried" }),
             p("wtp", "Miles already have prices", "Survey quotes sit in budgets.", { evidence: ["E25"], verdict: "partial", impact: 2, note: "Priced, matched." }),
           ],
         },
@@ -909,13 +915,13 @@ export function finalTape(): ReturnType<typeof buildDemoTape> {
             a("timing", "Backlogs peak this year", "Retirement wave empties the desks.", { estimate: true, verdict: "glancing", impact: 1, note: "Dated, thinly sourced." }),
           ],
           v2: [
-            d("differentiation", "Photos are table stakes", "Pictures alone decide nothing.", "r2.v1.B.s1", { verdict: "parried" }),
+            d("differentiation", "Photos are table stakes", "Pictures alone decide nothing.", "r2.v1.B.s1", { note: "Pictures without a standard decide nothing, so the photo claim is answered.", verdict: "parried" }),
             p("timing", "Desks empty this year", "Shortages open the window now.", { evidence: ["E12"], verdict: "partial", impact: 2, note: "Dated, matched." }),
           ],
         },
         B: {
           v1: [
-            p("differentiation", "Grades never existed", "No scored inventory came before.", { evidence: ["E25"], impact: 3 }),
+            p("differentiation", "Grades never existed", "No scored inventory came before.", { note: "E25 confirms no scored curb inventory came before.", evidence: ["E25"], impact: 3 }),
             a("moat", "Playbooks walk away", "Filing know-how travels with staff.", { estimate: true, verdict: "glancing", impact: 1, note: "True and matched." }),
             a("timing", "Decrees renew yearly", "Each deadline spawns the next audit.", { estimate: true, verdict: "glancing", impact: 1, note: "Renewed, not new." }),
           ],
@@ -928,7 +934,7 @@ export function finalTape(): ReturnType<typeof buildDemoTape> {
       {
         A: {
           v1: [
-            p("gtm", "Expediters sell it first", "The channel already charges today.", { evidence: ["E11"], impact: 3 }),
+            p("gtm", "Expediters sell it first", "The channel already charges today.", { note: "E11 shows the channel already charging for this work today.", evidence: ["E11"], impact: 3 }),
             a("scale", "Maps cap at sidewalks", "Concrete ends somewhere.", { estimate: true, verdict: "glancing", impact: 1, note: "True and matched." }),
             a("feasibility", "Forms ship as software", "No hardware stands between filing and done.", { estimate: true, verdict: "whiff", impact: 0, note: "Software, except the waiting." }),
           ],
@@ -939,12 +945,12 @@ export function finalTape(): ReturnType<typeof buildDemoTape> {
         },
         B: {
           v1: [
-            p("feasibility", "Routes roll today", "The robot photographs real blocks.", { evidence: ["E25"], impact: 3 }),
+            p("feasibility", "Routes roll today", "The robot photographs real blocks.", { note: "E25 shows the robot already photographing real blocks.", evidence: ["E25"], impact: 3 }),
             a("gtm", "Desks buy slowly", "Governments deliberate for years.", { estimate: true, verdict: "glancing", impact: 1, note: "True and matched." }),
             a("scale", "Maps sell twice over", "Survey once, monitor forever.", { estimate: true, verdict: "glancing", impact: 1, note: "Renewal priced, delivery assumed." }),
           ],
           v2: [
-            d("feasibility", "Packets get rejected", "One error burns weeks.", "r3.v1.A.s1", { estimate: true, verdict: "parried" }),
+            d("feasibility", "Packets get rejected", "One error burns weeks.", "r3.v1.A.s1", { note: "A rejected packet burns weeks, so the build risk is real.", estimate: true, verdict: "parried" }),
             a("scale", "Desks cap at housing", "One department, one ceiling.", { estimate: true, verdict: "glancing", impact: 1, note: "True and matched." }),
           ],
         },

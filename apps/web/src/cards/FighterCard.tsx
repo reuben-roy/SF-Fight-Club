@@ -189,7 +189,9 @@ export function FighterCard({
         {extraPosts > 0 ? <p className="fighter-card__more">+{extraPosts} more on the profile</p> : null}
       </section>
 
-      <footer className="fighter-card__foot">BUILD {buildHash.toUpperCase()} · SAME AGENT AS EVERY FIGHTER</footer>
+      <footer className="fighter-card__foot">
+        {buildHash ? `BUILD ${buildHash.toUpperCase()}` : "BUILD PENDING"} · SAME AGENT AS EVERY FIGHTER
+      </footer>
     </article>
   );
 }

@@ -1,14 +1,14 @@
 /* Design tokens. Palette and shapes from docs/05-ui.md, additions from docs/09-battle-revamp.md section 5. */
 
 :root {
-  /* paper (Mistral cream scale) */
+  /* paper (cream scale) */
   --paper: #fafaf4;
   --paper-2: #f2f1e8;
   --line: #e4e2d6;
   --line-2: #bfbcac;
   --muted: #8b8879;
 
-  /* ink (Mistral navy scale) */
+  /* ink (navy scale) */
   --ink: #151524;
   --ink-2: #242433;
   --ink-3: #56566c;

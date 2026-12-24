@@ -27,10 +27,10 @@ export const llmCallSchema = z.strictObject({
   request: z.unknown(),
   response: z.unknown(),
   error: z.string().optional(),
-  latencyMs: z.literal(0),
-  tokensIn: z.literal(0),
-  tokensOut: z.literal(0),
-  costUsd: z.literal(0),
+  latencyMs: z.number().nonnegative(),
+  tokensIn: z.number().nonnegative(),
+  tokensOut: z.number().nonnegative(),
+  costUsd: z.number().nonnegative(),
 });
 
 export type LlmCall = z.infer<typeof llmCallSchema>;

@@ -59,9 +59,10 @@ export function AppProviders({ children }: { children: ReactNode }): ReactElemen
   }, []);
 
   const setMuted = useCallback((value: boolean) => {
+    sound.setMuted(value);
     setMutedState(value);
     writeFlag(MUTED_KEY, value);
-  }, []);
+  }, [sound]);
 
   useEffect(() => {
     sound.setMuted(muted);

@@ -367,7 +367,7 @@ function roundDraftsFor(input: {
   const seenShots = new Set(playableShots.map((entry) => entry.shot.id));
   const missingBackfires = input.backfireHits
     .filter((hit) => !seenShots.has(hit.shotId))
-    .map((hit) => missingBackfireDraft({ round, hit, lambda: input.lambda, volleys: input.volleys, names: input.names }));
+    .map((hit) => missingBackfireDraft({ round, hit, lambda: input.lambda, volleys: input.volleys, verdicts, names: input.names }));
 
   const ordered = placeDrafts(shotDrafts, drafts, missingBackfires);
   return { resolution: input.round, drafts: ordered };
@@ -434,6 +434,8 @@ function shotDraft(input: {
         impact: verdict?.impact ?? 0,
         outcome,
         headline: input.entry.shot.headline,
+        ...(input.entry.shot.claim ? { claim: input.entry.shot.claim } : {}),
+        ...(verdict?.note ? { judgeNote: verdict.note } : {}),
         evidence: chips,
         ...(parry ? { parry } : {}),
         damage,
@@ -459,6 +461,7 @@ function missingBackfireDraft(input: {
   hit: { fighter: Slot; shotId: string; points: number };
   lambda: number;
   volleys: Map<string, Volley>;
+  verdicts: Map<string, ShotVerdict>;
   names: Record<Slot, string>;
 }): Draft {
   const floatHp = input.hit.points * input.lambda;
@@ -468,6 +471,8 @@ function missingBackfireDraft(input: {
   const volley: 1 | 2 = found ? (found.kind === "counter" ? 2 : 1) : 1;
   const move = moveFor({ criterion, type });
   const menu = found ? menuFor(found.volley) : [move];
+  const claim = found?.shot.claim;
+  const note = input.verdicts.get(input.hit.shotId)?.note;
   return {
     id: `r${input.round}.shot.${input.hit.shotId}`,
     hurt: floatHp > 0 ? input.hit.fighter : null,
@@ -488,6 +493,8 @@ function missingBackfireDraft(input: {
       impact: 0,
       outcome: "backfire",
       headline: found ? found.shot.headline : "Fact-checked",
+      ...(claim ? { claim } : {}),
+      ...(note ? { judgeNote: note } : {}),
       evidence: [],
       damage,
       hpAfter,
@@ -715,17 +722,20 @@ function parryFor(
   attack: Shot,
   defenses: readonly { shot: Shot }[],
   verdicts: Map<string, ShotVerdict>,
-): { defenseShotId: string; headline: string; move: Move } | undefined {
+): { defenseShotId: string; headline: string; move: Move; claim?: string; judgeNote?: string } | undefined {
   const attackParried = verdicts.get(attack.id)?.verdict === "parried";
   const defense = defenses.find((entry) => {
     if (entry.shot.respondsTo !== attack.id) return false;
     return attackParried || verdicts.get(entry.shot.id)?.verdict === "landed";
   });
   if (!defense) return undefined;
+  const defenseNote = verdicts.get(defense.shot.id)?.note;
   return {
     defenseShotId: defense.shot.id,
     headline: defense.shot.headline,
     move: moveFor({ criterion: defense.shot.criterion, type: "defense" }),
+    ...(defense.shot.claim ? { claim: defense.shot.claim } : {}),
+    ...(defenseNote ? { judgeNote: defenseNote } : {}),
   };
 }
 

@@ -7,7 +7,7 @@ import {
   classForCategory,
   type MascotClass,
 } from "../src/art/palette.js";
-import { silhouette, type PixelGrid } from "../src/art/grid.js";
+import { silhouette, SLOT, type PixelGrid } from "../src/art/grid.js";
 
 const CATEGORIES = [
   "proptech",
@@ -104,6 +104,44 @@ describe("buildMascot", () => {
             expect(frame.length).toBe(48);
             for (const row of frame) {
               expect(row.length).toBe(48);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it("derives rear frames with the front silhouette and no face pixels", () => {
+    for (const classId of MASCOT_CLASSES) {
+      for (let index = 0; index < 3; index += 1) {
+        const mascot = mascotFor(classId, index);
+        for (const state of MASCOT_STATES) {
+          expect(mascot.rearFrames[state].length, `${classId} ${state} rear frames`).toBe(
+            mascot.frames[state].length,
+          );
+        }
+        const front = idleFrame(mascot);
+        const rear = mascot.rearFrames.idle[0];
+        if (!rear) throw new Error("mascot has no rear idle frame");
+        expect(silhouette(rear), `${classId} rear silhouette`).toEqual(silhouette(front));
+        expect(rear.flat(), `${classId} rear has no eyes`).not.toContain(SLOT.eye);
+        for (let y = 0; y < front.length && y <= 28; y += 1) {
+          const frontRow = front[y]!;
+          const rearRow = rear[y]!;
+          for (let x = 0; x < frontRow.length; x += 1) {
+            const slot = frontRow[x];
+            if (slot === SLOT.trim) {
+              expect(rearRow[x], `${classId} rear has no high trim at ${x},${y}`).not.toBe(SLOT.trim);
+            }
+            if (slot === SLOT.accent || slot === SLOT.accentLight) {
+              const nearEye =
+                front[y - 1]?.[x] === SLOT.eye ||
+                front[y + 1]?.[x] === SLOT.eye ||
+                frontRow[x - 1] === SLOT.eye ||
+                frontRow[x + 1] === SLOT.eye;
+              if (nearEye) {
+                expect(rearRow[x], `${classId} rear strips eye accent at ${x},${y}`).toBe(SLOT.bodyShade);
+              }
             }
           }
         }

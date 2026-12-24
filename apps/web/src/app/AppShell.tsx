@@ -18,7 +18,6 @@ function TopBar(): ReactElement {
   const toggleSound = (): void => {
     const next = !muted;
     setMuted(next);
-    sound.setMuted(next);
     if (!next) sound.play("select");
   };
 
@@ -31,12 +30,6 @@ function TopBar(): ReactElement {
       <nav className="sfc-topbar__nav" aria-label="Main">
         <NavLink to="/tower" className="sfc-navlink">
           Tower
-        </NavLink>
-        <NavLink to="/dev/art" className="sfc-navlink">
-          Art lab
-        </NavLink>
-        <NavLink to="/dev/cards" className="sfc-navlink">
-          Cards
         </NavLink>
       </nav>
       <div className="sfc-topbar__spacer" />
@@ -83,7 +76,7 @@ function Shell(): ReactElement {
 
   return (
     <AppStoreProvider>
-      <div className="sfc-shell">
+      <div className="sfc-shell" data-broadcast-shell>
         <TopBar />
         <main id="main">
           <Suspense fallback={<PlaceholderPage kicker="Loading" title="SF FIGHT CLUB" />}>
@@ -91,7 +84,7 @@ function Shell(): ReactElement {
           </Suspense>
         </main>
         <footer className="sfc-footer">
-          Built at the Mistral AI hackathon / Fictional demo data / Play money only, no cash value
+          SF Fight Club / Play money only, no cash value
         </footer>
         <StripeWipe active={wipe} />
       </div>
@@ -104,6 +97,7 @@ function NotFound(): ReactElement {
 }
 
 const router = createBrowserRouter([
+  { path: "/show", lazy: async () => ({ Component: (await import("../show/index.js")).default }) },
   {
     element: <Shell />,
     children: [

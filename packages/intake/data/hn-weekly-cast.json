@@ -1,0 +1,502 @@
+{
+  "collectedAt": "2026-12-04T18:19:00.000Z",
+  "sourceWindow": "2026-11-24 to 2026-12-04 (10-day Show HN window)",
+  "entrants": [
+    {
+      "id": "misa77",
+      "name": "misa77",
+      "hnItemId": "50742379",
+      "hnUrl": "https://news.ycombinator.com/item?id=50742379",
+      "productUrl": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+      "hnPoints": 276,
+      "hnComments": 91,
+      "postedAt": "2026-12-03T08:07:51.000Z",
+      "founderHandle": "nonadhocproblem",
+      "category": "infra",
+      "spriteSeed": "sprite-misa77-2379",
+      "cloutScore": 29,
+      "cloutTier": "C",
+      "brief": {
+        "title": "misa77",
+        "oneLiner": "LZ compression library prioritizing single-threaded decode throughput over LZ4 and zstd.",
+        "problem": "Write-once, read-many workloads spend substantial CPU time decompressing stored artifacts. Existing codecs like LZ4 and zstd optimize for balanced encode speed rather than pushing single-threaded in-memory decode throughput as high as possible.",
+        "customer": "Systems engineers, database developers, game asset pipelines, and CDN/storage teams running read-heavy decompression workloads.",
+        "solution": "misa77 trades slower encoding for extreme single-threaded decode throughput (up to 5,909 MB/s on Silesia at level 3 vs 2,551 MB/s for LZ4) with constant compression memory and bounds-checked memory-safe decompression.",
+        "businessModel": "Open-source C compression library with community benchmarks in lzbench and TurboBench, plus an independent Rust port (m77rip).",
+        "whyNow": "Launched v0.9.0 on Show HN on 2026-12-03 (276 points, 91 comments) as read-heavy data pipelines seek faster in-memory decoding.",
+        "category": "infra",
+        "strippedContent": []
+      },
+      "dossierSummary": "misa77 is an open-source LZ-based compression library (v0.9.0) designed for write-once, read-many systems where decode throughput dominates total cost. On the Silesia corpus in lzbench, misa77 level 3 reaches 5,909 MB/s decompression at a 42.59% ratio compared to LZ4 1.11.0 at 2,551 MB/s (47.32%), while misa77ec competes with zstd and brotli ratios. It faces entrenched incumbents like zstd, LZ4, lzav, and zxc that benefit from years of production fuzzing and ecosystem adoption.",
+      "evidence": [
+        {
+          "id": "E_misa77_1",
+          "url": "https://news.ycombinator.com/item?id=50742379",
+          "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
+          "snippet": "Show HN launch reaching 276 points and 91 comments; author nonadhocproblem notes an incompatible 0.6.0 Rust port (m77rip) also exists with LZ4-class ratios and faster decode than LZ4.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_misa77"
+          }
+        },
+        {
+          "id": "E_misa77_2",
+          "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+          "title": "GitHub - welcome-to-the-sunny-side/misa77",
+          "snippet": "misa77 0.9.0 targets write-once, read-many workloads with constant memory use during compression, bounds-checked safe decompression on corrupt input, and roughly 2x+ faster decoding than LZ4/zstd counterparts.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_misa77"
+          }
+        },
+        {
+          "id": "E_misa77_3",
+          "url": "https://raw.githubusercontent.com/welcome-to-the-sunny-side/misa77/main/misc/BENCHMARKS.md",
+          "title": "misa77 Cross-Platform Benchmarks (Silesia Corpus)",
+          "snippet": "Merged into lzbench and TurboBench. On Intel i7-14650HX single-threaded Silesia tar: misa77 0.9.0 -3 decodes at 5909 MB/s (42.59% ratio) vs lz4 1.11.0 at 2551 MB/s (47.32%).",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_misa77"
+          }
+        }
+      ]
+    },
+    {
+      "id": "draftmux",
+      "name": "Draftmux",
+      "hnItemId": "50713581",
+      "hnUrl": "https://news.ycombinator.com/item?id=50713581",
+      "productUrl": "https://draftmux.raine.dev/",
+      "hnPoints": 233,
+      "hnComments": 102,
+      "postedAt": "2026-12-01T11:29:50.000Z",
+      "founderHandle": "rane",
+      "category": "devtools",
+      "spriteSeed": "sprite-draftmux-3581",
+      "cloutScore": 33,
+      "cloutTier": "C",
+      "brief": {
+        "title": "Draftmux",
+        "oneLiner": "Desktop editor for polishing PR descriptions, issues, and Slack updates alongside your coding agent.",
+        "problem": "Coding agents hold full session context for PR descriptions, issues, and team updates, but iterating on prose inside terminal agent harnesses is awkward and lacks destination formatting previews.",
+        "customer": "Software engineers using CLI coding agents such as Claude Code or Pi who review and edit agent-authored team communications.",
+        "solution": "Draftmux forks the active Claude Code or Pi session via /draftmux, opens a cross-platform desktop editor beside a live GitHub/Slack/rich-text preview with passage actions, and returns edited text to the agent.",
+        "businessModel": "Open-source desktop application and CLI distributed free for macOS, Linux, and Windows via GitHub Releases and Homebrew/install scripts.",
+        "whyNow": "Developers delegate more PRs and Slack updates to coding agents, creating a workflow gap between terminal harnesses and polished human review (233 HN points, 102 comments).",
+        "category": "devtools",
+        "strippedContent": []
+      },
+      "dossierSummary": "Draftmux is a native desktop companion for macOS, Linux, and Windows that bridges terminal coding agents (Claude Code and Pi) with human prose editing. Instead of prompting revisions inside a CLI scrollback, engineers invoke /draftmux to fork the agent context into an editor with live GitHub, Slack, rich-text, and plain-text previews plus inline selection actions like Shorten and Tighten. It competes with built-in harness editors, IDE diff views, and standalone writing assistants, while currently supporting only Pi and Claude Code RPC interfaces.",
+      "evidence": [
+        {
+          "id": "E_draftmux_1",
+          "url": "https://news.ycombinator.com/item?id=50713581",
+          "title": "Show HN: A GUI for polishing the text your coding agent writes",
+          "snippet": "Show HN launch with 233 points and 102 comments; author notes Pi and Claude Code are the supported agent backends today, with OpenCode under consideration depending on RPC control.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_draftmux"
+          }
+        },
+        {
+          "id": "E_draftmux_2",
+          "url": "https://draftmux.raine.dev/",
+          "title": "Draftmux: polish what your agent writes before it goes out",
+          "snippet": "Hand a PR description, issue, or Slack update off from Claude Code or Pi via /draftmux, edit beside live GitHub/Slack/rich-text previews, and use Shorten or Tighten on selected passages.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_draftmux"
+          }
+        },
+        {
+          "id": "E_draftmux_3",
+          "url": "https://github.com/raine/draftmux",
+          "title": "GitHub - raine/draftmux",
+          "snippet": "Open-source repository providing macOS (Apple Silicon), Linux, and Windows downloads plus a CLI install script so coding agents can hand drafts directly to the editor.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_draftmux"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archlang",
+      "name": "ArchLang",
+      "hnItemId": "50706368",
+      "hnUrl": "https://news.ycombinator.com/item?id=50706368",
+      "productUrl": "https://playground.archlang.uk/",
+      "hnPoints": 261,
+      "hnComments": 68,
+      "postedAt": "2026-11-30T21:08:14.000Z",
+      "founderHandle": "chanmeng",
+      "category": "proptech",
+      "spriteSeed": "sprite-archlang-6368",
+      "cloutScore": 27,
+      "cloutTier": "C",
+      "brief": {
+        "title": "ArchLang",
+        "oneLiner": "Open-source declarative DSL and deterministic compiler that turns plain-text .arch files into floor plans.",
+        "problem": "Traditional GUI CAD tools are hard to version-control or generate reliably with AI agents, while raw LLM SVG outputs produce imprecise dimensions and invalid geometry.",
+        "customer": "Architects, residential remodelers, property developers, and AI-assisted CAD tool builders needing deterministic floor plan output.",
+        "solution": "ArchLang compiles plain-text .arch specifications of walls, rooms, doors, windows, and furniture deterministically to SVG, DXF, and PDF with geometric validation, linting, CLI, and an MCP server.",
+        "businessModel": "Open-source (MIT) compiler, CLI (@chanmeng666/archlang), browser playground, and ChatGPT app integration.",
+        "whyNow": "AI agents can now draft spatial layouts from text briefs if backed by a deterministic compiler that enforces geometry and exports standard CAD formats (261 HN points, 68 comments).",
+        "category": "proptech",
+        "strippedContent": []
+      },
+      "dossierSummary": "ArchLang (v1.70.0) is an MIT-licensed floor-plan DSL and deterministic compiler built by solo maintainer Chan Meng, compiling plain-text .arch files to byte-identical SVG, DXF, and PDF drawings. It ships with a live CodeMirror 6 browser playground, strict geometric linting, a Node CLI, an MCP server, and a ChatGPT integration aimed at AI-driven architectural drafting. It sits alongside emerging open AEC/code-to-CAD efforts like MutinyBIM and OpenTakeoff, competing with incumbent GUI CAD/BIM suites like AutoCAD and Revit.",
+      "evidence": [
+        {
+          "id": "E_archlang_1",
+          "url": "https://news.ycombinator.com/item?id=50706368",
+          "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
+          "snippet": "Launched to 261 points and 68 comments; maintainer chanmeng describes ArchLang as a deterministic compiler (same source in, byte-identical SVG/DXF/PDF bytes out) with commenters asking about US code compliance.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_archlang"
+          }
+        },
+        {
+          "id": "E_archlang_2",
+          "url": "https://playground.archlang.uk/",
+          "title": "ArchLang Playground — code to floor plans",
+          "snippet": "Live browser playground featuring a CodeMirror 6 editor with syntax highlighting, inline lint, and multi-storey residential and public building floor plan examples.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_archlang"
+          }
+        },
+        {
+          "id": "E_archlang_3",
+          "url": "https://archlang.uk/",
+          "title": "ArchLang — floor plans as code, compiled to SVG, DXF and PDF",
+          "snippet": "Version 1.70.0 (MIT) provides CLI commands (npx @chanmeng666/archlang compile/describe/validate), an MCP server, a JS library, and an ArchLang app in ChatGPT.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_archlang"
+          }
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "name": "Device",
+      "hnItemId": "50704595",
+      "hnUrl": "https://news.ycombinator.com/item?id=50704595",
+      "productUrl": "https://devicedaw.github.io/",
+      "hnPoints": 208,
+      "hnComments": 100,
+      "postedAt": "2026-11-30T19:18:14.000Z",
+      "founderHandle": "devicedaw",
+      "category": "media",
+      "spriteSeed": "sprite-device-4595",
+      "cloutScore": 26,
+      "cloutTier": "C",
+      "brief": {
+        "title": "Device",
+        "oneLiner": "Free, open-source cross-platform Digital Audio Workstation with 44 built-in instruments and effects.",
+        "problem": "Commercial DAWs lock musicians behind expensive licenses or subscriptions and proprietary project formats, while many existing free alternatives feel dated or lack modern linear workflow polish.",
+        "customer": "Independent musicians, producers, and hobbyist songwriters on macOS, Windows, and Linux seeking a subscription-free recording and mixing studio.",
+        "solution": "Device combines a real-time C++ audio engine and GPU-drawn Rust UI with piano roll editing, multi-take loop comping, LFO automation, 44 built-in devices, AU/VST3/CLAP plugin hosting, and Ableton Live export.",
+        "businessModel": "Completely free and open-source under the AGPL license, with no paid edition, subscription, or account requirement.",
+        "whyNow": "Version 0.5 launched on Show HN on 2026-11-30 (208 points, 100 comments), offering cross-platform desktop binaries and open portability out of the box.",
+        "category": "media",
+        "strippedContent": []
+      },
+      "dossierSummary": "Device is an AGPL-licensed, cross-platform Digital Audio Workstation (v0.5 pre-alpha) built on a real-time C++ audio engine and GPU-drawn Rust interface for Mac, Windows, and Linux. It includes 44 stock instruments and effects, hosts AU/VST3/CLAP plugins with automatic delay compensation, and exports stems, MIDI, and Ableton Live sets. It enters a crowded market alongside Ableton Live, Logic Pro, Reaper, Ardour, and LMMS, though HN commenters noted early project-format stability and long-term maintenance questions.",
+      "evidence": [
+        {
+          "id": "E_device_1",
+          "url": "https://news.ycombinator.com/item?id=50704595",
+          "title": "Show HN: Device, a free open-source DAW for Mac, Windows and Linux",
+          "snippet": "Show HN launch reaching 208 points and 100 comments; creator devicedaw explains v0.5 began as a personal studio for writing and mixing songs with AU, VST3, and CLAP plugin support.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_device"
+          }
+        },
+        {
+          "id": "E_device_2",
+          "url": "https://devicedaw.github.io/",
+          "title": "Device — Your studio. No subscription.",
+          "snippet": "Free and open-source (AGPL) pre-alpha v0.5 DAW featuring piano roll, loop take comping, LFO automation, 44 built-in instruments/effects, and WAV/MP3/stem/MIDI/Ableton Live set export.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_device"
+          }
+        },
+        {
+          "id": "E_device_3",
+          "url": "https://github.com/devicedaw/device",
+          "title": "GitHub - devicedaw/device",
+          "snippet": "A cross-platform digital audio workstation with a real-time C++ engine and a GPU-drawn Rust interface.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_device"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kanly",
+      "name": "Kanly",
+      "hnItemId": "50690132",
+      "hnUrl": "https://news.ycombinator.com/item?id=50690132",
+      "productUrl": "https://p.migdal.pl/kanly/",
+      "hnPoints": 211,
+      "hnComments": 82,
+      "postedAt": "2026-11-29T17:34:59.000Z",
+      "founderHandle": "stared",
+      "category": "education",
+      "spriteSeed": "sprite-kanly-0132",
+      "cloutScore": 40,
+      "cloutTier": "B",
+      "brief": {
+        "title": "Kanly",
+        "oneLiner": "Adaptive web app and PWA for learning all 2,136 jōyō kanji from radicals and components.",
+        "problem": "Learners studying Japanese kanji struggle with rote memorization tools that hide character structure, require accounts/subscriptions, or fail to adapt quickly to prior knowledge.",
+        "customer": "Japanese language learners from beginners to advanced speakers looking for visual component breakdowns and self-paced spaced repetition.",
+        "solution": "Kanly decomposes all 2,136 jōyō kanji into radicals and building-block components with mnemonics, adaptive level placement that skips known characters, and offline-capable browser-stored spaced repetition.",
+        "businessModel": "Free, open-source web application and installable PWA requiring no user account or subscription.",
+        "whyNow": "Launched on Show HN on 2026-11-29 (211 points, 82 comments), bringing Hanly-style structural character learning to Japanese kanji with e-ink companion support.",
+        "category": "education",
+        "strippedContent": []
+      },
+      "dossierSummary": "Kanly is an open-source, no-account PWA for learning all 2,136 Japanese jōyō kanji by understanding how radicals and components compose each character. Built by Piotr Migdał (inspired by Hanly for Mandarin), it adapts to a learner's existing level to skip known characters and includes spaced repetition plus a companion Inkplate e-ink project. It competes with established Japanese SRS platforms like WaniKani, Anki, and Kanji Study on simplicity and zero-friction browser access.",
+      "evidence": [
+        {
+          "id": "E_kanly_1",
+          "url": "https://news.ycombinator.com/item?id=50690132",
+          "title": "Show HN: Learn Japanese kanji by understanding their parts",
+          "snippet": "Show HN launch reaching 211 points and 82 comments; creator stared adapted Hanly's character-composition approach for kanji with adaptive level estimation, PWA offline support, and zero accounts.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_kanly"
+          }
+        },
+        {
+          "id": "E_kanly_2",
+          "url": "https://p.migdal.pl/kanly/",
+          "title": "Kanly: learn kanji from their parts",
+          "snippet": "Learn Japanese kanji from their parts: radicals, components, mnemonics and spaced repetition. Finds your level and skips what you know. Free, all 2136 jōyō kanji.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_kanly"
+          }
+        },
+        {
+          "id": "E_kanly_3",
+          "url": "https://github.com/stared/kanly",
+          "title": "GitHub - stared/kanly",
+          "snippet": "Open-source Kanly codebase alongside companion e-ink repository stared/kanly-inkplate.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_kanly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pryzmera",
+      "name": "Pryzmera",
+      "hnItemId": "50730306",
+      "hnUrl": "https://news.ycombinator.com/item?id=50730306",
+      "productUrl": "https://pryzmera.com/",
+      "hnPoints": 168,
+      "hnComments": 69,
+      "postedAt": "2026-12-02T15:27:15.000Z",
+      "founderHandle": "RedMindZ",
+      "category": "productivity",
+      "spriteSeed": "sprite-pryzmera-0306",
+      "cloutScore": 26,
+      "cloutTier": "C",
+      "brief": {
+        "title": "Pryzmera",
+        "oneLiner": "GPU-accelerated Windows PDF and gigapixel image viewer built for massive CAD drawings and manuals.",
+        "problem": "Standard PDF viewers stutter to a few frames per second when panning or zooming CAD drawings with millions of vector paths or searching thousand-page technical manuals.",
+        "customer": "Mechanical/civil engineers, CAD technicians, and enterprise teams reviewing large technical blueprints and multi-thousand-page documentation on Windows.",
+        "solution": "Pryzmera runs a custom parallel tessellator that converts PDF pages into static GPU triangle geometry rendered in 3-4 draw calls per page, delivering interactive FPS and sub-0.03s text search.",
+        "businessModel": "Commercial Windows desktop software with a 30-day free trial and perpetual Individual (5 activations) or per-seat Team (3 activations/seat) licenses including one year of updates.",
+        "whyNow": "After five years and three iterations, Pryzmera launched publicly on Show HN on 2026-12-02 (168 points, 69 comments), though commenters challenged closed-source $60 pricing.",
+        "category": "productivity",
+        "strippedContent": []
+      },
+      "dossierSummary": "Pryzmera is a commercial GPU-accelerated Windows PDF and gigapixel image viewer engineered over five years specifically for multi-million-vector CAD PDFs and thousand-page manuals. Its custom parallel tessellator uploads static triangle representations to the GPU, enabling up to 10x faster opening, over 1,000x faster rendering, and ~0.03-second full-text search compared to traditional viewers. It competes against Adobe Acrobat, PDF-XChange Editor, Bluebeam Revu, and MuPDF, trading cross-platform/open-source reach for raw Windows GPU speed and offline-activatable perpetual licensing.",
+      "evidence": [
+        {
+          "id": "E_pryzmera_1",
+          "url": "https://news.ycombinator.com/item?id=50730306",
+          "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
+          "snippet": "Show HN launch reaching 168 points and 69 comments; author RedMindZ explains the 5-year build for CAD PDFs (3-4 draw calls/page, MuPDF pixel-diff regression tests) while facing $60 pricing pushback.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_pryzmera"
+          }
+        },
+        {
+          "id": "E_pryzmera_2",
+          "url": "https://pryzmera.com/",
+          "title": "Pryzmera - View Massive PDFs, Effortlessly",
+          "snippet": "Windows PDF and billion-pixel image viewer featuring 30-day free trial, up to 10x faster opening, >1000x faster rendering, <=0.03s text search in 1,000-page PDFs, arbitrary rotation, and dark mode.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_pryzmera"
+          }
+        },
+        {
+          "id": "E_pryzmera_3",
+          "url": "https://pryzmera.com/licenses/",
+          "title": "Pricing - Pryzmera",
+          "snippet": "Offers Individual perpetual licenses (1 user, 5 activations, 1 year of updates) and reassignable Team perpetual licenses (per seat, 3 activations/seat) for personal and commercial use.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_pryzmera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hyscribe",
+      "name": "HyScribe",
+      "hnItemId": "50744619",
+      "hnUrl": "https://news.ycombinator.com/item?id=50744619",
+      "productUrl": "https://github.com/hyscaler/HyScribe",
+      "hnPoints": 93,
+      "hnComments": 79,
+      "postedAt": "2026-12-03T12:28:00.000Z",
+      "founderHandle": "Sid_Lmao",
+      "category": "security",
+      "spriteSeed": "sprite-hyscribe-4619",
+      "cloutScore": 24,
+      "cloutTier": "C",
+      "brief": {
+        "title": "HyScribe",
+        "oneLiner": "Drop-in WordPress runtime replacement written in memory-safe Rust with zero schema migration.",
+        "problem": "WordPress sites inherit remote-code-execution risk from the underlying PHP runtime (highlighted by October 2026 PHP2Shell CVEs) and from unsandboxed PHP plugins.",
+        "customer": "WordPress site operators, agencies, and security teams running standard WordPress sites who want to eliminate PHP runtime exposure without migrating content.",
+        "solution": "Point the single native HyScribe Rust binary at an existing WordPress MySQL database and wp-content folder to serve URLs and core block themes without PHP, keeping the database compatible with WordPress.",
+        "businessModel": "Open-source (AGPL-3.0-or-later) Rust server binary targeting site operators and enterprise WordPress deployments.",
+        "whyNow": "October 2026 PHP2Shell runtime RCE flaws (CVSS 9.2) exposed PHP sites regardless of plugins, motivating a memory-safe runtime replacement (93 HN points, 79 comments).",
+        "category": "security",
+        "strippedContent": []
+      },
+      "dossierSummary": "HyScribe is an AGPL-3.0 drop-in replacement for the WordPress PHP runtime written in Rust, serving existing WordPress 7.0/7.1 databases and wp-content folders from a single native binary with zero schema changes. Explicitly motivated by October 2026's PHP2Shell runtime vulnerabilities (CVE-2026-109618 and CVE-2026-109619), it aims to eliminate PHP's attack surface and sandbox plugins while keeping data compatible for instant rollback. It competes with standard PHP-FPM/FrankenPHP WordPress hosting and static/headless CMS migrations, though it is currently pre-production and does not yet support WordPress plugins or classic themes.",
+      "evidence": [
+        {
+          "id": "E_hyscribe_1",
+          "url": "https://news.ycombinator.com/item?id=50744619",
+          "title": "Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust",
+          "snippet": "Show HN discussion with 93 points and 79 comments; author Sid_Lmao notes it is an early-stage build inviting security and compatibility scrutiny.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_hyscribe"
+          }
+        },
+        {
+          "id": "E_hyscribe_2",
+          "url": "https://hyscribe.com/",
+          "title": "HyScribe: a Rust drop-in replacement for WordPress",
+          "snippet": "Serves WordPress 7.0/7.1 core tables and built-in block themes from one AGPL-3.0 binary without PHP or schema migration; plugins and classic themes are not yet supported.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_hyscribe"
+          }
+        },
+        {
+          "id": "E_hyscribe_3",
+          "url": "https://raw.githubusercontent.com/hyscaler/HyScribe/main/docs/VISION.md",
+          "title": "HyScribe Vision Document",
+          "snippet": "Cites October 2026 PHP2Shell flaws (CVE-2026-109618 and CVE-2026-109619, CVSS v4.0 9.2) affecting PHP installations as the catalyst to replace PHP with memory-safe Rust and sandboxed plugins.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_hyscribe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gomodel",
+      "name": "GoModel",
+      "hnItemId": "50715415",
+      "hnUrl": "https://news.ycombinator.com/item?id=50715415",
+      "productUrl": "https://gomodel.enterpilot.io/",
+      "hnPoints": 67,
+      "hnComments": 38,
+      "postedAt": "2026-12-01T14:24:52.000Z",
+      "founderHandle": "santiago-pl",
+      "category": "ai",
+      "spriteSeed": "sprite-gomodel-5415",
+      "cloutScore": 27,
+      "cloutTier": "C",
+      "brief": {
+        "title": "GoModel",
+        "oneLiner": "Open-source Go AI gateway and MCP proxy unifying 41 model providers with commercial Pro governance.",
+        "problem": "Teams running multi-provider LLM traffic struggle with heavy Python proxy footprints, security incidents in incumbent OSS gateways, and missing real-time spend, budget, and guardrail controls.",
+        "customer": "Engineering and platform teams running production LLM workloads across OpenAI, Anthropic, Gemini, xAI, Ollama, and vLLM.",
+        "solution": "GoModel ships a single Go binary/23 MB Docker image exposing unified OpenAI and Anthropic endpoints across 41 providers with MCP proxy, guardrails, failover, caching, budgets, and LiteLLM migration.",
+        "businessModel": "Open-core model: free open-source gateway plus GoModel Pro (per-company offline license with 21-day free trial) adding prompt compression, OIDC SSO, egress proxies, and founder support.",
+        "whyNow": "Following LiteLLM security compromises, Portkey OSS maintenance stoppage, and TensorZero shutdown, GoModel reached 145K+ Docker pulls and 45+ contributors before launching v2 updates on HN.",
+        "category": "ai",
+        "strippedContent": []
+      },
+      "dossierSummary": "GoModel is a single-binary Go AI gateway and MCP proxy unifying 41 LLM providers behind OpenAI- and Anthropic-compatible APIs, reporting 145K+ Docker pulls, 45+ contributors, a 23 MB Docker image (17x smaller than LiteLLM's 396 MB), and 26x lower p50 gateway latency overhead. Monetized via GoModel Pro (offline per-company licensing with OIDC SSO, prompt compression, and intelligent routing), it positions itself as a lightweight successor amid turbulence at LiteLLM, Portkey, and TensorZero, while competing directly with single-binary proxies like AgentGateway and Bifrost.",
+      "evidence": [
+        {
+          "id": "E_gomodel_1",
+          "url": "https://news.ycombinator.com/item?id=50715415",
+          "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+          "snippet": "Founder santiago-pl reports 145K+ Docker pulls, 45+ contributors, MCP proxy, guardrails, LiteLLM migration command, 23 MB Docker image vs 396 MB LiteLLM, and 26x lower p50 overhead.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_gomodel"
+          }
+        },
+        {
+          "id": "E_gomodel_2",
+          "url": "https://gomodel.enterpilot.io/",
+          "title": "GoModel - AI Gateway in Go and MCP proxy",
+          "snippet": "Open-source self-hosted AI gateway written in Go supporting 41 providers (OpenAI, Anthropic, Gemini, xAI, Ollama) with aliases, caching, failover, budgets, audit logs, and real-time traces.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_gomodel"
+          }
+        },
+        {
+          "id": "E_gomodel_3",
+          "url": "https://gomodel.enterpilot.io/pro",
+          "title": "GoModel Pro - Prompt Compression, OIDC SSO, and Founder Support",
+          "snippet": "Commercial distribution offering a single offline-validated per-company license (21-day free trial, unlimited seats/requests/nodes) with prompt compression, OIDC SSO, and egress proxy pools.",
+          "retrievedAt": "2026-12-04T18:19:00.000Z",
+          "foundBy": {
+            "kind": "dossier",
+            "ideaId": "idea_gomodel"
+          }
+        }
+      ]
+    }
+  ]
+}

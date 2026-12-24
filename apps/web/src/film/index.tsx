@@ -7,9 +7,9 @@ import { Panel } from "../styles/components.js";
 import { FilmRoom } from "./film-room.js";
 
 export default function FilmEntry(): ReactElement {
-  const { bundle, state } = useAppStore();
+  const { tournament, state } = useAppStore();
   const { matchId } = useParams();
-  const view = matchId ? selectFilm(state, bundle, matchId) : null;
+  const view = matchId ? selectFilm(state, tournament, matchId) : null;
 
   if (!view) {
     return (

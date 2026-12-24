@@ -2,22 +2,34 @@ import type { Slot } from "@sf-fight-club/schemas";
 
 import { FxSystem } from "../art/fx.js";
 import type { SoundName } from "../art/sound.js";
-import { damageTarget, WEAPON_FOR, type ArenaTimeline, type ShotCue, type TurnWindow } from "./timeline.js";
+import { damageTarget, lastShooterAt, other, WEAPON_FOR, type ArenaTimeline, type ShotCue, type TurnWindow } from "./timeline.js";
 
 export interface StagePoint {
   x: number;
   y: number;
 }
 
-/** Where each mascot stands on the 480x270 stage. Feet on the pier deck. */
-export const FIGHTER_SPOT: Record<Slot, StagePoint & { facing: 1 | -1 }> = {
-  A: { x: 132, y: 214, facing: 1 },
-  B: { x: 348, y: 214, facing: -1 },
-};
+export type BattleRole = "foreground" | "background";
 
-export function chestOf(slot: Slot): StagePoint {
-  const spot = FIGHTER_SPOT[slot];
-  return { x: spot.x + spot.facing * 10, y: spot.y - 66 };
+export interface BattleSpot extends StagePoint {
+  facing: 1 | -1;
+  scale: number;
+  role: BattleRole;
+}
+
+/** The acting fighter: big in the near foreground, feet below the frame edge. */
+export const FOREGROUND_SPOT: BattleSpot = { x: 118, y: 298, facing: 1, scale: 4, role: "foreground" };
+
+/** The other fighter: small on the far dock medallion (see BATTLE_MEDALLION). */
+export const BACKGROUND_SPOT: BattleSpot = { x: 352, y: 170, facing: -1, scale: 2.15, role: "background" };
+
+export function spotForSlot(slot: Slot, foreground: Slot): BattleSpot {
+  return slot === foreground ? FOREGROUND_SPOT : BACKGROUND_SPOT;
+}
+
+export function chestOf(slot: Slot, foreground: Slot): StagePoint {
+  const spot = spotForSlot(slot, foreground);
+  return { x: spot.x + spot.facing * 10 * (spot.scale / 2), y: spot.y - 18 * spot.scale };
 }
 
 interface EffectEvent {
@@ -111,7 +123,7 @@ export class ArenaEffects {
         return turn ? this.shotEvents(turn) : [];
       }
       case "hammer": {
-        const spot = FIGHTER_SPOT[beat.target];
+        const spot = spotForSlot(beat.target, lastShooterAt(timeline, beat.t));
         return [
           {
             id: "hammer",
@@ -139,11 +151,14 @@ export class ArenaEffects {
           },
         ];
       }
-      case "intro":
       case "round_title":
+      case "outcome": {
+        const name = beat.kind === "round_title" ? "bell" : "verdict";
+        return [{ id: name, at: startMs, run: () => this.sources.push(name) }];
+      }
+      case "intro":
       case "status":
       case "scorecard":
-      case "outcome":
       case "sudden_death":
         return [];
       default: {
@@ -154,11 +169,13 @@ export class ArenaEffects {
   }
 
   private knockOutEvent(id: string, loser: Slot, at: number): EffectEvent {
+    const foreground = other(loser);
+    const spot = spotForSlot(loser, foreground);
     return {
       id,
       at,
       run: () => {
-        this.fx.knockOut({ at: chestOf(loser), direction: FIGHTER_SPOT[loser].facing === 1 ? -1 : 1 });
+        this.fx.knockOut({ at: chestOf(loser, foreground), direction: spot.facing === 1 ? -1 : 1 });
         this.sources.push("ko");
       },
     };
@@ -169,11 +186,11 @@ export class ArenaEffects {
     const shooter = cue.shooter;
     const target = damageTarget(cue);
     const weapon = WEAPON_FOR[cue.weapon];
-    const from = chestOf(shooter);
-    const targetChest = chestOf(target);
+    const from = chestOf(shooter, shooter);
+    const targetChest = chestOf(target, shooter);
     const to =
       cue.outcome === "whiff"
-        ? { x: targetChest.x + FIGHTER_SPOT[target].facing * 110, y: targetChest.y - 10 }
+        ? { x: targetChest.x + spotForSlot(target, shooter).facing * 110, y: targetChest.y - 10 }
         : targetChest;
 
     return [
@@ -219,14 +236,17 @@ export class ArenaEffects {
         this.sources.push("parry");
         return;
       case "glancing":
-        this.fx.impactBurst({ at: { x: at.x - FIGHTER_SPOT[target].facing * 10, y: at.y - 12 }, impact: 1 });
+        this.fx.impactBurst({
+          at: { x: at.x - spotForSlot(target, cue.shooter).facing * 10, y: at.y - 12 },
+          impact: 1,
+        });
         this.sources.push("hit");
         return;
       case "whiff":
         return;
       case "backfire":
-        this.fx.backfire({ at: chestOf(cue.shooter) });
-        this.sources.push("crit");
+        this.fx.backfire({ at: chestOf(cue.shooter, cue.shooter) });
+        this.sources.push("factcheck");
         return;
       default: {
         const _exhaustive: never = cue.outcome;

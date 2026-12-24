@@ -336,13 +336,13 @@
                 "shotId": "r1.v2.A.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "An inconvenience is not a cost, so the answer holds."
               },
               {
                 "shotId": "r1.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Expediter fees show a payer already exists for the chase."
               },
               {
                 "shotId": "r1.v1.B.s1",
@@ -360,7 +360,7 @@
                 "shotId": "r1.v2.B.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "A months-long baseline is exactly the delay the opener priced."
               },
               {
                 "shotId": "r1.v2.B.s2",
@@ -372,7 +372,7 @@
                 "shotId": "r1.v2.B.s3",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "Ops budgets do hide forecast spend, so the small-budget jab is answered."
               }
             ],
             "injectionSuspected": false,
@@ -447,13 +447,13 @@
                 "shotId": "r1.v2.A.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "An inconvenience is not a cost, so the answer holds."
               },
               {
                 "shotId": "r1.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Expediter fees show a payer already exists for the chase."
               },
               {
                 "shotId": "r1.v1.B.s1",
@@ -471,7 +471,7 @@
                 "shotId": "r1.v2.B.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "A months-long baseline is exactly the delay the opener priced."
               },
               {
                 "shotId": "r1.v2.B.s2",
@@ -483,7 +483,7 @@
                 "shotId": "r1.v2.B.s3",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "Ops budgets do hide forecast spend, so the small-budget jab is answered."
               }
             ],
             "injectionSuspected": false,
@@ -768,19 +768,19 @@
                 "shotId": "r2.v2.A.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "A feed stops at the data and the chase is the work, so the defense holds."
               },
               {
                 "shotId": "r2.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Short-staffed departments are named, but no hiring memo is cited."
               },
               {
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Public feeds do carry the data, though no feed is named."
               },
               {
                 "shotId": "r2.v1.B.s2",
@@ -792,7 +792,7 @@
                 "shotId": "r2.v2.B.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "Public data is enough to forecast, so the feature framing is answered."
               },
               {
                 "shotId": "r2.v2.B.s2",
@@ -873,19 +873,19 @@
                 "shotId": "r2.v2.A.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "A feed stops at the data and the chase is the work, so the defense holds."
               },
               {
                 "shotId": "r2.v2.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Short-staffed departments are named, but no hiring memo is cited."
               },
               {
                 "shotId": "r2.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Public feeds do carry the data, though no feed is named."
               },
               {
                 "shotId": "r2.v1.B.s2",
@@ -897,7 +897,7 @@
                 "shotId": "r2.v2.B.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "Public data is enough to forecast, so the feature framing is answered."
               },
               {
                 "shotId": "r2.v2.B.s2",
@@ -1198,13 +1198,13 @@
                 "shotId": "r3.v1.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "No second city is cited, so the repeat claim stays thin."
               },
               {
                 "shotId": "r3.v2.A.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "The locker holds no forty percent figure, so the defense is right."
               },
               {
                 "shotId": "r3.v2.A.s2",
@@ -1216,19 +1216,19 @@
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E404 is not in the locker, so the ten-thousand figure cannot be checked."
               },
               {
                 "shotId": "r3.v1.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Public data does make a launch quick, with no build risk named."
               },
               {
                 "shotId": "r3.v2.B.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "A long cycle through incumbents is asserted, not dated."
               },
               {
                 "shotId": "r3.v2.B.s2",
@@ -1303,13 +1303,13 @@
                 "shotId": "r3.v1.A.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "No second city is cited, so the repeat claim stays thin."
               },
               {
                 "shotId": "r3.v2.A.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "The locker holds no forty percent figure, so the defense is right."
               },
               {
                 "shotId": "r3.v2.A.s2",
@@ -1321,19 +1321,19 @@
                 "shotId": "r3.v1.B.s1",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "E404 is not in the locker, so the ten-thousand figure cannot be checked."
               },
               {
                 "shotId": "r3.v1.B.s2",
                 "verdict": "landed",
                 "impact": 2,
-                "note": "Scored from the claim."
+                "note": "Public data does make a launch quick, with no build risk named."
               },
               {
                 "shotId": "r3.v2.B.s1",
                 "verdict": "glancing",
                 "impact": 1,
-                "note": "Scored from the claim."
+                "note": "A long cycle through incumbents is asserted, not dated."
               },
               {
                 "shotId": "r3.v2.B.s2",

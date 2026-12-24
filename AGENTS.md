@@ -4,7 +4,7 @@ Guidance for coding agents working in this repo.
 
 ## What this is
 
-SF Fight Club: a tournament where startup ideas fight through identical Mistral-powered agents. Read [README.md](README.md) first, then the docs in number order.
+SF Fight Club: a tournament where startup ideas fight through identical OpenCode Go agents (`deepseek-v4.1-flash` for fighters & judges, `muse-spark-1.3-contributor` for utility). Read [README.md](README.md) first, then the docs in number order.
 
 ## Sources of truth
 
@@ -36,9 +36,9 @@ Don't break these without the user's explicit approval. Tests should enforce the
 
 ## Build order suggestion
 
-1. `packages/schemas` from `contracts.ts`, with zod and generated JSON schemas for Mistral structured outputs.
+1. `packages/schemas` from `contracts.ts`, with zod and generated strict JSON schemas for structured outputs.
 2. `packages/engine` with unit and property tests: seeding, byes, resolve round, resolve match, HP scaling, damage distribution, tiebreak cascade, director.
 3. A fake orchestrator that replays canned LLM outputs, so the UI can be built without API calls.
 4. Arena renderer driven by the broadcast script. [prototype/arena.html](prototype/arena.html) shows the target look and the cue format in action.
-5. Real orchestrator against Mistral, then the eval harness.
+5. Real orchestrator against OpenCode Go, then the eval harness.
 6. Betting, then host console and Arena Mode.

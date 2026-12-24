@@ -120,4 +120,4 @@ These are the calls I'd like a human to make. My default is listed first.
 2. **Seeding.** Default seeded by weigh-in score (classic 1 vs 8). Alternative is a random draw for more chaos.
 3. **Show weigh-in stats before fights?** Default show stats as coarse tiers (S, A, B, C) on the fighter card and hide the exact total until elimination. Full numbers make betting too predictable.
 4. **Who can submit.** Default host-curated for the hackathon, open in v1.
-5. **Mistral branding.** Default is no Mistral logo or wordmark. We borrow the palette and pixel style and add a "Built at the Mistral AI hackathon" text badge. Ask the organizers before using the logo.
+5. **Show branding.** Standalone SF Fight Club broadcast presentation with original show credits and play-money disclaimer (no third-party hackathon badges).

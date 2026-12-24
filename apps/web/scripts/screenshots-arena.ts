@@ -87,7 +87,7 @@ async function shoot(page: Page, shot: Shot): Promise<void> {
   await page.locator(".arena-stage canvas").waitFor();
   if (shot.scrollToArena) {
     await page.evaluate(() => {
-      const hud = document.querySelector(".arena-hud");
+      const hud = document.querySelector(".arena-stage");
       const bar = document.querySelector(".sfc-topbar");
       if (!hud) return;
       const offset = bar ? bar.getBoundingClientRect().height + 6 : 6;

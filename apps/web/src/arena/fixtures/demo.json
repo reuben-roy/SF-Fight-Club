@@ -116,6 +116,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Permits stall builds",
+            "claim": "Delays run for months for a named contractor.",
+            "judgeNote": "The backlog is dated and specific.",
             "evidence": [
               {
                 "id": "E1",
@@ -162,6 +164,8 @@
             "impact": 2,
             "outcome": "parried",
             "headline": "Fog empties patios",
+            "claim": "The marine layer clears the sidewalks.",
+            "judgeNote": "The sidewalk clears, but covers already exist.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r1.v2.A.s1",
@@ -171,7 +175,9 @@
                 "element": "market",
                 "criterion": "problem",
                 "type": "defense"
-              }
+              },
+              "claim": "The marine layer is an inconvenience.",
+              "judgeNote": "An inconvenience is not a cost, so the answer holds."
             },
             "damage": 0,
             "hpAfter": {
@@ -213,6 +219,8 @@
             "impact": 2,
             "outcome": "parried",
             "headline": "Weather budgets are small",
+            "claim": "Outdoor venues spend little on forecasts.",
+            "judgeNote": "Forecasts can be bought per venue.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r1.v2.B.s3",
@@ -222,7 +230,9 @@
                 "element": "market",
                 "criterion": "market",
                 "type": "defense"
-              }
+              },
+              "claim": "Outdoor venues bury forecasts inside operations, not a line item.",
+              "judgeNote": "Ops budgets do hide forecast spend, so the small-budget jab is answered."
             },
             "damage": 0,
             "hpAfter": {
@@ -264,6 +274,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Permit volume is local",
+            "claim": "One city is a narrow beachhead.",
+            "judgeNote": "One city still needs a permit desk.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -305,6 +317,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Contractors already pay",
+            "claim": "Expediters charge for the same chase.",
+            "judgeNote": "Expediter fees show a payer already exists for the chase.",
             "evidence": [],
             "damage": 12,
             "hpAfter": {
@@ -346,6 +360,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Software budget is thin",
+            "claim": "Contractors will not add another subscription.",
+            "judgeNote": "The budget objection is real but small.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -460,6 +476,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Filing plus chasing",
+            "claim": "The product does the follow-up, not just the form.",
+            "judgeNote": "Chasing is real, but not yet a wedge.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -501,6 +519,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Forecasts are a feature",
+            "claim": "Weather data is available from public feeds.",
+            "judgeNote": "Public feeds do carry the data, though no feed is named.",
             "evidence": [],
             "damage": 7,
             "hpAfter": {
@@ -542,6 +562,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Workflow lock-in",
+            "claim": "A contractor's permit history is hard to export.",
+            "judgeNote": "Permit history exports more easily than claimed.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -583,6 +605,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Sensors got cheap",
+            "claim": "Neighborhood stations are finally affordable.",
+            "judgeNote": "Cheap sensors help, but commitments stay short.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -624,6 +648,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Staffing shortage",
+            "claim": "Departments are short, so software has a window.",
+            "judgeNote": "Short-staffed departments are named, but no hiring memo is cited.",
             "evidence": [],
             "damage": 3,
             "hpAfter": {
@@ -665,6 +691,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Station network",
+            "claim": "Owned sensors are a physical moat.",
+            "judgeNote": "A station network is a thin moat.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -760,6 +788,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Start with expediters",
+            "claim": "Sell to the shops that already charge for permits.",
+            "judgeNote": "The expediter channel is named and already paying.",
             "evidence": [
               {
                 "id": "E1",
@@ -806,6 +836,8 @@
             "impact": 2,
             "outcome": "backfire",
             "headline": "Forty percent lose ten thousand",
+            "claim": "Mission restaurants lose ten thousand a year to weather.",
+            "judgeNote": "E404 is not in the locker, so the ten-thousand figure cannot be checked.",
             "evidence": [
               {
                 "id": "E404",
@@ -868,6 +900,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Every city with a desk",
+            "claim": "The backlog is not unique to San Francisco.",
+            "judgeNote": "No second city is cited, so the repeat claim stays thin.",
             "evidence": [],
             "damage": 20,
             "hpAfter": {
@@ -917,6 +951,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Ships this season",
+            "claim": "A forecast can launch on public data.",
+            "judgeNote": "Public data does make a launch quick, with no build risk named.",
             "evidence": [],
             "damage": 16,
             "hpAfter": {
@@ -966,6 +1002,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Hardware is slow",
+            "claim": "A sensor network takes years to install.",
+            "judgeNote": "Public data shortens the install.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1007,6 +1045,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Every outdoor block",
+            "claim": "Patios exist in every coastal city.",
+            "judgeNote": "Coastal patios are a narrow slice.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1204,6 +1244,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Walkout tabs bleed bars dry",
+            "claim": "Bars lose full tabs nightly and burn staff hours closing them out.",
+            "judgeNote": "E3 puts a nightly tab loss next to the staff hours it costs.",
             "evidence": [
               {
                 "id": "E3",
@@ -1256,6 +1298,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Cold fries kill repeat orders",
+            "claim": "Late food is the complaint shops hear every single night.",
+            "judgeNote": "Real pain, smaller stakes.",
             "evidence": [
               {
                 "id": "E4",
@@ -1270,7 +1314,9 @@
                 "element": "market",
                 "criterion": "problem",
                 "type": "defense"
-              }
+              },
+              "claim": "A lukewarm order stings; an unpaid hundred-dollar tab kills.",
+              "judgeNote": "TabClear swats the sympathy play aside."
             },
             "damage": 0,
             "hpAfter": {
@@ -1318,6 +1364,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Dispatch fights over one zip code",
+            "claim": "Three apps already split the same few commercial strips.",
+            "judgeNote": "Three apps on one strip is a real ceiling, though the count is unsourced.",
             "evidence": [],
             "damage": 10,
             "hpAfter": {
@@ -1373,6 +1421,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "One street is not a market",
+            "claim": "A handful of bars cannot carry a venture outcome.",
+            "judgeNote": "No bottom-up math offered.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1420,6 +1470,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Tabs walk out nightly",
+            "claim": "Unsettled tabs leave with the crowd.",
+            "judgeNote": "Restates the opener.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1467,6 +1519,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Tabs already have rails",
+            "claim": "Card networks settle every bar tab.",
+            "judgeNote": "Rails exist; the pitch is the product.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1514,6 +1568,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Bars already pay processors",
+            "claim": "The register statement proves the budget TabClear redirects.",
+            "judgeNote": "E15 shows the processor line already exists, so the budget is proven.",
             "evidence": [
               {
                 "id": "E15",
@@ -1560,6 +1616,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Bartenders will not push apps",
+            "claim": "Staff ignore anything that slows a rush.",
+            "judgeNote": "Plausible friction, no evidence.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1663,6 +1721,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "One tap beats the card stack",
+            "claim": "Splitting a group tab takes seconds, not a register queue.",
+            "judgeNote": "Better, but both sides improve on today.",
             "evidence": [
               {
                 "id": "E16",
@@ -1677,7 +1737,9 @@
                 "element": "moat",
                 "criterion": "differentiation",
                 "type": "defense"
-              }
+              },
+              "claim": "Nobody else routes around oven times and hills.",
+              "judgeNote": "PaperRoute blocks the multi-app jab."
             },
             "damage": 0,
             "hpAfter": {
@@ -1725,6 +1787,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "E-bike subsidies just landed",
+            "claim": "Fleet costs dropped this year, and shops already batch informally.",
+            "judgeNote": "E17 dates the subsidy drop and shows shops already batching.",
             "evidence": [
               {
                 "id": "E17",
@@ -1777,6 +1841,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Ledger history locks venues in",
+            "claim": "Years of tab data make switching registers painful.",
+            "judgeNote": "Plausible lock-in, thinly sourced.",
             "evidence": [
               {
                 "id": "E16",
@@ -1829,6 +1895,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Tabs are a processor feature",
+            "claim": "Registers will add settlement before startups scale.",
+            "judgeNote": "Assertion without a source.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1876,6 +1944,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Subsidy lines favor incumbents",
+            "claim": "Rebate paperwork rewards fleets already operating.",
+            "judgeNote": "True, but helps both sides.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1923,6 +1993,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Switching takes an afternoon",
+            "claim": "Export tools move ledger history in hours.",
+            "judgeNote": "No venue confirmed the export.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -1970,6 +2042,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Riders already multi-app",
+            "claim": "Batching loses when every courier runs three apps.",
+            "judgeNote": "True of the market, not of this product.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -2011,6 +2085,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Ledger data is portable",
+            "claim": "Export laws let venues take history anywhere.",
+            "judgeNote": "No evidence for the lock-in break.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -2119,6 +2195,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Launch with twenty register partners",
+            "claim": "The pilot bars already settle tabs through the product.",
+            "judgeNote": "E16 names twenty bars already settling, which is a channel and not a hope.",
             "evidence": [
               {
                 "id": "E16",
@@ -2179,6 +2257,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Phones and bikes ship today",
+            "claim": "No permits, no hardware build, just an app and a fleet deal.",
+            "judgeNote": "E18 shows the fleet already rolling, so nothing exotic has to be built.",
             "evidence": [
               {
                 "id": "E18",
@@ -2231,6 +2311,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Bikes break, batteries die",
+            "claim": "Hardware fleets miss SLAs every winter.",
+            "judgeNote": "Real risk, thinly argued.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r3.v2.B.s1",
@@ -2240,7 +2322,9 @@
                 "element": "execution",
                 "criterion": "feasibility",
                 "type": "defense"
-              }
+              },
+              "claim": "Register outages kill Friday nights just as fast.",
+              "judgeNote": "PaperRoute answers the hardware scare."
             },
             "damage": 0,
             "hpAfter": {
@@ -2288,6 +2372,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Registers gate every bar",
+            "claim": "Two vendors own the counter and ignore startups.",
+            "judgeNote": "A real gate, asserted not shown.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r3.v2.A.s1",
@@ -2297,7 +2383,9 @@
                 "element": "execution",
                 "criterion": "gtm",
                 "type": "defense"
-              }
+              },
+              "claim": "Twenty bars mean nothing without couriers on corners.",
+              "judgeNote": "PaperRoute checks the launch hype."
             },
             "damage": 0,
             "hpAfter": {
@@ -2345,6 +2433,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Groups split every bill",
+            "claim": "Shared tabs multiply the counter.",
+            "judgeNote": "True of groups, thinly tied.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -2392,6 +2482,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Counters belong to incumbents",
+            "claim": "Register vendors will ship settlement themselves.",
+            "judgeNote": "Assertion without a source.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -2439,6 +2531,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Every checkout counter needs this",
+            "claim": "Tabs, tables, and group bills exist in every city.",
+            "judgeNote": "Credible expansion, lightly sourced.",
             "evidence": [
               {
                 "id": "E15",
@@ -2485,6 +2579,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Settlement caps at nightlife",
+            "claim": "There is no second act past bars.",
+            "judgeNote": "Ignores the counter expansion.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -2683,6 +2779,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Urgent lesions wait months unseen",
+            "claim": "Waitlists pass two months while urgent cases sit in queue.",
+            "judgeNote": "E5 puts a two-month wait on urgent cases, which is harm and not annoyance.",
             "evidence": [
               {
                 "id": "E5",
@@ -2735,6 +2833,8 @@
             "impact": 0,
             "outcome": "parried",
             "headline": "Threads never reach decisions",
+            "claim": "Neighbors stall for days in text.",
+            "judgeNote": "Annoyance, not a cost.",
             "evidence": [
               {
                 "id": "E6",
@@ -2749,7 +2849,9 @@
                 "element": "market",
                 "criterion": "problem",
                 "type": "defense"
-              }
+              },
+              "claim": "A mute button never escalated a single lesion.",
+              "judgeNote": "Dermalens swats the thread talk aside."
             },
             "damage": 0,
             "hpAfter": {
@@ -2797,6 +2899,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Voice rooms monetize like a hobby",
+            "claim": "Freemium moderation tools have no payer with budget.",
+            "judgeNote": "No payer with budget is named, so the room market stays a hobby claim.",
             "evidence": [],
             "damage": 13,
             "hpAfter": {
@@ -2852,6 +2956,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Skin AI is a crowded shelf",
+            "claim": "Every camera app claims triage now.",
+            "judgeNote": "No competitor named.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -2899,6 +3005,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Triage bills per screen",
+            "claim": "Urgency ranking fits existing billing codes.",
+            "judgeNote": "Billing fit asserted, not shown.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -2946,6 +3054,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Clinics buy no software",
+            "claim": "Waiting rooms run on paper and habit.",
+            "judgeNote": "No buyer interviewed.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -2993,6 +3103,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Clinics already pay per screen",
+            "claim": "The pilot priced per-screen above included volume.",
+            "judgeNote": "E19 shows per-screen pricing already cleared in the pilot.",
             "evidence": [
               {
                 "id": "E19",
@@ -3039,6 +3151,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Clinics will not pay startups",
+            "claim": "Procurement takes years.",
+            "judgeNote": "Contradicted by the pilot.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -3142,6 +3256,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Triage ranks, chat only scrolls",
+            "claim": "Urgency ranking is the product, not a feature.",
+            "judgeNote": "E19 backs urgency ranking as the product rather than a chat add-on.",
             "evidence": [
               {
                 "id": "E19",
@@ -3194,6 +3310,8 @@
             "impact": 0,
             "outcome": "parried",
             "headline": "Voice notes already won",
+            "claim": "Neighbors default to voice.",
+            "judgeNote": "A habit, not a window.",
             "evidence": [
               {
                 "id": "E22",
@@ -3208,7 +3326,9 @@
                 "element": "moat",
                 "criterion": "differentiation",
                 "type": "defense"
-              }
+              },
+              "claim": "Notes pile up without urgency or ownership.",
+              "judgeNote": "Dermalens mutes the voice-note defense."
             },
             "damage": 0,
             "hpAfter": {
@@ -3256,6 +3376,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Clinic data compounds",
+            "claim": "Every screened photo sharpens the next rank.",
+            "judgeNote": "Compounding is plausible, but no screened-photo count backs it.",
             "evidence": [],
             "damage": 3,
             "hpAfter": {
@@ -3311,6 +3433,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Triage is a phone feature",
+            "claim": "Apple will ship this in an update.",
+            "judgeNote": "Platform claim with no evidence.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -3358,6 +3482,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Rank data compounds",
+            "claim": "Each resolved case sharpens the next rank.",
+            "judgeNote": "Compounding asserted, not measured.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -3405,6 +3531,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Sorting is not triage",
+            "claim": "A ranked list is not a clinical decision.",
+            "judgeNote": "Concedes the ranking works.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -3452,6 +3580,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Cameras crossed the bar",
+            "claim": "Phone detail now meets screening standards.",
+            "judgeNote": "E20 dates the camera threshold that makes screening possible now.",
             "evidence": [
               {
                 "id": "E20",
@@ -3498,6 +3628,8 @@
             "impact": 0,
             "outcome": "glancing",
             "headline": "Evenings belong to voice",
+            "claim": "The pilot drew steady regulars.",
+            "judgeNote": "Small base, honestly reported.",
             "evidence": [
               {
                 "id": "E21",
@@ -3606,6 +3738,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Three clinics already screen",
+            "claim": "The pilot cut review time per referral in half.",
+            "judgeNote": "E19 names three clinics and a halved review time per referral.",
             "evidence": [
               {
                 "id": "E19",
@@ -3666,6 +3800,8 @@
             "impact": 0,
             "outcome": "parried",
             "headline": "Rooms ship in a weekend",
+            "claim": "Voice plus polls is off-the-shelf.",
+            "judgeNote": "Easy to build, easy to copy.",
             "evidence": [
               {
                 "id": "E21",
@@ -3680,7 +3816,9 @@
                 "element": "execution",
                 "criterion": "gtm",
                 "type": "defense"
-              }
+              },
+              "claim": "A steady crowd of thirty is not a channel.",
+              "judgeNote": "Dermalens dismisses the regulars claim."
             },
             "damage": 0,
             "hpAfter": {
@@ -3728,6 +3866,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Rooms cap at neighborhoods",
+            "claim": "No payer, no expansion, no acquirer.",
+            "judgeNote": "With no payer named, the room story stops at the neighborhood.",
             "evidence": [],
             "damage": 6,
             "hpAfter": {
@@ -3783,6 +3923,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Clinics buy nothing fast",
+            "claim": "Pilots die in procurement.",
+            "judgeNote": "The pilot already cleared it.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -3830,6 +3972,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Pilot cleared the board",
+            "claim": "Ethics review passed on first submission.",
+            "judgeNote": "One board, not every board.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -3877,6 +4021,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Regulators slow everything",
+            "claim": "Clinical claims invite a long review.",
+            "judgeNote": "Fear without a filing.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -3924,6 +4070,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Every clinic has a queue",
+            "claim": "Queues exist in every city with dermatology deserts.",
+            "judgeNote": "E5 shows the queue repeats, though the desert map stays thin.",
             "evidence": [
               {
                 "id": "E5",
@@ -3970,6 +4118,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Triage caps at skin",
+            "claim": "One body part is not a platform.",
+            "judgeNote": "Ignores the referral path.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -4193,6 +4343,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Red builds teach teams apathy",
+            "claim": "Most developers admit merging past red they assumed were flakes.",
+            "judgeNote": "Real pain, softer than lawsuits.",
             "evidence": [
               {
                 "id": "E23",
@@ -4245,6 +4397,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Missing ramps bring lawsuits",
+            "claim": "Settlements price each missing audit far above a survey.",
+            "judgeNote": "E26 prices settlements far above a survey, which makes the pain expensive.",
             "evidence": [
               {
                 "id": "E26",
@@ -4297,6 +4451,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Curb budgets need councils",
+            "claim": "One election can freeze every survey contract.",
+            "judgeNote": "True of budgets, thinly tied.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r1.v2.B.s1",
@@ -4306,7 +4462,9 @@
                 "element": "market",
                 "criterion": "market",
                 "type": "defense"
-              }
+              },
+              "claim": "No platform photographs a curb.",
+              "judgeNote": "CurbBot blocks the shelfware jab."
             },
             "damage": 0,
             "hpAfter": {
@@ -4354,6 +4512,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "CI tools crowd the shelf",
+            "claim": "Flake detection ships inside every platform now.",
+            "judgeNote": "Crowded shelf, sourced.",
             "evidence": [
               {
                 "id": "E25",
@@ -4414,6 +4574,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Retries burn real money",
+            "claim": "Failed runs bill by the minute.",
+            "judgeNote": "Plausible, unmeasured.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -4461,6 +4623,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Decrees name dollar amounts",
+            "claim": "Noncompliance fines scale per missing ramp.",
+            "judgeNote": "Fines exist; amounts vary.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -4508,6 +4672,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "CI minutes already burn cash",
+            "claim": "Retries eat a visible slice of CI spend today.",
+            "judgeNote": "E7 shows retry minutes already billed, so the spend is visible.",
             "evidence": [
               {
                 "id": "E7",
@@ -4562,6 +4728,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Seats do not save minutes",
+            "claim": "Per-seat pricing ignores the actual savings.",
+            "judgeNote": "Fair pricing question.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -4657,6 +4825,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Quarantine is the product",
+            "claim": "Isolation plus repro data beats another dashboard.",
+            "judgeNote": "Better, not ten times.",
             "evidence": [
               {
                 "id": "E24",
@@ -4709,6 +4879,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Robot survey is ten times",
+            "claim": "A route grades in hours what crews take weeks to walk.",
+            "judgeNote": "Sourced speed gap.",
             "evidence": [
               {
                 "id": "E25",
@@ -4761,6 +4933,8 @@
             "impact": 2,
             "outcome": "parried",
             "headline": "Robots rust, software compounds",
+            "claim": "Every quarantine rule improves every customer.",
+            "judgeNote": "Software compounding is argued, but no rule reuse is shown.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r2.v2.B.s1",
@@ -4770,7 +4944,9 @@
                 "element": "moat",
                 "criterion": "moat",
                 "type": "defense"
-              }
+              },
+              "claim": "Quarantine playbooks leak with every job hop.",
+              "judgeNote": "CurbBot answers the compounding claim."
             },
             "damage": 0,
             "hpAfter": {
@@ -4818,6 +4994,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Decree deadlines are binding",
+            "claim": "Courts set dates; cities must inventory now.",
+            "judgeNote": "E8 dates the inventory deadline, which is a window and not a trend.",
             "evidence": [
               {
                 "id": "E8",
@@ -4878,6 +5056,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Flakes block every release",
+            "claim": "Red builds gate Friday deploys.",
+            "judgeNote": "True of cadence, not of buying.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -4925,6 +5105,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Mile maps compound",
+            "claim": "Each surveyed block sharpens the next estimate.",
+            "judgeNote": "Compounding asserted, not measured.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -4972,6 +5154,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Quarantine rules travel",
+            "claim": "One team's flake pattern saves the next team.",
+            "judgeNote": "E24 shows one team's flake pattern repeating in the next team.",
             "evidence": [
               {
                 "id": "E24",
@@ -5026,6 +5210,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "CI waste is eternal",
+            "claim": "Flakes pained teams a decade ago too.",
+            "judgeNote": "Weakens the why-now.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -5121,6 +5307,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Land in the CI config",
+            "claim": "One config line quarantines the whole suite.",
+            "judgeNote": "Neat entry, crowded channel.",
             "evidence": [
               {
                 "id": "E7",
@@ -5173,6 +5361,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Sell the mile, keep the monitor",
+            "claim": "Survey contracts convert to annual monitoring.",
+            "judgeNote": "E26 shows survey contracts converting into recurring monitoring.",
             "evidence": [
               {
                 "id": "E26",
@@ -5233,6 +5423,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Sidewalks fight robots",
+            "claim": "Rain, vandals, and permits stall every route.",
+            "judgeNote": "Real friction, asserted.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r3.v2.B.s1",
@@ -5242,7 +5434,9 @@
                 "element": "execution",
                 "criterion": "feasibility",
                 "type": "defense"
-              }
+              },
+              "claim": "The robot photographs real blocks today.",
+              "judgeNote": "CurbBot proves the routes run."
             },
             "damage": 0,
             "hpAfter": {
@@ -5290,6 +5484,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Quarantine needs no science",
+            "claim": "Detection is statistics, not research.",
+            "judgeNote": "Concedes buildability.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -5337,6 +5533,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Monorepos multiply flakes",
+            "claim": "One repo can bleed a thousand suites.",
+            "judgeNote": "Scales the pain, not the budget.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -5384,6 +5582,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Counties copy the decree",
+            "claim": "Each ruling cites the last survey.",
+            "judgeNote": "Precedent helps, slowly.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -5431,6 +5631,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Every suite flakes eventually",
+            "claim": "The pattern repeats in every large repo.",
+            "judgeNote": "True, capped by seat math.",
             "evidence": [
               {
                 "id": "E23",
@@ -5477,6 +5679,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Every sidewalk in America",
+            "claim": "Decrees stack city by city into a national map.",
+            "judgeNote": "Expansion with a payer attached.",
             "evidence": [
               {
                 "id": "E26",
@@ -5700,6 +5904,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Permits stall real builds",
+            "claim": "Contractors wait months while crews sit idle.",
+            "judgeNote": "True, but tonight's pain is louder.",
             "evidence": [
               {
                 "id": "E1",
@@ -5752,6 +5958,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Friday night pays tonight",
+            "claim": "Walkouts and slow closes bleed cash every weekend.",
+            "judgeNote": "E3 prices the weekend loss, and it lands tonight.",
             "evidence": [
               {
                 "id": "E3",
@@ -5804,6 +6012,8 @@
             "impact": 0,
             "outcome": "parried",
             "headline": "Bars are one street",
+            "claim": "Nightlife cannot carry a venture outcome.",
+            "judgeNote": "Dismisses a real market.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r1.v2.B.s1",
@@ -5813,7 +6023,9 @@
                 "element": "market",
                 "criterion": "market",
                 "type": "defense"
-              }
+              },
+              "claim": "Every city has bars with the same rush.",
+              "judgeNote": "TabClear's reach answers the one-street jab."
             },
             "damage": 0,
             "hpAfter": {
@@ -5861,6 +6073,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Permits are one city",
+            "claim": "A single desk is a narrow beachhead.",
+            "judgeNote": "Narrow today, sourced.",
             "evidence": [
               {
                 "id": "E15",
@@ -5921,6 +6135,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Stalled crews bill anyway",
+            "claim": "Idle contractors charge for waiting weeks.",
+            "judgeNote": "Waiting has a price.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -5968,6 +6184,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Tabs pay for themselves",
+            "claim": "Tonight's revenue funds the product.",
+            "judgeNote": "Tonight pays; tomorrow is thin.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -6015,6 +6233,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Contractors pay expediters",
+            "claim": "Chase fees prove the budget exists.",
+            "judgeNote": "Budget shown, urgency lost.",
             "evidence": [
               {
                 "id": "E11",
@@ -6061,6 +6281,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Processors proved the cut",
+            "claim": "Bars already surrender a cut of every tab.",
+            "judgeNote": "E15 shows the cut already taken on every tab, so the payer is proven.",
             "evidence": [
               {
                 "id": "E15",
@@ -6169,6 +6391,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "We file, then we chase",
+            "claim": "The product does the follow-up, not just the form.",
+            "judgeNote": "E11 shows the follow-up chase is the product, not the form.",
             "evidence": [
               {
                 "id": "E11",
@@ -6221,6 +6445,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Settlement at the table",
+            "claim": "Nobody splits a group tab in seconds today.",
+            "judgeNote": "Better, not ten times.",
             "evidence": [
               {
                 "id": "E16",
@@ -6235,7 +6461,9 @@
                 "element": "moat",
                 "criterion": "differentiation",
                 "type": "defense"
-              }
+              },
+              "claim": "Registers add tabs before startups scale.",
+              "judgeNote": "PermitPilot blocks the feature framing."
             },
             "damage": 0,
             "hpAfter": {
@@ -6283,6 +6511,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Permit history compounds",
+            "claim": "Every filing trains the next chase.",
+            "judgeNote": "Filing history could compound, but no filing volume is offered.",
             "evidence": [],
             "damage": 13,
             "hpAfter": {
@@ -6338,6 +6568,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Chase playbooks leak",
+            "claim": "Expediters carry the know-how door to door.",
+            "judgeNote": "Asserts away the data moat.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -6385,6 +6617,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Hiring freeze opens desks",
+            "claim": "Unfilled reviewer posts stall every queue.",
+            "judgeNote": "Empty chairs, full inboxes.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -6432,6 +6666,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Nightlife never closes",
+            "claim": "Weekends refill the demand curve.",
+            "judgeNote": "Demand is not a window.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -6479,6 +6715,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Desks are empty now",
+            "claim": "Reviewer shortages open the window this year.",
+            "judgeNote": "E12 dates the reviewer shortage that opens this year's window.",
             "evidence": [
               {
                 "id": "E12",
@@ -6525,6 +6763,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Shortages always existed",
+            "claim": "Desks were slow a decade ago.",
+            "judgeNote": "Ignores the staffing memo.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -6628,6 +6868,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Sell where fees already flow",
+            "claim": "Sell to the shops that already charge for permits.",
+            "judgeNote": "E11 shows expediters already charging for the same chase.",
             "evidence": [
               {
                 "id": "E11",
@@ -6680,6 +6922,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Settlement ships now",
+            "claim": "Tabs settle through live registers today.",
+            "judgeNote": "Shipped, but capped.",
             "evidence": [
               {
                 "id": "E16",
@@ -6732,6 +6976,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Every city has a desk",
+            "claim": "The backlog is not unique to San Francisco.",
+            "judgeNote": "Expansion with receipts.",
             "evidence": [
               {
                 "id": "E12",
@@ -6800,6 +7046,8 @@
             "impact": 0,
             "outcome": "parried",
             "headline": "Desks sell to nobody",
+            "claim": "Governments buy software at glacial pace.",
+            "judgeNote": "Expediters are the buyer.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r3.v2.A.s1",
@@ -6809,7 +7057,9 @@
                 "element": "execution",
                 "criterion": "gtm",
                 "type": "defense"
-              }
+              },
+              "claim": "Two vendors own the counter.",
+              "judgeNote": "PermitPilot answers the glacial-pace jab."
             },
             "damage": 0,
             "hpAfter": {
@@ -6857,6 +7107,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Paperwork needs no hardware",
+            "claim": "Forms and follow-ups ship as software.",
+            "judgeNote": "Software margins, paper cuts.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -6904,6 +7156,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Counters cap the city",
+            "claim": "Settlement ends where nightlife ends.",
+            "judgeNote": "Ignores every other desk.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -6951,6 +7205,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Hardware needs no permits",
+            "claim": "Software files; robots wait on routes.",
+            "judgeNote": "Build path is clearer.",
             "evidence": [],
             "damage": 7,
             "hpAfter": {
@@ -6992,6 +7248,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Permits cap at housing",
+            "claim": "One desk, one city, one ceiling.",
+            "judgeNote": "Ignores every other desk.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -7217,6 +7475,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Lesions wait months unseen",
+            "claim": "Queues pass two months while urgent cases sit.",
+            "judgeNote": "Real harm, capped by triage limits.",
             "evidence": [
               {
                 "id": "E5",
@@ -7269,6 +7529,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Settlements dwarf the survey",
+            "claim": "Settlements dwarf every survey quote.",
+            "judgeNote": "E26 prices settlements above every survey quote.",
             "evidence": [
               {
                 "id": "E26",
@@ -7321,6 +7583,8 @@
             "impact": 0,
             "outcome": "parried",
             "headline": "Surveys need council votes",
+            "claim": "Budgets freeze on election cycles.",
+            "judgeNote": "Decrees bind the budgets.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r1.v2.B.s1",
@@ -7330,7 +7594,9 @@
                 "element": "market",
                 "criterion": "market",
                 "type": "defense"
-              }
+              },
+              "claim": "Each settlement funds the next survey.",
+              "judgeNote": "CurbBot answers the council-vote jab."
             },
             "damage": 0,
             "hpAfter": {
@@ -7378,6 +7644,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Triage caps at dermatology",
+            "claim": "One specialty cannot carry the multiple.",
+            "judgeNote": "Sourced ceiling.",
             "evidence": [
               {
                 "id": "E25",
@@ -7438,6 +7706,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Waitlists ration care",
+            "claim": "Two-month queues turn away the urgent.",
+            "judgeNote": "Harm without a payer.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -7485,6 +7755,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Fines fund the survey",
+            "claim": "Penalty budgets dwarf pilot budgets.",
+            "judgeNote": "Mandates move money.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -7532,6 +7804,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Screens already have prices",
+            "claim": "Per-screen fees cleared the pilot.",
+            "judgeNote": "Priced, but capped.",
             "evidence": [
               {
                 "id": "E19",
@@ -7578,6 +7852,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Pilots are not procurement",
+            "claim": "Three clinics do not make a budget line.",
+            "judgeNote": "Fair, not fatal.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -7681,6 +7957,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Urgency ranking saves visits",
+            "claim": "Ranking beats first-come queues.",
+            "judgeNote": "Better, not ten times.",
             "evidence": [
               {
                 "id": "E19",
@@ -7733,6 +8011,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Grades beat clipboards",
+            "claim": "A scored ramp inventory never existed.",
+            "judgeNote": "E25 shows no scored ramp inventory existed before.",
             "evidence": [
               {
                 "id": "E25",
@@ -7785,6 +8065,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Routes are just driving",
+            "claim": "Any fleet can photograph a curb.",
+            "judgeNote": "Underrates the grading data.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r2.v2.B.s1",
@@ -7794,7 +8076,9 @@
                 "element": "moat",
                 "criterion": "moat",
                 "type": "defense"
-              }
+              },
+              "claim": "Every graded mile trains the next grader.",
+              "judgeNote": "CurbBot defends the grading data."
             },
             "damage": 0,
             "hpAfter": {
@@ -7842,6 +8126,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Deadlines bind this year",
+            "claim": "Inventory dates fall inside this budget cycle.",
+            "judgeNote": "E8 puts the inventory dates inside this budget cycle.",
             "evidence": [
               {
                 "id": "E8",
@@ -7902,6 +8188,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Queues grow every winter",
+            "claim": "Respiratory season swells the backlog.",
+            "judgeNote": "Seasonal, not structural.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -7949,6 +8237,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Depot data compounds",
+            "claim": "Every route refines the next bid.",
+            "judgeNote": "Compounding asserted again.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -7996,6 +8286,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Decrees have no window",
+            "claim": "Courts renew pressure forever.",
+            "judgeNote": "Deadlines are the window.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -8037,6 +8329,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Models copy triage fast",
+            "claim": "Screening papers publish yearly.",
+            "judgeNote": "Papers are not products.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -8140,6 +8434,8 @@
             "impact": 2,
             "outcome": "backfire",
             "headline": "Ninety percent skip screening",
+            "claim": "A national backlog waits past the pilot.",
+            "judgeNote": "No locker item supports ninety percent, so the backlog number fails the check.",
             "evidence": [
               {
                 "id": "E9",
@@ -8154,7 +8450,9 @@
                 "element": "execution",
                 "criterion": "scale",
                 "type": "defense"
-              }
+              },
+              "claim": "No locker item counts the unscreened.",
+              "judgeNote": "CurbBot calls out the unsourced backlog."
             },
             "damage": 14,
             "hpAfter": {
@@ -8210,6 +8508,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Surveys become monitoring",
+            "claim": "Each mile converts to an annual subscription.",
+            "judgeNote": "E26 shows each surveyed mile converting to an annual subscription.",
             "evidence": [
               {
                 "id": "E26",
@@ -8270,6 +8570,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Miles need mayors",
+            "claim": "Robots wait on procurement calendars.",
+            "judgeNote": "Slow, but funded.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -8317,6 +8619,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Skin caps at one organ",
+            "claim": "No payer funds the whole body.",
+            "judgeNote": "Ceiling with a source.",
             "evidence": [
               {
                 "id": "E8",
@@ -8377,6 +8681,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Phones are the clinic",
+            "claim": "Every pocket holds the screening device.",
+            "judgeNote": "Hardware is ready; workflow is not.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -8424,6 +8730,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Clinics distrust vendors",
+            "claim": "Pilots die in committee review.",
+            "judgeNote": "Fear without a filing.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -8471,6 +8779,8 @@
             "impact": 2,
             "outcome": "hit",
             "headline": "Triage already screens",
+            "claim": "Real clinics grade real photos today.",
+            "judgeNote": "E19 shows real clinics already grading real photos.",
             "evidence": [
               {
                 "id": "E19",
@@ -8525,6 +8835,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Validation takes years",
+            "claim": "Clinical proof slows every rollout.",
+            "judgeNote": "A tax, not a block.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -8748,6 +9060,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Packets stall real builds",
+            "claim": "Crews sit idle while packets crawl.",
+            "judgeNote": "E1 shows crews idling behind a slow packet queue.",
             "evidence": [
               {
                 "id": "E1",
@@ -8800,6 +9114,8 @@
             "impact": 2,
             "outcome": "parried",
             "headline": "Ramps block real people",
+            "claim": "Broken access strands riders daily.",
+            "judgeNote": "Sourced, matched.",
             "evidence": [
               {
                 "id": "E8",
@@ -8814,7 +9130,9 @@
                 "element": "market",
                 "criterion": "problem",
                 "type": "defense"
-              }
+              },
+              "claim": "Lawsuits and layoffs both bleed.",
+              "judgeNote": "PermitPilot absorbs the access pain."
             },
             "damage": 0,
             "hpAfter": {
@@ -8862,6 +9180,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Surveys need councils",
+            "claim": "Budgets move at election speed.",
+            "judgeNote": "True and matched.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -8909,6 +9229,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Permits are one desk",
+            "claim": "A single city starts narrow.",
+            "judgeNote": "Narrow today, sourced.",
             "evidence": [
               {
                 "id": "E26",
@@ -8961,6 +9283,8 @@
             "impact": 1,
             "outcome": "partial",
             "headline": "Chase fees fund the product",
+            "claim": "Expediters already charge for the follow-up.",
+            "judgeNote": "Charged today, priced opaquely.",
             "evidence": [],
             "damage": 5,
             "hpAfter": {
@@ -9008,6 +9332,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Fines price the pain",
+            "claim": "Each missing ramp risks a settlement.",
+            "judgeNote": "Priced by courts, not buyers.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -9055,6 +9381,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Chase fees prove budget",
+            "claim": "Expediters cash the same check.",
+            "judgeNote": "Priced, matched.",
             "evidence": [
               {
                 "id": "E11",
@@ -9109,6 +9437,8 @@
             "impact": 2,
             "outcome": "glancing",
             "headline": "Miles already have prices",
+            "claim": "Survey quotes sit in budgets.",
+            "judgeNote": "Priced, matched.",
             "evidence": [
               {
                 "id": "E25",
@@ -9217,6 +9547,8 @@
             "impact": 2,
             "outcome": "glancing",
             "headline": "Chase is the product",
+            "claim": "Follow-up beats another form.",
+            "judgeNote": "Better, matched.",
             "evidence": [
               {
                 "id": "E11",
@@ -9269,6 +9601,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Grades never existed",
+            "claim": "No scored inventory came before.",
+            "judgeNote": "E25 confirms no scored curb inventory came before.",
             "evidence": [
               {
                 "id": "E25",
@@ -9321,6 +9655,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Routes can be walked",
+            "claim": "Crews already grade by hand.",
+            "judgeNote": "True and matched.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r2.v2.B.s1",
@@ -9330,7 +9666,9 @@
                 "element": "moat",
                 "criterion": "moat",
                 "type": "defense"
-              }
+              },
+              "claim": "Each route sharpens the next.",
+              "judgeNote": "CurbBot answers the walking-crews jab."
             },
             "damage": 0,
             "hpAfter": {
@@ -9378,6 +9716,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Playbooks walk away",
+            "claim": "Filing know-how travels with staff.",
+            "judgeNote": "True and matched.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -9425,6 +9765,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Backlogs peak this year",
+            "claim": "Retirement wave empties the desks.",
+            "judgeNote": "Dated, thinly sourced.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -9472,6 +9814,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Decrees renew yearly",
+            "claim": "Each deadline spawns the next audit.",
+            "judgeNote": "Renewed, not new.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -9519,6 +9863,8 @@
             "impact": 2,
             "outcome": "glancing",
             "headline": "Desks empty this year",
+            "claim": "Shortages open the window now.",
+            "judgeNote": "Dated, matched.",
             "evidence": [
               {
                 "id": "E12",
@@ -9565,6 +9911,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Deadlines bind now",
+            "claim": "Inventory dates hit this cycle.",
+            "judgeNote": "Dated, matched.",
             "evidence": [
               {
                 "id": "E8",
@@ -9686,6 +10034,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Expediters sell it first",
+            "claim": "The channel already charges today.",
+            "judgeNote": "E11 shows the channel already charging for this work today.",
             "evidence": [
               {
                 "id": "E11",
@@ -9738,6 +10088,8 @@
             "impact": 3,
             "outcome": "crit",
             "headline": "Routes roll today",
+            "claim": "The robot photographs real blocks.",
+            "judgeNote": "E25 shows the robot already photographing real blocks.",
             "evidence": [
               {
                 "id": "E25",
@@ -9790,6 +10142,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Maps cap at sidewalks",
+            "claim": "Concrete ends somewhere.",
+            "judgeNote": "True and matched.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -9837,6 +10191,8 @@
             "impact": 1,
             "outcome": "parried",
             "headline": "Desks buy slowly",
+            "claim": "Governments deliberate for years.",
+            "judgeNote": "True and matched.",
             "evidence": [],
             "parry": {
               "defenseShotId": "r3.v2.A.s1",
@@ -9846,7 +10202,9 @@
                 "element": "execution",
                 "criterion": "gtm",
                 "type": "defense"
-              }
+              },
+              "claim": "Renewals ride procurement too.",
+              "judgeNote": "PermitPilot checks the slow-desk jab."
             },
             "damage": 0,
             "hpAfter": {
@@ -9894,6 +10252,8 @@
             "impact": 0,
             "outcome": "whiff",
             "headline": "Forms ship as software",
+            "claim": "No hardware stands between filing and done.",
+            "judgeNote": "Software, except the waiting.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -9941,6 +10301,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Maps sell twice over",
+            "claim": "Survey once, monitor forever.",
+            "judgeNote": "Renewal priced, delivery assumed.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {
@@ -9988,6 +10350,8 @@
             "impact": 2,
             "outcome": "partial",
             "headline": "Desks fill every city",
+            "claim": "Housing backlogs repeat nationwide.",
+            "judgeNote": "Broad, matched.",
             "evidence": [
               {
                 "id": "E12",
@@ -10042,6 +10406,8 @@
             "impact": 1,
             "outcome": "glancing",
             "headline": "Desks cap at housing",
+            "claim": "One department, one ceiling.",
+            "judgeNote": "True and matched.",
             "evidence": [],
             "damage": 0,
             "hpAfter": {

@@ -20,6 +20,7 @@
   "dependencies": {
     "@sf-fight-club/engine": "workspace:*",
     "@sf-fight-club/schemas": "workspace:*",
+    "@sf-fight-club/video": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.6",

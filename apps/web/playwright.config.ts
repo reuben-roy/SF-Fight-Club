@@ -12,7 +12,8 @@ export default defineConfig({
   webServer: {
     command: "pnpm dev --host 127.0.0.1 --port 5199",
     url: "http://127.0.0.1:5199/",
-    reuseExistingServer: true,
+    reuseExistingServer: false,
+    env: { SF_OFFLINE: "1" },
     timeout: 120_000,
   },
   projects: [
