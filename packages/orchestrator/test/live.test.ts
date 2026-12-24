@@ -271,7 +271,6 @@ describe("live OpenCode Go structured-output match runner", () => {
     expect(liveRun.calls.length).toBe(recorded.length);
     expect(recorded.length).toBeGreaterThan(15);
 
-    // Every HTTP request routed properly: deepseek-v4.1-flash -> /chat/completions, muse-ember-1.1 -> /responses.
     for (const httpCall of recorded) {
       expect(httpCall.headers.Authorization).toBe("Bearer oc-test-key");
       expect(httpCall.headers["x-opencode-session"]).toMatch(new RegExp(`^sfc-match:${baseInput.matchId}:`));

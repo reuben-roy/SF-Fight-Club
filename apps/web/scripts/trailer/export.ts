@@ -29,8 +29,7 @@ function ffmpeg(...args: string[]) {
   if (result.status !== 0) throw new Error("Media processing stopped.");
 }
 
-// The music and performances are the original Sound takes. Leave the voice
-// channel open through the line endings and bring up the music for the sting.
+// Original music and voice performances produced with Sound.
 const sources = cues.flatMap(([clip]) => ["-i",resolve(publicDir,clip+".mp3")]);
 const voiceMix = cues.map(([,start],i) =>
   "["+(i+1)+":a]aresample=48000,volume="+(i === 0 ? "1.25" : "1.16")+",adelay="+Math.round(start*1000)+":all=1[v"+i+"]");

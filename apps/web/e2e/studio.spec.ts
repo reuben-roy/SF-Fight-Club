@@ -26,6 +26,11 @@ async function playDebate(page: Page) {
 }
 
 test("a silent preview plays each film at its advertised length without starting a show", async ({page}) => {
+  const external = new Set<string>();
+  page.context().on("request", (request) => {
+    const url = new URL(request.url());
+    if (/^https?:$/.test(url.protocol) && url.hostname !== "127.0.0.1") external.add(url.hostname);
+  });
   await page.goto("/studio");
   await button(page,"Silent").click();
   const [screen] = await Promise.all([page.waitForEvent("popup"),button(page,/Audience screen/).click()]);
@@ -51,6 +56,7 @@ test("a silent preview plays each film at its advertised length without starting
     await expect(board(page)).toHaveCount(0);
   }
   await screen.close();
+  expect([...external]).toEqual([]);
 });
 
 test("the matchup download contains the same artwork before and after guests are added", async ({page}) => {

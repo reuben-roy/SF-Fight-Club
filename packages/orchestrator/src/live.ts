@@ -1408,7 +1408,6 @@ function judgeEvidence(ctx: LiveCtx, fighter1: Slot): JudgeRequest["evidence"] {
       side: side === "self" ? "fighter_1" : "fighter_2",
     });
   }
-  // The evidence order must change with the displayed briefs in the BA pass.
   return items.sort((a,b) => a.side === b.side ? 0 : a.side === "fighter_1" ? -1 : 1);
 }
 

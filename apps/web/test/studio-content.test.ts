@@ -8,6 +8,7 @@ import { checkFor, beatOf, scenes } from "../src/studio/format.js";
 import { pictureOf } from "../src/studio/Board.js";
 import { keepResult, move, participation, recap, start, type Take } from "../src/studio/session.js";
 import { completedState } from "./tournament-fixture.js";
+import { captions, cues } from "../src/studio/trailer.js";
 
 const feature = features[0]!;
 const info: Prompt = { title: feature.title, fighters: feature.names, briefs: feature.briefs, host: "Rae", guests: ["Kai"] };
@@ -20,6 +21,20 @@ const take: Take = {
 };
 
 describe("Fight Night recordings", () => {
+  it("keeps the trailer captions timed, spoiler-free and aligned with each spoken line", () => {
+    const beats = scenes.slice(0,scenes.indexOf("verdict")).map((s) => beatOf(feature,s));
+    for (const [clip,,lines] of cues) {
+      const words = lines.map(([, ,text]) => text).join(" ");
+      expect(beats.find((b) => b.audio === clip)?.line).toBe(words);
+    }
+    let previous = 0;
+    for (const { start,end } of captions) {
+      expect(start).toBeGreaterThanOrEqual(previous);
+      expect(end).toBeGreaterThan(start);
+      expect(end).toBeLessThanOrEqual(60);
+      previous = end;
+    }
+  });
   it("shows both sides of a disputed criterion and keeps empty or poorly supported cases visible", () => {
     for (const {record} of features) {
       const groups = CRITERION_IDS.map((id) => caseFile(record,id));

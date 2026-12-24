@@ -25,7 +25,10 @@ export default defineConfig({
   }],
   server: { port: 5173 },
   preview: { port: 4173, strictPort: true },
-  build: { target: "es2022" },
+  build: {
+    target: "es2022",
+    rollupOptions: { output: { manualChunks: { react: ["react", "react-dom/client"] } } },
+  },
   resolve: {
     // The engine and schema barrels import Node-only helpers for their CLI and
     // test loaders. The app only uses pure helpers, so point those modules at

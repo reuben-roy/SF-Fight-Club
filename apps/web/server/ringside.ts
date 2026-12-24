@@ -75,9 +75,7 @@ export async function interview(input: Question, transport: LiveTransport, fetch
     }));
     return checks.get(name)!;
   };
-  // Structured-output decoders can answer immediately even when the prompt
-  // requests a lookup. Do the bounded reads before inference and share them
-  // with any model-initiated tool calls. Never send question text to a site.
+  // Structured-output decoders can skip tool calls even when prompted to look up a claim.
   await Promise.all(tools.map(executeTool));
   const allowed = [...references.keys()];
   const schema = answerFormat.extend({ ids: z.array(z.enum(allowed)).max(3) });

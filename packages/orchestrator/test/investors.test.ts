@@ -343,7 +343,6 @@ describe("14-fund domain investor panel, spotlight selection, shark rebuttals, a
       },
     });
 
-    // 1. Over /responses (muse-ember-1.1) with citedPoint.
     const doubled = await runSharkRebuttal({
       matchId: MATCH_ID,
       persona,
@@ -364,7 +363,6 @@ describe("14-fund domain investor panel, spotlight selection, shark rebuttals, a
     expect(doubled.call.ok).toBe(true);
     expect(isResponsesPayload(recordedBodies[0]!)).toBe(true);
 
-    // 2. Over /chat/completions (deepseek-v4.1-flash) with citedPoint: null -> undefined.
     const conceded = await runSharkRebuttal({
       matchId: MATCH_ID,
       persona,

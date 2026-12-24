@@ -25,6 +25,22 @@ function recording() {
 }
 
 describe("Ringside ballots", () => {
+  it("reserves all six guest seats when the audience fills a 150-person room", () => {
+    const guests = ["A","B","C","D","E","F"];
+    const floor = new Floor({ ...info, guests });
+    const crowd = Array.from({ length:143 }, (_,i) => floor.join(floor.audience, "Viewer " + i));
+    expect(() => floor.join(floor.audience,"Late")).toThrow(/full/);
+    floor.advance("opening");
+    for (const id of crowd) floor.phone(id,{ type:"vote", stage:"opening",vote:b });
+    for (const id of floor.seats) floor.phone(id,{ type:"vote",stage:"opening",vote:a });
+    floor.cast("Jo","opening",pass);
+    const snapshot = hostView.parse(floor.read());
+    expect(snapshot.members).toHaveLength(150);
+    expect(snapshot.voted.opening).toBe(143);
+    expect(snapshot.seats.filter((s) => s.opening)).toHaveLength(7);
+    expect(snapshot.members.some((p) => p.opening)).toBe(false);
+    floor.advance("floor");
+  });
   it("counts the check in the panel vote and the independent prediction in the game", () => {
     const floor = new Floor(info);
     const guest = floor.seats[0]!;
