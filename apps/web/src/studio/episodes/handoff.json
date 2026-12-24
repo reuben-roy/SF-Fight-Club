@@ -1,0 +1,2008 @@
+{
+  "matchId": "fight-night-handoff-card2",
+  "status": "complete",
+  "ids": [
+    "draftmux",
+    "gomodel"
+  ],
+  "film": {
+    "rounds": [
+      {
+        "round": 1,
+        "criteria": [
+          {
+            "criterion": "problem",
+            "weight": 15,
+            "scores": {
+              "A": {
+                "AB": 4,
+                "BA": 3,
+                "final": 3.5
+              },
+              "B": {
+                "AB": 6,
+                "BA": 6,
+                "final": 6
+              }
+            },
+            "damageTo": {
+              "A": 3.75,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "market",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 4,
+                "BA": 3,
+                "final": 3.5
+              },
+              "B": {
+                "AB": 5,
+                "BA": 5,
+                "final": 5
+              }
+            },
+            "damageTo": {
+              "A": 1.8,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "wtp",
+            "weight": 8,
+            "scores": {
+              "A": {
+                "AB": 2,
+                "BA": 2,
+                "final": 2
+              },
+              "B": {
+                "AB": 5,
+                "BA": 5,
+                "final": 5
+              }
+            },
+            "damageTo": {
+              "A": 2.4,
+              "B": 0
+            },
+            "unstable": false
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "criteria": [
+          {
+            "criterion": "differentiation",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 5,
+                "BA": 4,
+                "final": 4.5
+              },
+              "B": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 0.6
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "moat",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 3,
+                "BA": 2,
+                "final": 2.5
+              },
+              "B": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              }
+            },
+            "damageTo": {
+              "A": 1.5,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "timing",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 5,
+                "BA": 5,
+                "final": 5
+              },
+              "B": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 1
+            },
+            "unstable": false
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "criteria": [
+          {
+            "criterion": "gtm",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 4,
+                "BA": 3,
+                "final": 3.5
+              },
+              "B": {
+                "AB": 6,
+                "BA": 6,
+                "final": 6
+              }
+            },
+            "damageTo": {
+              "A": 3,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "feasibility",
+            "weight": 11,
+            "scores": {
+              "A": {
+                "AB": 6,
+                "BA": 6,
+                "final": 6
+              },
+              "B": {
+                "AB": 7,
+                "BA": 7,
+                "final": 7
+              }
+            },
+            "damageTo": {
+              "A": 1.1,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "scale",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 3,
+                "BA": 3,
+                "final": 3
+              },
+              "B": {
+                "AB": 6,
+                "BA": 6,
+                "final": 6
+              }
+            },
+            "damageTo": {
+              "A": 3,
+              "B": 0
+            },
+            "unstable": false
+          }
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "id": "r1.v1.A.s1",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "problem",
+        "headline": "Real friction, but a vitamin, not a fire",
+        "claim": "Engineers using Claude Code or Pi hand off PR descriptions, issues, and Slack updates via /draftmux and edit beside live GitHub/Slack previews (E_draftmux_2). The pain is real but bounded: a bad PR description costs reviewer minutes, not revenue, and the terminal workaround of re-prompting is free. Evidence is a launch post, not usage data.",
+        "evidence": [
+          "E_draftmux_2",
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_2",
+              "verdict": "supported",
+              "note": "States hand-off via /draftmux with live previews from Claude Code/Pi."
+            },
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "partial",
+              "note": "Confirms launch post and backends, but not bounded pain or usage absence."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s1",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Correctly frames Draftmux as bounded pain; E_draftmux_2 supports workflow, not urgency."
+        }
+      },
+      {
+        "id": "r1.v1.A.s2",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "market",
+        "headline": "Bottom-up ceiling looks like a few hundred million",
+        "claim": "Bottom-up: assume ~10M active CLI coding-agent users (estimate, no sourced count), maybe 20% write team-facing prose weekly, and a premium price near $10/month. That is ~$240M ceiling — niche unless it expands beyond prose editing. Free open-source distribution (E_draftmux_3) means the reachable paid market is smaller still.",
+        "evidence": [
+          "E_draftmux_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Supports open-source repository only; user counts, percentages, price are stated estimates."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Followable bottom-up estimate, but user count and price are unsourced; E_draftmux_3 only shows OSS."
+        }
+      },
+      {
+        "id": "r1.v1.A.s3",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "wtp",
+        "headline": "No payer named: free OSS with no paid tier",
+        "claim": "Draftmux ships free on macOS, Linux, and Windows with no stated paid tier (E_draftmux_3). The payer is the same engineer who already gets the terminal editor free, and there is no pricing analog or expansion revenue named. That leaves willingness to pay unproven even if adoption is strong.",
+        "evidence": [
+          "E_draftmux_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Shows open-source macOS/Linux/Windows downloads; no explicit paid tier or WTP evidence."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_draftmux_3 confirms free OSS with no paid tier; WTP genuinely unproven."
+        }
+      },
+      {
+        "id": "r1.v1.B.s1",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "problem",
+        "headline": "Gateway compromise is a breach of every key",
+        "claim": "Platform teams must route, budget, and audit every LLM call; a compromise in the gateway is a breach of all API keys. LiteLLM's security incidents and Portkey's OSS stoppage pushed these teams to actively search for replacements, and GoModel's 145K+ Docker pulls show demand already moving.",
+        "evidence": [
+          "E_gomodel_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Supports 145K+ pulls only; no gateway breach, LiteLLM incidents, Portkey stoppage, or demand inference."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Gateway compromise risk is real, but LiteLLM incidents and Portkey stoppage are not in E_gomodel_1."
+        }
+      },
+      {
+        "id": "r1.v1.B.s2",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "wtp",
+        "headline": "Platform teams with budgets pay per company",
+        "claim": "GoModel Pro is a per-company offline license with unlimited seats and requests, sold to platform teams that already hold LLM budgets. The payer is the same team that owns the gateway, and the 45+ contributors and 145K pulls give a direct channel to them; conversion rate from free pulls to paid licenses is unproven.",
+        "evidence": [
+          "E_gomodel_3",
+          "E_gomodel_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "partial",
+              "note": "Supports per-company unlimited license terms; not payer identity, budgets, or channel."
+            },
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Supports 45+ contributors and 145K pulls; not direct channel or conversion."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_gomodel_3 supports per-company license; payer identity and conversion are asserted, not evidenced."
+        }
+      },
+      {
+        "id": "r1.v1.B.s3",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "Polishing PR prose is a vitamin, not a fire",
+        "claim": "Draftmux is a free open-source editor for polishing PR and Slack prose — a mild, occasional annoyance. The launch thread's own top concern is that the forked session lacks hooks and MCP servers, so edits can be wrong; nobody is losing revenue or facing a compliance deadline over PR wording.",
+        "evidence": [
+          "SB1",
+          "SB2",
+          "E_draftmux_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "partial",
+              "note": "Supports concern edits may be poor without context; not free, severity, or revenue/compliance absence."
+            },
+            {
+              "evidenceId": "SB2",
+              "verdict": "partial",
+              "note": "Supports fork lacking hooks/MCP; not top concern ranking or mild annoyance claim."
+            },
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Supports open-source repository and downloads; not polishing purpose or problem severity."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SB1/SB2 support context-loss concern; severity framing is fair for a free prose editor."
+        }
+      },
+      {
+        "id": "r1.v2.A.s1",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "problem",
+        "headline": "Context-loss bug is fixable, not fatal",
+        "claim": "Conceded: the forked session can drop hooks and MCP context, which is a real quality bug. But that is an engineering fix to the fork/RPC layer, not evidence the problem is a vitamin — and it says nothing about whether engineers want a preview editor at all. The fix is to pass context through, not to abandon the workflow.",
+        "evidence": [
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r1.v1.B.s3",
+        "factCheck": {
+          "shotId": "r1.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "unsupported",
+              "note": "Snippet mentions launch and backends only; no context-loss bug, hooks, MCP, or fix."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Concedes the context bug; E_draftmux_1 does not support the fix claim, but the reframing is fair."
+        }
+      },
+      {
+        "id": "r1.v2.A.s2",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "145K pulls is not a security emergency",
+        "claim": "The opponent's own evidence undercuts the urgency claim: E_gomodel_1 supports only 145K+ Docker pulls, not any gateway breach, LiteLLM incident, or Portkey stoppage. Docker pulls measure trials and CI, not production routing — a download is not a purchase. The 'hair on fire' framing rests on incidents not present in the locker.",
+        "evidence": [
+          "E_gomodel_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "supported",
+              "note": "Snippet reports 145K+ pulls and features; no breach, LiteLLM incident, or Portkey stoppage mentioned."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_gomodel_1 shows pulls only, no breach or stoppage; undercuts GoModel's urgency framing."
+        }
+      },
+      {
+        "id": "r1.v2.A.s3",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "wtp",
+        "headline": "Both sides lack a proven payer",
+        "claim": "Conceded: Draftmux names no payer and ships free, so willingness to pay is genuinely unproven. That is a real weakness. But the same test hits GoModel: E_gomodel_3 confirms a per-company license exists, yet no price, no paying customer, and no conversion from 145K pulls is shown.",
+        "evidence": [
+          "E_gomodel_3",
+          "E_gomodel_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r1.v1.B.s2",
+        "factCheck": {
+          "shotId": "r1.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "supported",
+              "note": "Confirms per-company license; snippet shows no price, paying customer, or conversion."
+            },
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "supported",
+              "note": "Confirms 145K+ pulls figure; snippet shows no payer conversion."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s3",
+          "verdict": "landed",
+          "impact": 1,
+          "note": "E_gomodel_3 confirms license but no price or paying customer; symmetric WTP gap."
+        }
+      },
+      {
+        "id": "r1.v2.B.s1",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "problem",
+        "headline": "Conceded: bounded pain, and that's the problem",
+        "claim": "Conceded: a bad PR description costs reviewer minutes, not revenue. That is exactly why Draftmux lands as a vitamin — the fix is a free editor (E_draftmux_3) and the free workaround is re-prompting in the terminal. No compliance deadline, no budget owner, no active search.",
+        "evidence": [
+          "E_draftmux_3"
+        ],
+        "estimate": false,
+        "respondsTo": "r1.v1.A.s1",
+        "factCheck": {
+          "shotId": "r1.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Shows OSS repository downloads, but not free re-prompting workaround, revenue impact, compliance, budget or search."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s1",
+          "verdict": "landed",
+          "impact": 1,
+          "note": "Concedes bounded pain; E_draftmux_3 supports free OSS, reinforcing vitamin framing."
+        }
+      },
+      {
+        "id": "r1.v2.B.s2",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "market",
+        "headline": "Conceded on ceiling; Pro licenses are the market",
+        "claim": "Conceded: Draftmux's bottom-up ceiling is small and its distribution is free OSS. But the same math applies to GoModel's free tier — so the market case rests on Pro licenses sold to platform teams already paying for LLM gateways, not on editor seats. That conversion is unproven.",
+        "evidence": [
+          "E_gomodel_3",
+          "E_draftmux_3"
+        ],
+        "estimate": false,
+        "respondsTo": "r1.v1.A.s2",
+        "factCheck": {
+          "shotId": "r1.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "partial",
+              "note": "Shows commercial per-company license, but not free tier, ceiling math, or conversion to platform teams."
+            },
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Shows open-source distribution, but not small bottom-up ceiling or editor-seat market."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Concedes Draftmux ceiling; GoModel Pro market rests on unproven conversion (E_gomodel_3)."
+        }
+      },
+      {
+        "id": "r1.v2.B.s3",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "wtp",
+        "headline": "Conceded: no payer named for Draftmux",
+        "claim": "Conceded: no payer is named for Draftmux. GoModel Pro has a stated commercial tier — a per-company offline license with unlimited seats and requests (E_gomodel_3) — but the price is unstated and no customer is named, so WTP is a hypothesis, not a proven line.",
+        "evidence": [
+          "E_gomodel_3"
+        ],
+        "estimate": false,
+        "respondsTo": "r1.v1.A.s3",
+        "factCheck": {
+          "shotId": "r1.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "partial",
+              "note": "Supports per-company offline license with unlimited seats/requests and no price shown; does not address Draftmux payer."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s3",
+          "verdict": "landed",
+          "impact": 1,
+          "note": "Concedes no Draftmux payer; E_gomodel_3 shows tier but no price or customer."
+        }
+      },
+      {
+        "id": "r1.v2.B.s4",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "Forked drafts lose hooks and MCP context",
+        "claim": "The launch thread itself flags that the forked draft runs without the session's hooks or",
+        "evidence": [
+          "SB1",
+          "SB2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v2.B.s4",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "partial",
+              "note": "Flags incomplete context for edits, but not specifically hooks or MCP servers."
+            },
+            {
+              "evidenceId": "SB2",
+              "verdict": "supported",
+              "note": "Explicitly says forked draft runs without hooks, MCP servers or other settings."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s4",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SB2 explicitly confirms forked draft lacks hooks and MCP servers; real quality risk."
+        }
+      },
+      {
+        "id": "r2.v1.A.s1",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "differentiation",
+        "headline": "Live destination preview beats terminal re-prompting",
+        "claim": "The one dimension is concrete: /draftmux hands off a PR description, issue, or Slack update from Claude Code or Pi into an editor beside live GitHub/Slack/rich-text previews, with Shorten and Tighten on selected passages (E_draftmux_2). Re-prompting in terminal scrollback is the status quo, and it cannot preview destination formatting — a real, if narrow, gap.",
+        "evidence": [
+          "E_draftmux_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_2",
+              "verdict": "partial",
+              "note": "Supports handoff, previews, Shorten/Tighten; terminal re-prompting status quo not stated."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_draftmux_2 supports previews and actions; status-quo comparison is inference."
+        }
+      },
+      {
+        "id": "r2.v1.A.s2",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "Smaller image is a nicer number, not a moat",
+        "claim": "GoModel's claimed edge is a 23 MB image versus LiteLLM's 396 MB and 26x lower p50 overhead (E_gomodel_1) — but these are vendor-reported benchmark figures, not customer-measured. Against single-binary rivals like Bifrost and AgentGateway, the differentiation is incremental: a smaller image and a feature list, not a capability others structurally lack.",
+        "evidence": [
+          "E_gomodel_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Founder reports 23MB vs 396MB and 26x overhead; rival comparison and moat judgment absent."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Correctly flags E_gomodel_1 benchmarks as founder-reported and rivals as single-binary; caps GoModel's edge."
+        }
+      },
+      {
+        "id": "r2.v1.A.s3",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "moat",
+        "headline": "Head start only, and it depends on two RPC surfaces",
+        "claim": "Conceded: Draftmux is a thin wrapper with no data or network effects, and it lives on Claude Code and Pi RPC interfaces (E_draftmux_1). That caps moat today.",
+        "evidence": [
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "partial",
+              "note": "Supports Pi and Claude Code backends and RPC dependency; thin wrapper and moat cap not stated."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_draftmux_1 confirms two RPC backends; concession of thin-wrapper moat is accurate."
+        }
+      },
+      {
+        "id": "r2.v1.B.s1",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "differentiation",
+        "headline": "17x smaller than LiteLLM, but not alone",
+        "claim": "E_gomodel_1 claims a 23 MB image versus LiteLLM's 396 MB and 26x lower p50 overhead — a real footprint advantage for teams already running LiteLLM. But these are founder-reported benchmarks, and AgentGateway and Bifrost also ship single-binary gateways, so the lead is incremental, not category-defining.",
+        "evidence": [
+          "E_gomodel_1",
+          "E_gomodel_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "supported",
+              "note": "Founder reports 23 MB vs 396 MB and 26x lower p50 overhead."
+            },
+            {
+              "evidenceId": "E_gomodel_2",
+              "verdict": "unsupported",
+              "note": "States 41 providers and features; no size, benchmark, or competing gateways."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s1",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_gomodel_1 supports the size/latency figures; correctly notes they are founder-reported and rivals exist."
+        }
+      },
+      {
+        "id": "r2.v1.B.s2",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "Forked drafts lose hooks and MCP context",
+        "claim": "Draftmux's own launch thread flags that the forked draft runs without the session's hooks, MCP servers, or other settings (SB2), and a commenter worries edits become 'LLM-gibberish' without full context (SB1). That undercuts the core promise of polished output, and the fix is a fork/RPC engineering problem, not a positioning tweak.",
+        "evidence": [
+          "SB1",
+          "SB2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "supported",
+              "note": "Commenter worries lack of whole context yields LLM-gibberish edits."
+            },
+            {
+              "evidenceId": "SB2",
+              "verdict": "supported",
+              "note": "Forked draft runs without hooks, MCP servers, or other settings."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SB1/SB2 directly support the dropped hooks/MCP risk, undercutting Draftmux's core promise."
+        }
+      },
+      {
+        "id": "r2.v1.B.s3",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "moat",
+        "headline": "Migration command plus 41 providers is a head start",
+        "claim": "GoModel's LiteLLM migration command (E_gomodel_1) converts an installed base into switchers, and 45+ contributors plus 41 providers (E_gomodel_2) create integration breadth a solo clone must re-earn. That is a head start, not a compounding moat — no proprietary data or network effect is shown, and Pro's prompt compression is a feature, not lock-in.",
+        "evidence": [
+          "E_gomodel_1",
+          "E_gomodel_2",
+          "E_gomodel_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Shows migration command and 45+ contributors, not 41 providers."
+            },
+            {
+              "evidenceId": "E_gomodel_2",
+              "verdict": "partial",
+              "note": "Shows 41 providers, not migration command or contributors."
+            },
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "partial",
+              "note": "Shows Pro prompt compression feature; no moat or lock-in evidence."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_gomodel_1/2 support migration command and 41 providers; honest that it is a head start, not a moat."
+        }
+      },
+      {
+        "id": "r2.v2.A.s1",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "differentiation",
+        "headline": "Forked context gap is fixable, not fatal",
+        "claim": "Conceded: forked drafts drop hooks and MCP settings (SB2), and a commenter worries edits degrade without full context (SB1). But the product's job is prose, not tool execution — the draft text is forked, the human edits it, and the edited text returns to the live session. This is a fixable RPC gap, not a refutation of the preview workflow.",
+        "evidence": [
+          "SB1",
+          "SB2"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.B.s2",
+        "factCheck": {
+          "shotId": "r2.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "supported",
+              "note": "Commenter worries edits degrade without whole context."
+            },
+            {
+              "evidenceId": "SB2",
+              "verdict": "supported",
+              "note": "Forked draft lacks hooks and MCP servers."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "SB1/SB2 support the context gap; 'fixable' is plausible but unproven, so it only softens the attack."
+        }
+      },
+      {
+        "id": "r2.v2.A.s2",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "moat",
+        "headline": "Opponent concedes its moat is a head start",
+        "claim": "GoModel's own pitch concedes the migration command and 41 providers are a head start, not a compounding moat (E_gomodel_1, E_gomodel_2). Integration breadth is re-earnable by any funded clone, and Pro's prompt compression is a feature, not lock-in (E_gomodel_3). That is the same thin-wrapper cap Draftmux faces — no one here has a data or network moat.",
+        "evidence": [
+          "E_gomodel_1",
+          "E_gomodel_2",
+          "E_gomodel_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Shows migration command, not concession of head start over moat."
+            },
+            {
+              "evidenceId": "E_gomodel_2",
+              "verdict": "partial",
+              "note": "Shows 41 providers, not concession about compounding moat."
+            },
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "partial",
+              "note": "Shows prompt compression feature, not lock-in assessment."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Fair that GoModel's moat is a head start, but the 'concession' framing is not in E_gomodel_1/2/3."
+        }
+      },
+      {
+        "id": "r2.v2.A.s3",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "timing",
+        "headline": "Agent RPC surfaces just made this possible",
+        "claim": "The enabling shift is specific and datable: CLI coding agents now hold full session context and write PR descriptions, issues, and Slack updates, and Draftmux's launch shows developers already delegating this work and reaching for a prose editor (E_draftmux_1, E_draftmux_2).",
+        "evidence": [
+          "E_draftmux_1",
+          "E_draftmux_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "partial",
+              "note": "Launch shows agent backends and engagement, not full-context delegation trend."
+            },
+            {
+              "evidenceId": "E_draftmux_2",
+              "verdict": "partial",
+              "note": "Shows handing off PR, issue, Slack text via agents, not session-context claim."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "E_draftmux_1/2 show agent-authored prose, but the full-context delegation trend is only partially supported."
+        }
+      },
+      {
+        "id": "r2.v2.B.s1",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "differentiation",
+        "headline": "Concede benchmarks; migration path is the edge",
+        "claim": "Conceded: the 23 MB image and 26x overhead are founder-reported (E_gomodel_1), not customer-measured. But the comparison that matters is the installed base: GoModel ships a LiteLLM migration command (E_gomodel_1) and 41 providers (E_gomodel_2), so switching costs a command, not a rewrite — Bifrost and AgentGateway don't offer that path.",
+        "evidence": [
+          "E_gomodel_1",
+          "E_gomodel_2"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.A.s2",
+        "factCheck": {
+          "shotId": "r2.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "supported",
+              "note": "States 23 MB, 26x overhead, and LiteLLM migration command."
+            },
+            {
+              "evidenceId": "E_gomodel_2",
+              "verdict": "supported",
+              "note": "States supporting 41 providers."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Migration command is supported (E_gomodel_1), but the claim rivals lack it is unsupported."
+        }
+      },
+      {
+        "id": "r2.v2.B.s2",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "moat",
+        "headline": "Opponent concedes thin wrapper, two backends",
+        "claim": "Conceded: Draftmux is a thin wrapper on two RPC surfaces (E_draftmux_1), and the opponent says so. That caps it at head-start defensibility — a weekend clone can target the same two backends, and the moat score should reflect that, not the polish of the editor.",
+        "evidence": [
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "partial",
+              "note": "States two supported backends, but not 'thin wrapper' characterization."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_draftmux_1 confirms two backends; the thin-wrapper moat cap is correctly applied."
+        }
+      },
+      {
+        "id": "r2.v2.B.s3",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "Forked drafts lose hooks and MCP context",
+        "claim": "The fork drops hooks and MCP servers (SB2), and a commenter predicts 'LLM-gibberish' edits without full context (SB1). For a tool whose entire value is accurate prose about the session, losing session tooling is a core-function risk, not a cosmetic gap.",
+        "evidence": [
+          "SB1",
+          "SB2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "supported",
+              "note": "Commenter predicts LLM-gibberish edits without whole context."
+            },
+            {
+              "evidenceId": "SB2",
+              "verdict": "supported",
+              "note": "States fork runs without hooks, mcp servers or settings."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SB1/SB2 support the context-loss risk as a core-function concern for prose accuracy."
+        }
+      },
+      {
+        "id": "r2.v2.B.s4",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "timing",
+        "headline": "Incumbent turmoil opened a migration window",
+        "claim": "The window is datable: LiteLLM compromises, Portkey OSS maintenance stoppage, and TensorZero's shutdown pushed teams to re-evaluate gateways (E_gomodel_1),",
+        "evidence": [
+          "E_gomodel_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v2.B.s4",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "unsupported",
+              "note": "Snippet mentions no LiteLLM compromise, Portkey stoppage, or TensorZero shutdown."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s4",
+          "verdict": "whiff",
+          "impact": 1,
+          "note": "E_gomodel_1 mentions no LiteLLM compromise, Portkey stoppage, or TensorZero shutdown; fact-check unsupported."
+        }
+      },
+      {
+        "id": "r3.v1.A.s1",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "gtm",
+        "headline": "Free CLI install is a channel, not a customer",
+        "claim": "Conceded: Draftmux names no payer and ships free (E_draftmux_3), so GTM is the weakest leg. The mitigation is that the first 1,000 users are the Claude Code and Pi communities where the Show HN already landed (E_draftmux_1); install is one script, so acquisition cost is near zero. The limit is that a free install is not a customer.",
+        "evidence": [
+          "E_draftmux_3",
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Shows open-source install script; no payer or pricing explicitly stated."
+            },
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "partial",
+              "note": "Shows Show HN and Pi/Claude Code backends; no first-1,000 users or near-zero cost."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Correct that free install is not a customer; near-zero cost and first-1,000 claim are estimates (E_draftmux_1, E_draftmux_3)."
+        }
+      },
+      {
+        "id": "r3.v1.A.s2",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "feasibility",
+        "headline": "Ships on off-the-shelf RPC; dependency is the risk",
+        "claim": "A CLI agent can hand a draft to the editor via one install script on macOS, Linux, and Windows (E_draftmux_3), and the preview surfaces are GitHub, Slack, and rich text (E_draftmux_2). No model training, no regulated data, no capex.",
+        "evidence": [
+          "E_draftmux_3",
+          "E_draftmux_2",
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "supported",
+              "note": "Repository states CLI install script and macOS, Linux, Windows downloads."
+            },
+            {
+              "evidenceId": "E_draftmux_2",
+              "verdict": "supported",
+              "note": "Product site states GitHub, Slack, and rich-text previews via agents."
+            },
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "unsupported",
+              "note": "Only names Pi and Claude Code backends; does not address training, regulation, or capex."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Supported build path: install script, cross-platform, previews (E_draftmux_3, E_draftmux_2); dependency risk acknowledged."
+        }
+      },
+      {
+        "id": "r3.v1.A.s3",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "scale",
+        "headline": "Scale path is a hypothesis, not a plan",
+        "claim": "Conceded: a free prose editor has no obvious $1B path. The only credible expansion is from prose into the broader agent-review surface — diffs, issue triage, release notes — for the same engineer. That is a hypothesis, not evidence: the locker shows only two backends (E_draftmux_1) and no paid tier (E_draftmux_3).",
+        "evidence": [
+          "E_draftmux_1",
+          "E_draftmux_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "supported",
+              "note": "States Pi and Claude Code are supported backends today, only two listed."
+            },
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Shows open-source free downloads; does not explicitly state absence of paid tier."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Honest concession: expansion is a hypothesis, only two backends, no paid tier (E_draftmux_1, E_draftmux_3)."
+        }
+      },
+      {
+        "id": "r3.v1.B.s1",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "gtm",
+        "headline": "LiteLLM switchers are the named first segment",
+        "claim": "GoModel's first 10 customers are teams already running LiteLLM: the migration command (E_gomodel_1) makes switching a command, not a rewrite, and 145K+ Docker pulls plus 45+ contributors give a cheap, self-selecting channel. Conversion from pull to paid license is unproven, so this is a hypothesis with a named segment, not a funnel.",
+        "evidence": [
+          "E_gomodel_1",
+          "E_gomodel_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Supports migration command, 145K+ pulls, 45+ contributors; does not show first customers are LiteLLM teams."
+            },
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "partial",
+              "note": "Shows paid per-company license exists; does not support LiteLLM segment or pull-to-paid funnel."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Named segment and migration command supported (E_gomodel_1); first-customers-are-LiteLLM-teams and conversion are unproven."
+        }
+      },
+      {
+        "id": "r3.v1.B.s2",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "gtm",
+        "headline": "Free downloads with no buyer path",
+        "claim": "Draftmux is free OSS for macOS, Linux, and Windows (E_draftmux_3) with no paid tier named, so there is no path from the first 10 users to 1,000 buyers. Its only channel is a Show HN post (E_draftmux_1); after launch attention decays, nothing converts a download into revenue.",
+        "evidence": [
+          "E_draftmux_3",
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Supports open-source macOS, Linux, Windows downloads; absence of paid tier not explicitly stated."
+            },
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "partial",
+              "note": "Supports Show HN launch; does not establish it is only channel or no revenue path."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Correct: free OSS, no paid tier named, Show HN is the only shown channel (E_draftmux_3, E_draftmux_1)."
+        }
+      },
+      {
+        "id": "r3.v1.B.s3",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "feasibility",
+        "headline": "Already shipped; provider churn is the real risk",
+        "claim": "GoModel already ships a working gateway: 41 providers, MCP proxy, guardrails, budgets, and a 23 MB binary (E_gomodel_1, E_gomodel_2). Residual risk is not building but sustaining 41 provider APIs and two agent RPC surfaces as they churn; a small team can ship v1, but maintenance is the killer.",
+        "evidence": [
+          "E_gomodel_1",
+          "E_gomodel_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Supports MCP proxy, guardrails, 23 MB image; lacks 41 providers and budgets."
+            },
+            {
+              "evidenceId": "E_gomodel_2",
+              "verdict": "supported",
+              "note": "Product site states 41 providers, budgets, aliases, caching, failover; supports shipped gateway claim."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Shipped gateway supported (E_gomodel_1, E_gomodel_2); provider churn as the real risk is a fair read."
+        }
+      },
+      {
+        "id": "r3.v1.B.s4",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "feasibility",
+        "headline": "Two RPC surfaces it does not control",
+        "claim": "Draftmux depends on Claude Code",
+        "evidence": [
+          "E_draftmux_1",
+          "SB2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.B.s4",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "supported",
+              "note": "Lists Claude Code as supported agent backend today, indicating dependence."
+            },
+            {
+              "evidenceId": "SB2",
+              "verdict": "supported",
+              "note": "Describes draft running in Claude session fork, dependent on Claude behavior and installer."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s4",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Dependence on Claude Code/Pi RPC supported (E_draftmux_1, SB2); claim truncated, no mitigation analysis."
+        }
+      },
+      {
+        "id": "r3.v2.A.s1",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "gtm",
+        "headline": "Free editor is distribution; payer comes later",
+        "claim": "Correct: Draftmux ships free with no named payer (E_draftmux_3), and the Show HN is not a funnel. What changes is the sequence: the free editor is distribution, and the payer appears only once it becomes the default review surface for agent output, where teams already pay for IDE seats. That conversion is unproven, so this is a channel, not revenue.",
+        "evidence": [
+          "E_draftmux_3",
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r3.v1.B.s2",
+        "factCheck": {
+          "shotId": "r3.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_3",
+              "verdict": "partial",
+              "note": "Shows open-source free downloads, no named payer; conversion sequence is inference."
+            },
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "partial",
+              "note": "Shows Show HN launch only; does not establish distribution funnel or later payer."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Concedes no payer; 'free editor is distribution' is inference, not evidence (E_draftmux_3, E_draftmux_1)."
+        }
+      },
+      {
+        "id": "r3.v2.A.s2",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "feasibility",
+        "headline": "Dependency is one adapter, not the product",
+        "claim": "Correct that Draftmux depends on Claude Code and Pi RPC surfaces it does not control (E_draftmux_1). The mitigation is that the editor and previews are harness-agnostic; only the handoff is backend-specific, and the locker already shows OpenCode under consideration. The risk is real but bounded to one adapter, not the product.",
+        "evidence": [
+          "E_draftmux_1",
+          "E_draftmux_2"
+        ],
+        "estimate": false,
+        "respondsTo": "r3.v1.B.s4",
+        "factCheck": {
+          "shotId": "r3.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "supported",
+              "note": "States Claude Code and Pi supported, OpenCode under consideration depending on RPC."
+            },
+            {
+              "evidenceId": "E_draftmux_2",
+              "verdict": "partial",
+              "note": "Shows handoff via Claude/Pi and previews; harness-agnostic editor claim is weaker inference."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Correctly bounds dependency to an adapter and cites OpenCode consideration (E_draftmux_1); harness-agnostic claim is inference."
+        }
+      },
+      {
+        "id": "r3.v2.A.s3",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "gtm",
+        "headline": "Docker pulls are not paid licenses",
+        "claim": "GoModel's own launch post says it was four months old with nobody using it in production, and today reports 145K+ Docker pulls and 45+ contributors (SA2, E_gomodel_1). Pulls are downloads, not paid licenses, and the Pro tier is a per-company offline license (E_gomodel_3) that needs a sales motion.",
+        "evidence": [
+          "SA2",
+          "E_gomodel_1",
+          "E_gomodel_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SA2",
+              "verdict": "supported",
+              "note": "States four-month-old, nobody in prod, 145K+ pulls, 45+ contributors."
+            },
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "supported",
+              "note": "Reports same 145K+ Docker pulls and 45+ contributors."
+            },
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "supported",
+              "note": "States single offline-validated per-company license for Pro."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SA2 confirms four-month-old, nobody in prod, 145K+ pulls; pulls are not paid licenses (E_gomodel_3)."
+        }
+      },
+      {
+        "id": "r3.v2.B.s1",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "gtm",
+        "headline": "Migration command shortens the sales cycle",
+        "claim": "Conceded: pull-to-paid conversion is unproven. But the segment is self-identifying and the switching cost is one command (E_gomodel_1), so the first ten licenses come from teams already searching for a LiteLLM replacement, not cold outreach. The limit is that no paid customer is yet named.",
+        "evidence": [
+          "E_gomodel_1",
+          "E_gomodel_3"
+        ],
+        "estimate": false,
+        "respondsTo": "r3.v1.A.s1",
+        "factCheck": {
+          "shotId": "r3.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Supports migration command and pulls, not self-identifying buyers or license conversion."
+            },
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "unsupported",
+              "note": "Shows licensing terms, not pull-to-paid conversion or interested teams."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Migration command shortens switching (E_gomodel_1), but self-identifying buyers and conversion are unsupported."
+        }
+      },
+      {
+        "id": "r3.v2.B.s2",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "feasibility",
+        "headline": "Shipped product; maintenance is priced in",
+        "claim": "Conceded: maintenance across 41 providers is the real killer. But that is a cost curve, not a build risk — GoModel already shipped a 23 MB gateway with guardrails and budgets (E_gomodel_1, E_gomodel_2), and 45+ contributors (E_gomodel_1) spread provider upkeep. The limit is that contributor retention is unmeasured.",
+        "evidence": [
+          "E_gomodel_1",
+          "E_gomodel_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_1",
+              "verdict": "partial",
+              "note": "Supports 23 MB, guardrails, 45+ contributors; not maintenance cost or spreading upkeep."
+            },
+            {
+              "evidenceId": "E_gomodel_2",
+              "verdict": "partial",
+              "note": "Supports 41 providers, budgets, features; not that maintenance is priced in."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Shipped product and 45+ contributors supported (E_gomodel_1, E_gomodel_2); 'maintenance priced in' is inference."
+        }
+      },
+      {
+        "id": "r3.v2.B.s3",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "feasibility",
+        "headline": "Forked drafts drop hooks and MCP context",
+        "claim": "Draftmux forks a Claude Code session without the user's hooks or MCP servers (SB2), and supports only Pi and Claude Code today (E_draftmux_1). So the edits run on partial context and break whenever either vendor changes its RPC. That is a dependency with no mitigation shown.",
+        "evidence": [
+          "SB2",
+          "E_draftmux_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB2",
+              "verdict": "supported",
+              "note": "Explicitly states fork runs without hooks, MCP servers or other settings."
+            },
+            {
+              "evidenceId": "E_draftmux_1",
+              "verdict": "partial",
+              "note": "Supports Pi and Claude Code only today; not RPC-breakage consequence."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SB2 confirms fork drops hooks/MCP; E_draftmux_1 confirms only two backends. Real dependency risk."
+        }
+      },
+      {
+        "id": "r3.v2.B.s4",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "scale",
+        "headline": "Per-company license scales without per-seat sales",
+        "claim": "GoModel Pro is a per-company offline license with unlimited seats and a 21-day trial (E_gomodel_3) —",
+        "evidence": [
+          "E_gomodel_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v2.B.s4",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_gomodel_3",
+              "verdict": "supported",
+              "note": "States per-company offline license, unlimited seats, 21-day free trial."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s4",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Per-company unlimited-seat license supported (E_gomodel_3); scaling claim is an estimate and shot is truncated."
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E_draftmux_1",
+        "url": "https://news.ycombinator.com/item?id=50713581",
+        "title": "Show HN: A GUI for polishing the text your coding agent writes",
+        "snippet": "Show HN launch with [engagement] and [engagement]; author notes Pi and Claude Code are the supported agent backends today, with OpenCode under consideration depending on RPC control.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_draftmux"
+        }
+      },
+      {
+        "id": "E_draftmux_2",
+        "url": "https://draftmux.raine.dev/",
+        "title": "Draftmux: polish what your agent writes before it goes out",
+        "snippet": "Hand a PR description, issue, or Slack update off from Claude Code or Pi via /draftmux, edit beside live GitHub/Slack/rich-text previews, and use Shorten or Tighten on selected passages.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_draftmux"
+        }
+      },
+      {
+        "id": "E_draftmux_3",
+        "url": "https://github.com/raine/draftmux",
+        "title": "GitHub - [submitter]/draftmux",
+        "snippet": "Open-source repository providing macOS (Apple Silicon), Linux, and Windows downloads plus a CLI install script so coding agents can hand drafts directly to the editor.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_draftmux"
+        }
+      },
+      {
+        "id": "E_gomodel_1",
+        "url": "https://news.ycombinator.com/item?id=50715415",
+        "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+        "snippet": "Founder [submitter] reports 145K+ Docker pulls, 45+ contributors, MCP proxy, guardrails, LiteLLM migration command, 23 MB Docker image vs 396 MB LiteLLM, and 26x lower p50 overhead.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_gomodel"
+        }
+      },
+      {
+        "id": "E_gomodel_2",
+        "url": "https://gomodel.enterpilot.io/",
+        "title": "GoModel - AI Gateway in Go and MCP proxy",
+        "snippet": "Open-source self-hosted AI gateway written in Go supporting 41 providers (OpenAI, Anthropic, Gemini, xAI, Ollama) with aliases, caching, failover, budgets, audit logs, and real-time traces.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_gomodel"
+        }
+      },
+      {
+        "id": "E_gomodel_3",
+        "url": "https://gomodel.enterpilot.io/pro",
+        "title": "GoModel Pro - Prompt Compression, OIDC SSO, and Founder Support",
+        "snippet": "Commercial distribution offering a single offline-validated per-company license (21-day free trial, unlimited seats/requests/nodes) with prompt compression, OIDC SSO, and egress proxy pools.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_gomodel"
+        }
+      },
+      {
+        "id": "SA1",
+        "url": "https://gomodel.enterpilot.io/",
+        "title": "GoModel - The AI Gateway for Agents like Claude Code and Codex",
+        "snippet": "GoModel - The AI Gateway for Agents like Claude Code and Codex GoModel Docs GitHub Discord Pro Get Started Contact Product Agents Why GoModel How It Works Features Providers Roadmap Trust Center FAQ Compare GoModel vs LiteLLM GoModel vs Bifrost GoModel vs Portkey GoModel vs TensorZero GoModel vs Agentgateway GoModel vs OmniRoute GoModel vs OpenClaw GoModel vs vLLM GoModel vs OpenRouter Gateway Benchmark &nearr; Docs GitHub The AI Gateway for agents Run Claude Code, Codex, T3 Code, and your own a",
+        "retrievedAt": "2026-12-24T10:50:48.692Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "A"
+        }
+      },
+      {
+        "id": "SA2",
+        "url": "https://news.ycombinator.com/item?id=50715415",
+        "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+        "snippet": "In April 2026 I launched GoModel on HN. GoModel was 4-month-old project those days and nobody used it in prod. I'm grateful for the warm and enthusiastic reactions. Today GoModel has 145K+ docker pulls, 45+ contributors. Some companies decided to migrate from LiteLLM or OmniRoute. Wait - what is AI gateway ? It's software for governing AI - you route all your traffic through it, and you can measure every dollar spend, observe every request, set-up budgets, rate limits, or block anything with gua",
+        "retrievedAt": "2026-12-24T10:50:48.692Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "A"
+        }
+      },
+      {
+        "id": "SA3",
+        "url": "https://news.ycombinator.com/item?id=47849097",
+        "title": "Show HN: GoModel – an open-source AI gateway in Go",
+        "snippet": "Hi, [submitter], [submitter]. I’ve been building GoModel since December with a couple of contributors. It's an open-source AI gateway that sits between your app and model providers like OpenAI, Anthropic or others. I built it for my startup to solve a few problems: - track AI usage and cost per client or team - switch models without changing app code - debug request flows more easily - reduce AI spendings with exact and semantic caching How is it different? - ~17MB docker image",
+        "retrievedAt": "2026-12-24T10:50:48.692Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "A"
+        }
+      },
+      {
+        "id": "SB1",
+        "url": "https://news.ycombinator.com/item?id=50726103",
+        "title": "Show HN: A GUI for polishing the text your coding agent writes",
+        "snippet": "that's what I wonder, this tool seems useful but if the \"draftmux\" agent does not have the whole context, it will not be able to make good edits, only propose other LLM-giberrish comments",
+        "retrievedAt": "2026-12-24T10:50:48.692Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "B"
+        }
+      },
+      {
+        "id": "SB2",
+        "url": "https://news.ycombinator.com/item?id=50714065",
+        "title": "Show HN: A GUI for polishing the text your coding agent writes",
+        "snippet": "if you are on claude, the draft runs in its own fork of your session wihout your hooks, mcp servers or other settings, but it still loads the claude.md files and rules your session had, plus env and apikeyhelper from your user settings.json. so writing style rules in claude.md carry over and a hook that checks your pr text doesn't. On windows it also needs CC's native installer, the npm package won't work: https://github.com/[submitter]/draftmux#how-it-works-with-claude-c...",
+        "retrievedAt": "2026-12-24T10:50:48.692Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "B"
+        }
+      }
+    ],
+    "tiebreak": []
+  },
+  "resolution": {
+    "rawDamage": {
+      "A": 16.549999999999997,
+      "B": 1.6
+    },
+    "delta": -14.949999999999998,
+    "deltaByOrder": {
+      "AB": -11.899999999999999,
+      "BA": -18
+    },
+    "stability": "stable",
+    "outcome": "KO",
+    "perfect": false,
+    "winner": "B",
+    "decidedBy": "scores",
+    "lambda": 6.042296072507554,
+    "hpAfterRound": {
+      "A": [
+        52,
+        43,
+        0
+      ],
+      "B": [
+        100,
+        90,
+        90
+      ]
+    },
+    "pyrrhic": false
+  },
+  "buildHash": "5c7828cc98a6d16d1842a43a2750a4e6e3fb9a91a67256674f0c71e29722b352",
+  "date": "2026-12-24T10:50:48.692Z",
+  "notes": [
+    {
+      "order": "AB",
+      "criterion": "problem",
+      "comparison": "Both are real but bounded pains. Draftmux addresses occasional prose-polish friction with a free workaround (re-prompting); GoModel addresses recurring governance/security needs for platform teams, but the 'hair on fire' incident framing is unsupported by the evidence."
+    },
+    {
+      "order": "AB",
+      "criterion": "market",
+      "comparison": "Draftmux's bottom-up math lands in the low hundreds of millions with free distribution; GoModel's reachable market is the LLM gateway/observability spend of platform teams, plausibly larger and growing, though neither side has sourced numbers."
+    },
+    {
+      "order": "AB",
+      "criterion": "wtp",
+      "comparison": "Draftmux names no payer and ships free. GoModel has a stated commercial tier sold to the same team that owns the gateway, but no price, no paying customer, and no conversion evidence."
+    },
+    {
+      "order": "BA",
+      "criterion": "problem",
+      "comparison": "GoModel addresses a recurring, budgeted infrastructure pain for platform teams (routing, spend control, audit, key security) with a real migration trigger; Draftmux addresses a bounded, occasional prose-polish annoyance with a free workaround. GoModel's urgency claims (breach, Portkey stoppage) are unsupported, but the underlying governance pain is credible and the 145K pulls show active evaluation."
+    },
+    {
+      "order": "BA",
+      "criterion": "market",
+      "comparison": "GoModel's reachable market is the paid Pro license sold to platform teams already spending on LLM infrastructure — a credible bottom-up path into the hundreds of millions to low billions, though no price or conversion data is shown. Draftmux's own estimate lands at ~$240M with free distribution, a niche ceiling."
+    },
+    {
+      "order": "BA",
+      "criterion": "wtp",
+      "comparison": "GoModel has a stated commercial tier with a clear payer (the same platform team that owns the gateway) and a plausible per-company license analog, though price and paying customers are unproven. Draftmux ships free with no named payer or pricing analog."
+    },
+    {
+      "order": "AB",
+      "criterion": "differentiation",
+      "comparison": "Both are incremental. Draftmux offers a narrow but real workflow gap (live destination previews beside agent context) that terminal re-prompting and IDE diffs don't cover; GoModel's edge is a smaller binary and a migration command against several single-binary rivals, with founder-reported benchmarks."
+    },
+    {
+      "order": "AB",
+      "criterion": "moat",
+      "comparison": "Neither has a compounding moat. Draftmux is a thin wrapper on two agent RPC surfaces with no data or network effects. GoModel has more surface area — 41 providers, 45+ contributors, a migration path — but that is re-earnable integration breadth, not lock-in."
+    },
+    {
+      "order": "AB",
+      "criterion": "timing",
+      "comparison": "Both rest on the same broad shift — teams delegating more work to coding agents and routing multi-provider LLM traffic. Draftmux's enabling change (agent RPC surfaces exposing session context) is real but recent and narrow; GoModel's claimed incumbent-turmoil window is unsupported in the evidence."
+    },
+    {
+      "order": "BA",
+      "criterion": "differentiation",
+      "comparison": "Both are incremental. GoModel's edge is a smaller binary and a migration command against strong incumbents (LiteLLM, Bifrost, AgentGateway); Draftmux's edge is a live destination preview that terminal re-prompting and IDE diffs don't offer, but the forked session drops hooks/MCP context, weakening the core promise."
+    },
+    {
+      "order": "BA",
+      "criterion": "moat",
+      "comparison": "Neither has a compounding moat. GoModel has integration breadth, contributors, and a migration path — a head start. Draftmux is a thin wrapper on two RPC surfaces with no data or network effects."
+    },
+    {
+      "order": "BA",
+      "criterion": "timing",
+      "comparison": "GoModel's claimed incumbent-turmoil window (LiteLLM compromises, Portkey stoppage, TensorZero shutdown) is unsupported by the cited evidence. Draftmux's shift — CLI agents now author PR/Slack prose and expose RPC surfaces — is partially supported and datable to the current agent wave."
+    },
+    {
+      "order": "AB",
+      "criterion": "gtm",
+      "comparison": "Neither has a proven paid funnel. Draftmux has a cheap, real distribution surface (Show HN, one-script install, Claude Code/Pi communities) but no payer at all. GoModel has a named self-selecting segment (LiteLLM switchers), a one-command migration, and a stated commercial tier, but pulls are not licenses and no paid customer is named."
+    },
+    {
+      "order": "AB",
+      "criterion": "feasibility",
+      "comparison": "Both are already shipped, so build risk is low for both. Draftmux's risk is dependence on two vendor RPC surfaces plus a known context-loss bug in the fork. GoModel's risk is maintenance across 41 provider APIs and two agent RPC surfaces, mitigated somewhat by 45+ contributors."
+    },
+    {
+      "order": "AB",
+      "criterion": "scale",
+      "comparison": "Draftmux is a free prose editor with no paid tier and a narrow surface; its expansion story (diffs, triage, release notes) is a hypothesis. GoModel has a per-company license that scales without per-seat sales and a gateway position that can expand into governance, routing, and spend control — a more credible path to $100M ARR, though still unproven."
+    },
+    {
+      "order": "BA",
+      "criterion": "gtm",
+      "comparison": "GoModel has a named self-selecting segment (LiteLLM switchers), a one-command migration, and a cheap OSS channel, but no paid customer, no price, and no pull-to-paid conversion. Draftmux has a free install and a Show HN launch, no payer, and no revenue path at all. GoModel is clearly ahead, but neither has a proven funnel."
+    },
+    {
+      "order": "BA",
+      "criterion": "feasibility",
+      "comparison": "Both are already shipped, so build risk is low for both. GoModel's residual risk is sustaining 41 provider integrations and two agent RPC surfaces with a small team; Draftmux's is depending on two vendor RPC surfaces it does not control, with a known context-loss bug. GoModel's risk is a cost curve; Draftmux's is a dependency that can break the core promise."
+    },
+    {
+      "order": "BA",
+      "criterion": "scale",
+      "comparison": "GoModel has a per-company license that scales without per-seat sales and a gateway position that could expand into governance, routing, and observability spend. Draftmux is a free prose editor with no paid tier and a speculative expansion into broader agent-review surfaces. GoModel has a visible path to $100M ARR; Draftmux does not."
+    }
+  ],
+  "research": {
+    "attempts": 4,
+    "found": 12,
+    "kept": 5,
+    "flags": 0,
+    "shortened": 12
+  },
+  "origins": {
+    "E_draftmux_1": "Launch or community discussion",
+    "E_draftmux_2": "Product site · first party",
+    "E_draftmux_3": "Repository",
+    "E_gomodel_1": "Launch or community discussion",
+    "E_gomodel_2": "Product site · first party",
+    "E_gomodel_3": "Product site · first party",
+    "SA1": "Product site · first party",
+    "SA2": "Launch or community discussion",
+    "SA3": "Launch or community discussion",
+    "SB1": "Launch or community discussion",
+    "SB2": "Launch or community discussion"
+  }
+}

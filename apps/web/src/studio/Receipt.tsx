@@ -1,0 +1,63 @@
+import type { FilmShot } from "../data/demo-bundle.js";
+import { criteria, corner, score, type Episode } from "./format.js";
+
+export function SourceFile({ episode, shot, revealed }: { episode: Episode; shot: FilmShot; revealed: boolean }) {
+  const record = episode.record;
+  const check = shot.factCheck;
+  return <article className="fn-receipt">
+    <p className="fn-over">{episode.names[corner(shot.fighter)]}　/　{criteria[shot.criterion]}　/　{shot.id}</p>
+    <h3>{shot.headline}</h3>
+    <p>{shot.claim}</p>
+    <span className="fn-over">{shot.estimate ? "Fighter estimate" : "Fighter claim"}　·　{shot.evidence.length} citation{shot.evidence.length === 1 ? "" : "s"}</span>
+    {(!check || check.fabricated || check.numberContradicted) && <strong className="fn-flag">
+      {check?.numberContradicted ? "A cited figure was contradicted." : check?.fabricated ? "The check identified a citation problem." : "No recorded check."}
+    </strong>}
+    {shot.evidence.length === 0 && <p>No source attached. Treat this as an argument to test.</p>}
+    {shot.evidence.map((id) => {
+      const source = record.film.evidence.find((e) => e.id === id);
+      if (!source) return <p key={id}>{id} · This reference is missing.</p>;
+      const fact = check?.perEvidence.find((f) => f.evidenceId === id);
+      const link = /^https?:\/\//i.test(source.url) ? source.url : null;
+      return <section key={id}>
+        <div className="fn-over">{source.foundBy.kind === "scouting" ? "Scout" : "Launch file"}　/　{record.origins[id] || "Source"}　/　{id}</div>
+        <h4>{link ? <a href={link} target="_blank" rel="noreferrer">{source.title} ↗</a> : source.title}</h4>
+        <p>{source.snippet}</p>
+        <small>Saved {source.retrievedAt.slice(0,10)} · Static excerpt</small>
+        <p className="fn-check" data-support={fact?.verdict}>
+          <b>AI check · {fact?.verdict ?? "unchecked"}</b> {fact?.note}
+        </p>
+      </section>;
+    })}
+    {revealed && shot.verdict && <section><b>Judge · {shot.verdict.verdict}</b><p>{shot.verdict.note}</p></section>}
+  </article>;
+}
+
+export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: (id: string) => void }) {
+  const { record, names } = episode;
+  const { research, resolution } = record;
+  return <div className="fn-scorebook">
+    <h2>How the judges got there</h2>
+    <p>Two passes use the same rubric with the speaking order reversed. Each score is out of ten. Weights total 100. The gap includes backfire penalties. Ring health is scaled for the show.</p>
+    {research && <p>Scouts made {research.attempts} retrieval attempts, found {research.found} excerpts and kept {research.kept}. {research.shortened} volleys hit a word limit. {research.flags} judge passes flagged an instruction.</p>}
+    {record.film.rounds.map((r) => <section key={r.round}>
+      <h3>Round {r.round}</h3>
+      <div className="fn-row fn-over"><span>Criterion</span><span>{names[0]}</span><span>{names[1]}</span></div>
+      {r.criteria.map((item) => <details key={item.criterion}>
+        <summary><div className="fn-row">
+          <span>{criteria[item.criterion]} · {item.weight}% {item.unstable ? "△" : ""} <small>＋</small></span>
+          <b>{score(item.scores.A.final)}</b><b>{score(item.scores.B.final)}</b>
+        </div></summary>
+        {(["AB", "BA"] as const).map((order) => {
+          const note = record.notes.find((n) => n.criterion === item.criterion && n.order === order);
+          return <p key={order}><b>{names[order === "AB" ? 0 : 1]} first · {item.scores.A[order]} / {item.scores.B[order]}</b> {note?.comparison}</p>;
+        })}
+      </details>)}
+    </section>)}
+    {resolution.tiebreak?.map((row) => <p key={row.strategy}>Tiebreak · {row.strategy.replaceAll("_"," ")} · {row.result}</p>)}
+    <h3>Every argument</h3>
+    {record.film.shots.map((shot) => <button className="fn-argument" key={shot.id} onClick={() => inspect(shot.id)}>
+      <span className="fn-over">{shot.id} / {names[corner(shot.fighter)]}</span> {shot.headline} ↗
+    </button>)}
+    <p className="fn-meta">Recording {record.matchId} · {record.date?.slice(0,10) ?? "Tower replay"}<br/>Build {record.buildHash ?? "unavailable in this replay"}</p>
+  </div>;
+}

@@ -1,0 +1,1914 @@
+{
+  "matchId": "fight-night-habit-card1",
+  "status": "complete",
+  "ids": [
+    "kanly",
+    "device"
+  ],
+  "film": {
+    "rounds": [
+      {
+        "round": 1,
+        "criteria": [
+          {
+            "criterion": "problem",
+            "weight": 15,
+            "scores": {
+              "A": {
+                "AB": 6,
+                "BA": 6,
+                "final": 6
+              },
+              "B": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 3
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "market",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              },
+              "B": {
+                "AB": 4,
+                "BA": 5,
+                "final": 4.5
+              }
+            },
+            "damageTo": {
+              "A": 0.6,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "wtp",
+            "weight": 8,
+            "scores": {
+              "A": {
+                "AB": 2,
+                "BA": 2,
+                "final": 2
+              },
+              "B": {
+                "AB": 1,
+                "BA": 2,
+                "final": 1.5
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 0.4
+            },
+            "unstable": false
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "criteria": [
+          {
+            "criterion": "differentiation",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 5,
+                "BA": 5,
+                "final": 5
+              },
+              "B": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 1.2
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "moat",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 3,
+                "BA": 3,
+                "final": 3
+              },
+              "B": {
+                "AB": 3,
+                "BA": 3,
+                "final": 3
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "timing",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 2,
+                "BA": 3,
+                "final": 2.5
+              },
+              "B": {
+                "AB": 2,
+                "BA": 3,
+                "final": 2.5
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 0
+            },
+            "unstable": false
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "criteria": [
+          {
+            "criterion": "gtm",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 6,
+                "BA": 5,
+                "final": 5.5
+              },
+              "B": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 1.8
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "feasibility",
+            "weight": 11,
+            "scores": {
+              "A": {
+                "AB": 8,
+                "BA": 8,
+                "final": 8
+              },
+              "B": {
+                "AB": 6,
+                "BA": 7,
+                "final": 6.5
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 1.65
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "scale",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 2,
+                "BA": 2,
+                "final": 2
+              },
+              "B": {
+                "AB": 3,
+                "BA": 4,
+                "final": 3.5
+              }
+            },
+            "damageTo": {
+              "A": 1.5,
+              "B": 0
+            },
+            "unstable": false
+          }
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "id": "r1.v1.A.s1",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "problem",
+        "headline": "2,136 kanji is a mandated, months-long grind",
+        "claim": "All 2,136 jōyō kanji are a fixed, mandated curriculum for JLPT and Japanese schooling, and learners routinely pay for WaniKani or Kanji Study to get through it; Kanly's adaptive placement and component breakdowns target that recurring, months-long grind. Limit: launch engagement is cited only as [engagement], so demand is inferred from the defined curriculum and paid analogs, not measured.",
+        "evidence": [
+          "E_kanly_2",
+          "E_kanly_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Supports 2136 kanji, components, level-finding; no mandate, JLPT, schooling, or paid analogs."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "partial",
+              "note": "Supports adaptive level estimation and launch engagement; no curriculum mandate or paying learners."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Curriculum size supported (E_kanly_2); mandate and paid analogs unsupported."
+        }
+      },
+      {
+        "id": "r1.v1.A.s2",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "market",
+        "headline": "Niche spend pool, growing but small",
+        "claim": "Bottom-up: Japanese learners number in the low millions worldwide, and kanji-app spending per learner is modest, so a free, no-account tool reaches maybe $50–200M of addressable spend — niche, not $2B. Growth is real (Japanese study is rising) but the paid slice is small. Estimate from learner counts and paid analogs; no sourced market figure in the locker.",
+        "evidence": [
+          "E_kanly_2"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "unsupported",
+              "note": "Only lists 2136 kanji and features; no learner counts, spending, market size, or growth."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Honest niche estimate, but no sourced learner counts or spend."
+        }
+      },
+      {
+        "id": "r1.v1.A.s3",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "wtp",
+        "headline": "No payer: free by design, forever",
+        "claim": "Kanly is free, open-source, and accountless, with no paid tier, so no one pays for Kanly itself; WaniKani's subscription proves the payer exists but Kanly captures none of it.",
+        "evidence": [
+          "E_kanly_2",
+          "E_kanly_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Supports free; does not mention accounts, paid tier, or WaniKani payer."
+            },
+            {
+              "evidenceId": "E_kanly_3",
+              "verdict": "partial",
+              "note": "Supports open-source only; no free/accountless terms or WaniKani subscription evidence."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Correct: free and open-source, no payer (E_kanly_2, E_kanly_3)."
+        }
+      },
+      {
+        "id": "r1.v1.B.s1",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "problem",
+        "headline": "Every session starts at a paywall or a dated free tool",
+        "claim": "Home recordists hit the paywall every time they open their DAW: Ableton Live, Logic and FL Studio are the standard tools, and the free tier of this market is LMMS and Ardour, which the dossier flags as dated or lacking modern linear workflow polish.",
+        "evidence": [
+          "E_device_1",
+          "E_device_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_1",
+              "verdict": "unsupported",
+              "note": "Shows personal studio origin; no incumbents, paywall, LMMS or Ardour mention."
+            },
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports free open-source Device; does not support standard tools or dated free tier claim."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Paywall framing overstated; LMMS/Ardour and incumbent claims unsupported."
+        }
+      },
+      {
+        "id": "r1.v1.B.s2",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "Kanly's problem is real but self-paced, with no deadline",
+        "claim": "Kanly's own creator says he built it after struggling to find kanji materials that resonated with him (SB1) — a self-described personal search, not a demonstrated budget. Kanji learners already have WaniKani, Anki and Kanji Study; the pain is real but self-paced, with no deadline forcing a switch.",
+        "evidence": [
+          "SB1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "partial",
+              "note": "Supports personal struggle creating material; no mention of competitors, budget, or deadline."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SB1 supports personal search; no deadline point is fair."
+        }
+      },
+      {
+        "id": "r1.v1.B.s3",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "market",
+        "headline": "Free DAW reaches a large base but captures no revenue",
+        "claim": "Bottom-up: Device is free, so the reachable market is the installed base of independent musicians and producers on three OSes who currently buy or pirate DAW licenses. That is a large, growing population, but Device captures $0 of it directly; the sizing is an estimate built on the existence of paid incumbents, not on sourced revenue figures.",
+        "evidence": [
+          "E_device_2"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports free open-source status; no installed base size, growth, OS, or incumbent sales evidence."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s3",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Honest that Device captures $0; sizing unsourced."
+        }
+      },
+      {
+        "id": "r1.v2.A.s1",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "problem",
+        "headline": "No deadline, but daily grind and paid analogs",
+        "claim": "Conceded: no deadline forces a switch, and the personal origin is real. But the grind recurs daily for months across a fixed 2,136-character curriculum, and learners already pay WaniKani subscriptions for it — that is active spending, not a shrug. Limit: the locker holds no WaniKani price or subscriber figure.",
+        "evidence": [
+          "E_kanly_2",
+          "E_kanly_1"
+        ],
+        "estimate": true,
+        "respondsTo": "r1.v1.B.s2",
+        "factCheck": {
+          "shotId": "r1.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Supports 2136 kanji and spaced repetition; no daily grind duration or WaniKani payment."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "unsupported",
+              "note": "Shows launch and adaptive approach; no daily grind, curriculum size, or paid subscriptions."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Concedes no deadline; daily grind supported, WaniKani payment unsourced."
+        }
+      },
+      {
+        "id": "r1.v2.A.s2",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "market",
+        "headline": "Free doesn't shrink the reachable market",
+        "claim": "Conceded: free means $0 captured directly, and I flagged that myself. But the rubric sizes the reachable market, not revenue booked; the same logic applies to Device, whose free model also captures nothing. The difference is that kanji learners demonstrably pay WaniKani today, while Device's free tier competes against Reaper's cheap license.",
+        "evidence": [
+          "E_kanly_2",
+          "E_device_2"
+        ],
+        "estimate": false,
+        "respondsTo": "r1.v1.B.s3",
+        "factCheck": {
+          "shotId": "r1.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Supports Kanly free; no evidence learners pay WaniKani."
+            },
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports Device free open-source; no Reaper cheap license competition mentioned."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Fair point that free doesn't shrink reach; WaniKani payment still unsupported."
+        }
+      },
+      {
+        "id": "r1.v2.A.s3",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "Pre-alpha DAW can't carry a finished song",
+        "claim": "Device's own dossier concedes the free tier is LMMS and Ardour, and its v0.5 is pre-alpha. A home recordist with a half-finished song cannot ship on pre-alpha software, and Reaper sells a full license for $60 — so the paywall framing overstates urgency. Limit: no sourced pricing in the locker for either.",
+        "evidence": [
+          "E_device_2",
+          "E_device_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports free pre-alpha v0.5; no LMMS/Ardour free tier or Reaper $60 price."
+            },
+            {
+              "evidenceId": "E_device_1",
+              "verdict": "unsupported",
+              "note": "Mentions v0.5 personal studio origins; no pre-alpha, LMMS/Ardour, shipping limits, or Reaper price."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s3",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Pre-alpha and Reaper price unsourced, but pre-alpha status is in dossier."
+        }
+      },
+      {
+        "id": "r1.v2.B.s1",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "wtp",
+        "headline": "Free DAW, but it hosts paid plugins",
+        "claim": "Conceded: Device is AGPL with no paid tier, so it captures no license revenue directly (E_device_2).",
+        "evidence": [
+          "E_device_2",
+          "E_device_1"
+        ],
+        "estimate": true,
+        "respondsTo": "r1.v1.A.s3",
+        "factCheck": {
+          "shotId": "r1.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "supported",
+              "note": "States free and open-source AGPL DAW, implying no paid license revenue."
+            },
+            {
+              "evidenceId": "E_device_1",
+              "verdict": "supported",
+              "note": "States free open-source DAW, corroborating free AGPL status."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s1",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Concedes no direct revenue; E_device_2 supports AGPL free status."
+        }
+      },
+      {
+        "id": "r1.v2.B.s2",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "Real pain, but no deadline forces a switch",
+        "claim": "Kanly's problem is real but self-paced: the creator's own account is a personal search for materials that resonated with him (SB1), and learners already have WaniKani, Anki and Kanji Study. A free, accountless tool with no deadline behind it competes against tools people already pay for and stick with.",
+        "evidence": [
+          "SB1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "partial",
+              "note": "Supports personal search for resonant materials; no mention of WaniKani, Anki, Kanji Study, payment or retention."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Same no-deadline point; competitor list unsupported by SB1."
+        }
+      },
+      {
+        "id": "r1.v2.B.s3",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "market",
+        "headline": "Large reachable base, zero direct capture",
+        "claim": "Bottom-up: Device's reachable base is independent musicians and producers on macOS, Windows and Linux who today buy or pirate a DAW license. That population is large and growing, but Device captures $0 directly — this is an estimate built on the existence of paid incumbents, not sourced revenue figures, and the locker contains no market number.",
+        "evidence": [
+          "E_device_2"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports free status implying $0 capture; does not support platforms, piracy, population size or growth."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s3",
+          "verdict": "glancing",
+          "impact": 1,
+          "note": "Duplicate of r1.v1.B.s3; same unsourced estimate."
+        }
+      },
+      {
+        "id": "r2.v1.A.s1",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "differentiation",
+        "headline": "Zero-friction, adaptive, component-based — the underserved segment",
+        "claim": "Kanly's one real edge is the dimension WaniKani and Anki don't serve: an accountless, offline PWA that estimates your level and skips known kanji, with the full 2,136 jōyō set broken into radicals and components (E_kanly_2, E_kanly_1). Limit: no retention or completion data exists in the locker, so this is a feature claim, not a measured advantage.",
+        "evidence": [
+          "E_kanly_2",
+          "E_kanly_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Supports level-skipping, components, all 2136 joyo; not offline, accountless, or competitor gap."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "partial",
+              "note": "Supports adaptive estimation, offline PWA, zero accounts; not 2136 set or competitor gap."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_kanly_1/E_kanly_2 support features; competitor gap and retention unproven."
+        }
+      },
+      {
+        "id": "r2.v1.A.s2",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "A DAW matching features free tools already have",
+        "claim": "Device's own site lists 44 built-in instruments, plugin hosting and Ableton set export (E_device_2, E_device_3) — features Reaper, Ardour and LMMS already ship, several free. Its v0.5 is pre-alpha, so the differentiator is polish that isn't proven yet. Limit: the locker has no comparison data on workflow quality.",
+        "evidence": [
+          "E_device_2",
+          "E_device_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r2.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports 44 instruments, Ableton export, pre-alpha v0.5; not plugin hosting or rival features."
+            },
+            {
+              "evidenceId": "E_device_3",
+              "verdict": "unsupported",
+              "note": "Only describes C++ engine and Rust interface; bears on none of listed features."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_device_2 supports features and pre-alpha; rival feature parity is inference."
+        }
+      },
+      {
+        "id": "r2.v1.A.s3",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "moat",
+        "headline": "Open source, no accounts: nothing to lock in",
+        "claim": "Kanly's moat is thin: an open-source codebase (E_kanly_3) anyone can fork, built on a character-composition method adapted from Hanly (E_kanly_1). No accounts means no stored progress, no streaks, no social graph — nothing that raises switching costs. It is a head start, not a defensible position.",
+        "evidence": [
+          "E_kanly_3",
+          "E_kanly_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_3",
+              "verdict": "partial",
+              "note": "Supports open-source codebase; forkability and switching-cost inference not explicitly stated."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "partial",
+              "note": "Supports Hanly adaptation and zero accounts; no stored-progress or lock-in details stated."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_kanly_3/E_kanly_1 support open source and no accounts; forkability inferred."
+        }
+      },
+      {
+        "id": "r2.v1.B.s1",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "Kanly's differentiator is one person's mnemonics",
+        "claim": "Kanly's structural breakdown and adaptive placement are real differentiators, but its own creator says he adapted Hanly's approach and wrote mnemonics that are 'idiosyncratic, or refer to my native Polish' (SB1). A learner switching from WaniKani trades a polished, paid curriculum for one person's idiosyncratic mnemonics, and the locker shows no retention data.",
+        "evidence": [
+          "SB1",
+          "E_kanly_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "supported",
+              "note": "States adapted Hanly idea and mnemonics idiosyncratic or Polish-referencing."
+            },
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Supports parts-based learning and level-finding skipping known material, not retention or WaniKani comparison."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s1",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SB1 directly supports idiosyncratic Polish mnemonics; retention gap real."
+        }
+      },
+      {
+        "id": "r2.v1.B.s2",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "differentiation",
+        "headline": "Modern linear workflow is the gap free DAWs leave",
+        "claim": "Device's edge is not 'cheaper' — it is a GPU-drawn Rust UI on a real-time C++ engine with 44 built-in devices, loop comping, and Ableton Live set export (E_device_2, E_device_3). That is a modern linear workflow the dossier identifies as missing from dated free tools like LMMS and Ardour. Limit: the locker contains no head-to-head benchmark against those tools.",
+        "evidence": [
+          "E_device_2",
+          "E_device_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports 44 devices, loop comping, Ableton export; not missing-from-LMMS/Ardour gap claim."
+            },
+            {
+              "evidenceId": "E_device_3",
+              "verdict": "partial",
+              "note": "Supports GPU-drawn Rust UI and real-time C++ engine; not workflow gap versus competitors."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_device_2/E_device_3 support features; LMMS/Ardour gap unverified."
+        }
+      },
+      {
+        "id": "r2.v1.B.s3",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "moat",
+        "headline": "Songs create lock-in; flashcards don't",
+        "claim": "Conceded: AGPL with no paid tier means Device earns nothing directly (E_device_2). What it does build is switching cost — project files, loop comping, automation, and 44 devices that a producer's songs live inside.",
+        "evidence": [
+          "E_device_2",
+          "E_kanly_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports AGPL free status and listed features; switching-cost lock-in is inference."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "unsupported",
+              "note": "About Kanly launch features, unrelated to Device pricing or lock-in."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "E_device_2 supports AGPL and features; switching-cost lock-in is inference."
+        }
+      },
+      {
+        "id": "r2.v2.A.s1",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "differentiation",
+        "headline": "Concede the mnemonics; the structure is the edge",
+        "claim": "Conceded: the mnemonics are idiosyncratic and Polish-referencing. But Kanly's differentiation is structural, not mnemonic: radicals, components, adaptive level-skipping and an offline accountless PWA across all 2,136 jōyō kanji (E_kanly_2, E_kanly_1). Mnemonics are the replaceable layer; the decomposition and placement engine is the product.",
+        "evidence": [
+          "E_kanly_2",
+          "E_kanly_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.B.s1",
+        "factCheck": {
+          "shotId": "r2.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Supports radicals, components, level-skipping, 2136 kanji; not Polish mnemonics or idiosyncratic claim."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "partial",
+              "note": "Supports adaptive level, offline PWA, zero accounts; not Polish mnemonics or 2136 count."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Concedes mnemonics; structural edge supported by E_kanly_1/E_kanly_2."
+        }
+      },
+      {
+        "id": "r2.v2.A.s2",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "moat",
+        "headline": "Portable formats undercut Device's own lock-in claim",
+        "claim": "Conceded: Device builds switching cost through project files and songs. But its own site advertises Ableton Live set export (E_device_2) — the project format is deliberately portable, so lock-in is weakened by design. And AGPL means a fork can strip any paid tier, so no revenue-funded moat can form.",
+        "evidence": [
+          "E_device_2"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.B.s3",
+        "factCheck": {
+          "shotId": "r2.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports AGPL and Ableton export; fork stripping paid tier and weakened lock-in are inferences, not stated."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_device_2 supports Ableton export and AGPL; lock-in weakening is inference."
+        }
+      },
+      {
+        "id": "r2.v2.A.s3",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "Polish is the claim, and pre-alpha hasn't proven it",
+        "claim": "Device's differentiation is polish on features Reaper, Ardour and LMMS already ship, several free (E_device_2, E_device_3). Polish is the hardest claim to prove and the easiest to copy; v0.5 is pre-alpha, so the claimed modern workflow is unvalidated. Limit: the locker has no head-to-head workflow benchmark.",
+        "evidence": [
+          "E_device_2",
+          "E_device_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r2.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports free pre-alpha v0.5 features; does not mention Reaper, Ardour, LMMS or their features."
+            },
+            {
+              "evidenceId": "E_device_3",
+              "verdict": "unsupported",
+              "note": "Only describes Device engine/interface; no competitor comparison or workflow benchmark."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s3",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Polish claim unvalidated at pre-alpha; no benchmark in locker."
+        }
+      },
+      {
+        "id": "r2.v2.A.s4",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "moat",
+        "headline": "Honest moat: head start, with one unbuilt path",
+        "claim": "Kanly's moat is thin — open-source code (E_kanly_3), no accounts,",
+        "evidence": [
+          "E_kanly_3",
+          "E_kanly_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r2.v2.A.s4",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_3",
+              "verdict": "supported",
+              "note": "Repository snippet states open-source Kanly codebase."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "supported",
+              "note": "States zero accounts, matching no-accounts part of claim."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s4",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Truncated claim; E_kanly_3/E_kanly_1 support open source and no accounts."
+        }
+      },
+      {
+        "id": "r2.v2.B.s1",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "differentiation",
+        "headline": "Conceded on features; the bet is workflow polish",
+        "claim": "Conceded: Reaper, Ardour and LMMS already ship instruments, plugin hosting and export, and Device is pre-alpha (E_device_2). The distinction is that Reaper is paid and Ardour/LMMS are dated on linear workflow; Device's bet is polish on a GPU-drawn Rust UI over a real-time C++ engine (E_device_3).",
+        "evidence": [
+          "E_device_2",
+          "E_device_3"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.A.s2",
+        "factCheck": {
+          "shotId": "r2.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports Device pre-alpha and features, not competitors Reaper/Ardour/LMMS capabilities."
+            },
+            {
+              "evidenceId": "E_device_3",
+              "verdict": "partial",
+              "note": "Supports GPU-drawn Rust UI and C++ engine, not Reaper paid or dated workflows."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Concedes feature parity; polish bet rests on E_device_3, unbenchmarked."
+        }
+      },
+      {
+        "id": "r2.v2.B.s2",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "moat",
+        "headline": "Browser-stored progress is a small switching cost",
+        "claim": "Conceded: AGPL code is forkable and no accounts means no server-side lock-in (E_kanly_3). But the real switching cost is the learner's own progress data, and Kanly stores it in the browser (E_kanly_1) — so a fork cannot inherit it, and a learner who has spent months on 2,136 kanji will not restart. That is a modest moat, not nothing.",
+        "evidence": [
+          "E_kanly_1",
+          "E_kanly_3"
+        ],
+        "estimate": true,
+        "respondsTo": "r2.v1.A.s3",
+        "factCheck": {
+          "shotId": "r2.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "partial",
+              "note": "Supports zero accounts and PWA, not browser-stored progress or 2,136 kanji."
+            },
+            {
+              "evidenceId": "E_kanly_3",
+              "verdict": "partial",
+              "note": "Shows open-source codebase, not AGPL terms or absence of server lock-in."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "E_kanly_1 supports no accounts; browser-stored progress not evidenced."
+        }
+      },
+      {
+        "id": "r2.v2.B.s3",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "Idiosyncratic mnemonics undercut the learning differentiator",
+        "claim": "Kanly's own creator says the mnemonics are 'idiosyncratic, or refer to my native Polish' (SB1), and the method is adapted from Hanly rather than invented (E_kanly_1). For a learner paying WaniKani today, that is a quality downgrade on the one thing that determines whether memorization sticks. Limit: no retention data exists either way.",
+        "evidence": [
+          "SB1",
+          "E_kanly_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SB1",
+              "verdict": "supported",
+              "note": "Creator explicitly calls mnemonics idiosyncratic or referring to native Polish."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "supported",
+              "note": "States creator adapted Hanly's character-composition approach for kanji."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SB1 and E_kanly_1 directly support idiosyncratic mnemonics and Hanly adaptation."
+        }
+      },
+      {
+        "id": "r3.v1.A.s1",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "gtm",
+        "headline": "Show HN plus kanji forums: cheap, short-cycle channel",
+        "claim": "Kanly's first 1,000 users have a cheap, short channel: the Show HN launch already reached [engagement] (E_kanly_1), and r/LearnJapanese and the WaniKani/Anki communities are where kanji learners actively search. The limit: the locker records no signup count, so this is a named channel, not measured conversion.",
+        "evidence": [
+          "E_kanly_1",
+          "E_kanly_2"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "supported",
+              "note": "Shows Show HN launch reaching engagement; no signup or conversion data."
+            },
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "unsupported",
+              "note": "Product description only; no forums, search activity, cheapness, or cycle length."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_kanly_1 supports launch; forum channel is a reasonable but unmeasured estimate."
+        }
+      },
+      {
+        "id": "r3.v1.A.s2",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "gtm",
+        "headline": "Pre-alpha install friction blocks the first 1,000",
+        "claim": "Device's first 10 users must download and install binaries for three OSes and trust a pre-alpha project file with their songs (E_device_2, E_device_1). Kanly needs one click in a browser with no account; Device adds install friction and data-loss risk at exactly the moment a musician is deciding whether to switch.",
+        "evidence": [
+          "E_device_2",
+          "E_device_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "States pre-alpha v0.5 DAW; does not state binary downloads or project-file trust risk."
+            },
+            {
+              "evidenceId": "E_device_1",
+              "verdict": "partial",
+              "note": "States Mac, Windows and Linux versions for songs; does not state install friction or data-loss risk."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Install friction and pre-alpha trust risk are fair; E_device_2 partially supports."
+        }
+      },
+      {
+        "id": "r3.v1.A.s3",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "feasibility",
+        "headline": "Shipped, not proposed: content is the only risk",
+        "claim": "Kanly's v1 already exists: all 2,136 jōyō kanji decomposed into radicals and components, adaptive placement, offline PWA, and a companion e-ink repo (E_kanly_2, E_kanly_3). No audio engine, no real-time constraints, no plugin compatibility matrix — the remaining risk is content quality, not feasibility.",
+        "evidence": [
+          "E_kanly_2",
+          "E_kanly_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Supports all 2136 kanji, components, level-finding; no offline PWA or decomposition completeness stated."
+            },
+            {
+              "evidenceId": "E_kanly_3",
+              "verdict": "partial",
+              "note": "Supports codebase and companion e-ink repo; does not support other claimed features or risk conclusion."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_kanly_2/E_kanly_3 support shipped content; risk framing is fair."
+        }
+      },
+      {
+        "id": "r3.v1.A.s4",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "feasibility",
+        "headline": "Real-time audio engine is the hardest six months",
+        "claim": "Device is a real-time C++ audio engine plus a",
+        "evidence": [
+          "E_device_3",
+          "E_device_2"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v1.A.s4",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_3",
+              "verdict": "supported",
+              "note": "Directly states real-time C++ engine and GPU-drawn Rust interface DAW."
+            },
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "unsupported",
+              "note": "Lists DAW features and pre-alpha status; does not mention real-time C++ engine."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s4",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Truncated claim; real-time engine is hard but already shipped per E_device_3."
+        }
+      },
+      {
+        "id": "r3.v1.B.s1",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "gtm",
+        "headline": "Show HN plus Ableton export is a built-in referral loop",
+        "claim": "Device's launch ran on Show HN (E_device_1), and its own site lists Ableton Live set export (E_device_2) — so a producer's first song can leave into a tool their collaborators already use, which is the referral loop. Limit: the locker shows launch engagement only as [engagement], so conversion to retained users is unmeasured.",
+        "evidence": [
+          "E_device_1",
+          "E_device_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_1",
+              "verdict": "partial",
+              "note": "Shows Show HN launch; does not show referral loop or retention."
+            },
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Shows Ableton Live set export; loop and collaborator use are inference, unmeasured."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Referral-loop claim is an inference; Ableton export is an exit, not acquisition."
+        }
+      },
+      {
+        "id": "r3.v1.B.s2",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "gtm",
+        "headline": "Kanly's only named channel is one launch post",
+        "claim": "Kanly's channel is the same Show HN post (E_kanly_1) and nothing else in the locker: no community, no teacher or school distribution, no reason a learner arrives after launch day. Its own creator frames the origin as a personal need (SB1), which is a builder's motivation, not a repeatable channel. Limit: no traffic or signup data is in the locker.",
+        "evidence": [
+          "E_kanly_1",
+          "SB1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "partial",
+              "note": "Shows Show HN launch; absence of other channels not proven by snippet."
+            },
+            {
+              "evidenceId": "SB1",
+              "verdict": "supported",
+              "note": "Creator frames origin as personal need learning Japanese."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Correct that only Show HN is evidenced; absence of other channels not proven."
+        }
+      },
+      {
+        "id": "r3.v1.B.s3",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "feasibility",
+        "headline": "The hard audio engine is already shipped, not proposed",
+        "claim": "Device already ships cross-platform binaries with a real-time C++ engine and GPU-drawn Rust UI (E_device_3), hosts AU/VST3/CLAP plugins, and exports stems, MIDI and Ableton sets (E_device_2).",
+        "evidence": [
+          "E_device_2",
+          "E_device_3"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Shows stems, MIDI, Ableton export; plugin hosting not in this snippet."
+            },
+            {
+              "evidenceId": "E_device_3",
+              "verdict": "supported",
+              "note": "Repository states cross-platform, real-time C++ engine, GPU-drawn Rust UI."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_device_3 supports shipped engine; plugin hosting only partially supported."
+        }
+      },
+      {
+        "id": "r3.v2.A.s1",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "gtm",
+        "headline": "Fair: one launch post; but search is repeatable",
+        "claim": "The attack is fair: the locker shows only the Show HN post (E_kanly_1), no teacher or school channel. But the channel is not one-shot — kanji learners search continuously, and a free, no-account PWA (E_kanly_2) is linkable in every forum answer, so each search query is a fresh entry point. Limit: no traffic data in the locker.",
+        "evidence": [
+          "E_kanly_1",
+          "E_kanly_2"
+        ],
+        "estimate": true,
+        "respondsTo": "r3.v1.B.s2",
+        "factCheck": {
+          "shotId": "r3.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "partial",
+              "note": "Shows Show HN launch, PWA offline, zero accounts; no teacher channel or repeat search evidence."
+            },
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Shows free kanji product; does not show continuous searching or forum linkability."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Concedes one-shot launch; repeat-search argument is plausible but unevidenced."
+        }
+      },
+      {
+        "id": "r3.v2.A.s2",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "gtm",
+        "headline": "Ableton export is an exit, not a referral loop",
+        "claim": "Device's Ableton export (E_device_2) helps a user leave, not invite a collaborator — the file lands in Ableton, where the recipient stays. A referral loop needs the recipient to arrive at Device; nothing in the locker shows that. Limit: no retention or collaborator data exists either way.",
+        "evidence": [
+          "E_device_2"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Confirms Ableton Live set export exists; does not state exit versus referral-loop effect."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Correctly reframes Ableton export as exit, not referral; E_device_2 partial."
+        }
+      },
+      {
+        "id": "r3.v2.A.s3",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "feasibility",
+        "headline": "Engine ships; project-format stability is the open risk",
+        "claim": "Concede: the audio engine ships (E_device_3), so feasibility is real. But the risk moved to project-format stability and long-term maintenance, which the dossier records commenters flagging for a pre-alpha v0.5 (E_device_2). Kanly's remaining risk is content quality — no real-time constraints, no plugin matrix.",
+        "evidence": [
+          "E_device_2",
+          "E_device_3",
+          "E_kanly_2"
+        ],
+        "estimate": true,
+        "respondsTo": "r3.v1.B.s3",
+        "factCheck": {
+          "shotId": "r3.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Confirms pre-alpha v0.5 and export; no commenters flagging format stability or maintenance."
+            },
+            {
+              "evidenceId": "E_device_3",
+              "verdict": "partial",
+              "note": "Describes real-time C++ engine in repository; shipping status not explicitly stated."
+            },
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "partial",
+              "note": "Shows kanji content features; does not address constraints, plugin matrix, or remaining risk."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Concedes engine ships; format-stability risk is from dossier, not E_device_2."
+        }
+      },
+      {
+        "id": "r3.v2.B.s1",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "gtm",
+        "headline": "Install friction is real; project-file trust is the actual gate",
+        "claim": "Fair: Device is pre-alpha and needs an install (E_device_2). But musicians already download installers for every DAW they use, and the real trust gate is project-file stability, which the HN thread flagged — so the mitigation is a documented file format plus export to WAV/MIDI/Ableton (E_device_2), not a browser tab.",
+        "evidence": [
+          "E_device_2"
+        ],
+        "estimate": false,
+        "respondsTo": "r3.v1.A.s2",
+        "factCheck": {
+          "shotId": "r3.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "partial",
+              "note": "Supports pre-alpha and WAV/MIDI/Ableton export; install need, musician habits, HN trust flag unstated."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Softens install-friction attack; export mitigation is real but trust gate unproven."
+        }
+      },
+      {
+        "id": "r3.v2.B.s2",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "feasibility",
+        "headline": "Hardest part is shipped; remaining risk is polish",
+        "claim": "Granted: the audio engine is hard, and it is already built — cross-platform binaries, real-time C++ engine, GPU-drawn Rust UI (E_device_3). That is the opposite of feasibility risk. What remains is polish and maintenance, and the honest limit is that v0.5 is pre-alpha (E_device_2), so the six-month question is stability, not whether the core exists.",
+        "evidence": [
+          "E_device_2",
+          "E_device_3"
+        ],
+        "estimate": false,
+        "respondsTo": "r3.v1.A.s4",
+        "factCheck": {
+          "shotId": "r3.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_device_2",
+              "verdict": "supported",
+              "note": "States pre-alpha v0.5 DAW, matching claim limit."
+            },
+            {
+              "evidenceId": "E_device_3",
+              "verdict": "supported",
+              "note": "States cross-platform, real-time C++ engine, GPU-drawn Rust interface."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Neutralizes 'hardest six months' attack: engine already shipped per E_device_3."
+        }
+      },
+      {
+        "id": "r3.v2.B.s3",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "scale",
+        "headline": "Free no-account PWA has no path past hobby scale",
+        "claim": "Kanly's feasibility edge is real but bounded: the 2,136-kanji content exists (E_kanly_2), so it is buildable.",
+        "evidence": [
+          "E_kanly_2",
+          "E_kanly_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_kanly_2",
+              "verdict": "supported",
+              "note": "Product site states free, all 2136 joyo kanji."
+            },
+            {
+              "evidenceId": "E_kanly_1",
+              "verdict": "unsupported",
+              "note": "Mentions PWA zero accounts but not 2,136-kanji content."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Truncated; concedes buildability but no scale argument actually made."
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E_kanly_1",
+        "url": "https://news.ycombinator.com/item?id=50690132",
+        "title": "Show HN: Learn Japanese kanji by understanding their parts",
+        "snippet": "Show HN launch reaching [engagement] and [engagement]; creator [submitter] adapted Hanly's character-composition approach for kanji with adaptive level estimation, PWA offline support, and zero accounts.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_kanly"
+        }
+      },
+      {
+        "id": "E_kanly_2",
+        "url": "https://p.migdal.pl/kanly/",
+        "title": "Kanly: learn kanji from their parts",
+        "snippet": "Learn Japanese kanji from their parts: radicals, components, mnemonics and spaced repetition. Finds your level and skips what you know. Free, all 2136 jōyō kanji.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_kanly"
+        }
+      },
+      {
+        "id": "E_kanly_3",
+        "url": "https://github.com/stared/kanly",
+        "title": "GitHub - [submitter]/kanly",
+        "snippet": "Open-source Kanly codebase alongside companion e-ink repository [submitter]/kanly-inkplate.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_kanly"
+        }
+      },
+      {
+        "id": "E_device_1",
+        "url": "https://news.ycombinator.com/item?id=50704595",
+        "title": "Show HN: Device, a free open-source DAW for Mac, Windows and Linux",
+        "snippet": "Show HN launch reaching [engagement] and [engagement]; creator [submitter] explains v0.5 began as a personal studio for writing and mixing songs with AU, VST3, and CLAP plugin support.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_device"
+        }
+      },
+      {
+        "id": "E_device_2",
+        "url": "https://devicedaw.github.io/",
+        "title": "Device — Your studio. No subscription.",
+        "snippet": "Free and open-source (AGPL) pre-alpha v0.5 DAW featuring piano roll, loop take comping, LFO automation, 44 built-in instruments/effects, and WAV/MP3/stem/MIDI/Ableton Live set export.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_device"
+        }
+      },
+      {
+        "id": "E_device_3",
+        "url": "https://github.com/devicedaw/device",
+        "title": "GitHub - [submitter]/device",
+        "snippet": "A cross-platform digital audio workstation with a real-time C++ engine and a GPU-drawn Rust interface.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_device"
+        }
+      },
+      {
+        "id": "SA1",
+        "url": "https://devicedaw.github.io/",
+        "title": "Device DAW — Your studio. No subscription.",
+        "snippet": "Device DAW — Your studio. No subscription. Skip to content Device DAW Listen Why Device DAW Features FAQ Download Your studio. No subscription. A focused, single-window DAW for recording, writing, arranging and mixing whole songs — with 44 built-in instruments and effects, your own plugins, and no subscription. Download free Device DAW 0.5 · macOS, Windows & Linux · Free for good Hear it: Night Drive Rendered straight from the session above using only Device DAW’s built-in Synth, effects, and re",
+        "retrievedAt": "2026-12-24T10:44:29.925Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "A"
+        }
+      },
+      {
+        "id": "SB1",
+        "url": "https://news.ycombinator.com/item?id=50690132",
+        "title": "Show HN: Learn Japanese kanji by understanding their parts",
+        "snippet": "Hi! Since I was traveling to Japan, I wanted to learn the basics. I started with hiragana and katakana with an app-for-one https://github.com/[submitter]/vibe-japanese (beware, some mnemonics are idiosyncratic, or refer to my native Polish). I struggled to find online materials for kanji that would resonate with me... so I created one (standing on the shoulders of giants of other projects). I love Hanly with their logical way of showing how Chinese characters are composed. So, I adapted the idea",
+        "retrievedAt": "2026-12-24T10:44:29.925Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "B"
+        }
+      },
+      {
+        "id": "SB2",
+        "url": "https://news.ycombinator.com/item?id=50727275",
+        "title": "Show HN: Learn Japanese kanji by understanding their parts",
+        "snippet": "For me it is also a big issue, both in the app, but also in real life. I am still learning (even with hiragana!) what are correct variations among fonts. I imagine is like someone learning Latin alphabet, and learning how people distinguish 'g' vs 'q' not within but across fonts. In Kanly, the main part is the contrast of a font vs SVG with writing order. I am inclined to show each kanji both a drawing, and how it is written with a few fonts.",
+        "retrievedAt": "2026-12-24T10:44:29.925Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "B"
+        }
+      }
+    ],
+    "tiebreak": []
+  },
+  "resolution": {
+    "rawDamage": {
+      "A": 2.1,
+      "B": 8.049999999999999
+    },
+    "delta": 5.949999999999999,
+    "deltaByOrder": {
+      "AB": 8.600000000000001,
+      "BA": 3.3000000000000007
+    },
+    "stability": "stable",
+    "outcome": "DECISION",
+    "decisionType": "unanimous",
+    "perfect": false,
+    "winner": "A",
+    "decidedBy": "scores",
+    "lambda": 10.931677018633541,
+    "hpAfterRound": {
+      "A": [
+        93,
+        93,
+        77
+      ],
+      "B": [
+        63,
+        50,
+        12
+      ]
+    },
+    "pyrrhic": false
+  },
+  "buildHash": "5c7828cc98a6d16d1842a43a2750a4e6e3fb9a91a67256674f0c71e29722b352",
+  "date": "2026-12-24T10:44:29.925Z",
+  "notes": [
+    {
+      "order": "AB",
+      "criterion": "problem",
+      "comparison": "Both target real, recurring pain for a definable persona, but neither shows a hair-on-fire buyer. Kanly's 2,136-character curriculum is a months-long daily grind with paid analogs (WaniKani) that the locker never substantiates; Device's paywall frustration is real but Reaper at ~$60 and free LMMS/Ardour blunt urgency, and v0.5 is pre-alpha."
+    },
+    {
+      "order": "AB",
+      "criterion": "market",
+      "comparison": "Both are free, open-source tools with no revenue capture, and both market sizings are unsourced estimates. Kanly's kanji-app spend pool is plausibly $50–200M (niche); Device's reachable base of independent musicians across three OSes is larger but equally unquantified and captures $0."
+    },
+    {
+      "order": "AB",
+      "criterion": "wtp",
+      "comparison": "Both are explicitly free and open-source with no paid tier, so neither has a payer. Kanly at least sits next to a proven paid analog (WaniKani subscriptions) that it declines to capture; Device competes against a $60 Reaper license and free LMMS/Ardour, leaving no monetization path at all."
+    },
+    {
+      "order": "BA",
+      "criterion": "problem",
+      "comparison": "Both target real, recurring pain for a definable group, but neither shows a hair-on-fire buyer. Kanly's 2,136-character curriculum is a fixed, months-long daily grind with paid analogs (WaniKani) that the locker never actually evidences. Device's paywall framing is overstated: Reaper is cheap and the free tier exists, and v0.5 is pre-alpha. Kanly's pain is more concrete and recurring; Device's is a preference, not an urgency."
+    },
+    {
+      "order": "BA",
+      "criterion": "market",
+      "comparison": "Both are free, open-source tools with no revenue capture, and both market sizings are unsourced estimates. Device's reachable base (independent musicians on three OSes) is plausibly larger and the DAW market is well established; Kanly's kanji-learner pool is smaller and the paid slice modest. Neither has a sourced number, so both are capped."
+    },
+    {
+      "order": "BA",
+      "criterion": "wtp",
+      "comparison": "Both are free by design with no payer, no pricing, and no revenue path. Neither has a business model to score; the only difference is that Kanly's category has demonstrated paid analogs (WaniKani) while Device competes with cheap paid licenses. Both are capped."
+    },
+    {
+      "order": "AB",
+      "criterion": "differentiation",
+      "comparison": ""
+    },
+    {
+      "order": "AB",
+      "criterion": "moat",
+      "comparison": ""
+    },
+    {
+      "order": "AB",
+      "criterion": "timing",
+      "comparison": ""
+    },
+    {
+      "order": "BA",
+      "criterion": "differentiation",
+      "comparison": "placeholder"
+    },
+    {
+      "order": "BA",
+      "criterion": "moat",
+      "comparison": "placeholder"
+    },
+    {
+      "order": "BA",
+      "criterion": "timing",
+      "comparison": "placeholder"
+    },
+    {
+      "order": "AB",
+      "criterion": "gtm",
+      "comparison": "placeholder"
+    },
+    {
+      "order": "AB",
+      "criterion": "feasibility",
+      "comparison": "placeholder"
+    },
+    {
+      "order": "AB",
+      "criterion": "scale",
+      "comparison": "placeholder"
+    },
+    {
+      "order": "BA",
+      "criterion": "gtm",
+      "comparison": "Both are free, open-source, no-account products whose only documented channel is a single Show HN launch with engagement figures redacted. Neither has named first customers, measured signups, or a repeatable acquisition loop. Kanly has a slightly cheaper path (browser, no install, linkable in learner forums); Device's Ableton export is an exit path, not a referral loop, and pre-alpha installers add friction."
+    },
+    {
+      "order": "BA",
+      "criterion": "feasibility",
+      "comparison": "Both have already shipped working v1s, which removes the biggest feasibility question. Device's remaining risk is real-time audio stability, project-format durability and long-term maintenance of a pre-alpha C++/Rust codebase. Kanly's remaining risk is content quality and mnemonic localization — far lower technical and regulatory exposure."
+    },
+    {
+      "order": "BA",
+      "criterion": "scale",
+      "comparison": "Both are free and open-source with no revenue mechanism, so neither has a demonstrated path to $100M ARR. Device at least sits in a large, paid incumbent market (Ableton, Logic, Reaper) with a large installed base and a possible services/plugin-ecosystem angle. Kanly is a single-curriculum niche with no payer and no expansion path shown."
+    }
+  ],
+  "research": {
+    "attempts": 4,
+    "found": 12,
+    "kept": 3,
+    "flags": 0,
+    "shortened": 12
+  },
+  "origins": {
+    "E_kanly_1": "Launch or community discussion",
+    "E_kanly_2": "Product site · first party",
+    "E_kanly_3": "Repository",
+    "E_device_1": "Launch or community discussion",
+    "E_device_2": "Product site · first party",
+    "E_device_3": "Repository",
+    "SA1": "Product site · first party",
+    "SB1": "Launch or community discussion",
+    "SB2": "Launch or community discussion"
+  }
+}

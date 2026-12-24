@@ -1,0 +1,101 @@
+{
+  "habit": {
+    "intro": "One gives you a Japanese lesson. The other gives you a recording studio. Both are free. Tonight, the toughest question in the ring is worth exactly one dollar. Who pays it?",
+    "pitches": [
+      "See that character? Three trees make a forest. We teach you how to take kanji apart, then bring each one back when you need it.",
+      "You’ve got a melody in your head. Open a studio, record it, mix it, take it with you. There’s no subscription."
+    ],
+    "turns": [
+      [
+        "r1.v1.B.s2",
+        "One person couldn’t find the right lesson. I believe that. But who has a deadline? Who has to switch today?"
+      ],
+      [
+        "r1.v2.A.s1",
+        "Fair. No deadline. But it’s over two thousand characters, and tomorrow you have to remember what you learned today."
+      ],
+      [
+        "r2.v1.B.s3",
+        "I’ll give you the revenue point. But once your songs, your edits, your whole mix live here, leaving gets expensive."
+      ],
+      [
+        "r2.v2.A.s2",
+        "You built an exit into the product. If I can take my project to Ableton, how hard is it to leave?"
+      ],
+      [
+        "r3.v1.A.s2",
+        "You’re asking a musician to trust an early build with their best song. My first lesson takes one click."
+      ],
+      [
+        "r3.v2.B.s1",
+        "The install is easy. Trust is the hard part. Let me take the tracks out, and I’ll risk putting them in."
+      ]
+    ]
+  },
+  "blueprint": {
+    "intro": "The crew is on site. The doorway is wrong. One startup redraws the plan. The other gets it open before the foreman hangs up. Who gets your check?",
+    "pitches": [
+      "Move that doorway two feet. Change one line, regenerate the drawing, and see exactly what changed before you send it out.",
+      "The foreman’s waiting. The plan’s open, but every time you zoom, it stalls. We built a viewer for those giant files."
+    ],
+    "turns": [
+      [
+        "r1.v1.B.s2",
+        "Nice drawing. Can I build from it? If you can’t guarantee it meets code, someone still has to check the plan."
+      ],
+      [
+        "r1.v2.A.s1",
+        "I’m selling the step before that. The remodeler needs three versions for a bid, long before anybody files a permit."
+      ],
+      [
+        "r2.v1.B.s1",
+        "Our site reports over a thousand times faster rendering. Try zooming into a drawing with millions of lines."
+      ],
+      [
+        "r2.v2.A.s1",
+        "That’s your own benchmark. Even if it holds, you’ve sped up the wait. Who’s doing the next revision?"
+      ],
+      [
+        "r3.v1.B.s2",
+        "You’ve got a playground and a command line. Where’s the path from someone playing with a drawing to a paying team?"
+      ],
+      [
+        "r3.v2.A.s1",
+        "Start with the people building design software. They need the same plan every time their agent runs. The playground is their demo."
+      ]
+    ]
+  },
+  "handoff": {
+    "intro": "An engineer has ten minutes to ship. One startup helps her explain the change. The other controls which AI sees her code. Whose problem is worth a bigger check?",
+    "pitches": [
+      "Your agent writes a release note. Pull it into an editor, tighten one sentence, and see how it’ll look to the team.",
+      "One model goes down. Another runs over budget. Give your team a single place to route requests and set limits."
+    ],
+    "turns": [
+      [
+        "r1.v1.B.s2",
+        "The team that runs the gateway already has a budget. We can sell them one license for the whole company."
+      ],
+      [
+        "r1.v2.A.s3",
+        "We haven’t proved anyone will pay us. Fair. Now show me one of those downloads that turned into a paid license."
+      ],
+      [
+        "r2.v1.A.s2",
+        "A smaller download is nice. But those speed tests are yours. What can you do that a rival can’t copy?"
+      ],
+      [
+        "r2.v2.B.s1",
+        "Fair point on the numbers. Try moving an existing team. We built a migration command so they can skip the rewrite."
+      ],
+      [
+        "r3.v1.A.s2",
+        "We already hand off a draft on three operating systems. You can check the wording and the layout before it goes out."
+      ],
+      [
+        "r3.v2.B.s3",
+        "What gets lost in the handoff? The draft can leave behind the checks your team set up in the original session."
+      ]
+    ]
+  }
+}

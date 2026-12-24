@@ -1,0 +1,92 @@
+import type { CriterionId } from "@sf-fight-club/schemas";
+import type { FilmShot } from "../data/demo-bundle.js";
+import type { Side, Stage } from "./ballots.js";
+import type { Recording } from "./recording.js";
+
+export const scenes = [
+  "film", "hook", "pitchA", "pitchB", "opening",
+  "attack1", "counter1", "attack2", "counter2", "attack3", "counter3",
+  "questions", "final", "panel", "verdict", "rescue", "wrap",
+] as const;
+export type Scene = typeof scenes[number];
+export const sceneTitle: Record<Scene, string> = {
+  film: "Opening film", hook: "Tonight’s story", pitchA: "First pitch", pitchB: "Second pitch",
+  opening: "First impressions", attack1: "Market", counter1: "Market reply", attack2: "Moat",
+  counter2: "Moat reply", attack3: "Execution", counter3: "Execution reply", questions: "Cross-examination",
+  final: "Final call", panel: "Panel reveal", verdict: "Blind verdict", rescue: "Save the runner-up", wrap: "After the bell",
+};
+export function stageOf(scene: Scene): Stage {
+  if (["film", "hook", "pitchA", "pitchB"].includes(scene)) return "waiting";
+  if (scene.startsWith("attack") || scene.startsWith("counter") || scene === "questions") return "floor";
+  return scene as Stage;
+}
+export const stepOf = (scene: Scene) => scenes.indexOf(scene);
+export const corner = (side: Side) => side === "A" ? 0 : 1;
+export const opposite = (side: Side) => side === "A" ? "B" : "A";
+export const rounds = ["The market", "The moat", "Execution"] as const;
+export const criteria: Record<CriterionId, string> = {
+  problem: "Urgency", wtp: "Willingness to pay", market: "Market size", differentiation: "Difference",
+  moat: "Defensibility", timing: "Timing", gtm: "Reaching buyers", feasibility: "Feasibility", scale: "Scale",
+};
+export const briefVoice = {
+  opening: "First impressions. Pick a corner and tell us what could change your mind.",
+  final: "Last call. Stand by your pick, switch sides, or walk away.",
+  panel: "The panel has spoken. Let’s open the judges’ scorecards.",
+} as const;
+
+export interface Exchange {
+  shot: FilmShot;
+  line: string;
+  audio?: string;
+}
+export interface Chapter {
+  title: string;
+  question: string;
+  turns: Exchange[];
+}
+export interface Episode {
+  id: string;
+  title: string;
+  issue: string;
+  hook: string;
+  audio?: string;
+  names: [string, string];
+  briefs: [string, string];
+  pitches: [string, string];
+  chapters: Chapter[];
+  takeaway: string;
+  rescue: string;
+  test: string;
+  record: Recording;
+}
+
+export function beatOf(episode: Episode, scene: Scene) {
+  const isDebate = scene.startsWith("attack") || scene.startsWith("counter");
+  const index = isDebate ? Number(scene.at(-1)) - 1 : -1;
+  const chapter = episode.chapters[index];
+  const reply = scene.startsWith("counter");
+  const turn = chapter?.turns[reply ? 1 : 0];
+  const side = scene === "pitchA" ? "A" : scene === "pitchB" ? "B" : turn?.shot.fighter;
+  const line = scene === "hook" ? episode.hook : turn?.line ?? (side ? episode.pitches[corner(side)]
+    : scene === "opening" || scene === "final" || scene === "panel" ? briefVoice[scene] : "");
+  const audio = scene === "hook" ? episode.audio : turn?.audio ?? (side && episode.audio ? episode.audio + "-" + side
+    : scene === "opening" || scene === "final" || scene === "panel" ? scene : undefined);
+  return { chapter, turn, index, reply, side, line, audio };
+}
+export function score(value: number) {
+  return Number(value.toFixed(2)).toString();
+}
+export function leadingCriterion({ film }: Recording) {
+  return [...film.rounds.flatMap((r) => r.criteria)].sort((x, y) => {
+    const distance = (c: typeof x) => c.weight * Math.abs(c.scores.A.final - c.scores.B.final);
+    return distance(y) - distance(x);
+  })[0]!;
+}
+export function outcomeText(gap: number, names: [string, string]) {
+  return Math.abs(gap) < 1e-7 ? "Even" : names[gap > 0 ? 0 : 1] + " +" + score(Math.abs(gap));
+}
+export function winnerLabel(result: Recording["resolution"]) {
+  if (result.outcome === "KO") return result.perfect ? "Perfect knockout" : "Knockout";
+  if (result.outcome === "SUDDEN_DEATH") return "Sudden death";
+  return result.decisionType === "unanimous" ? "Unanimous decision" : "Decision";
+}

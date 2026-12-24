@@ -1,0 +1,1873 @@
+{
+  "matchId": "fight-night-blueprint-card1",
+  "status": "complete",
+  "ids": [
+    "archlang",
+    "pryzmera"
+  ],
+  "film": {
+    "rounds": [
+      {
+        "round": 1,
+        "criteria": [
+          {
+            "criterion": "problem",
+            "weight": 15,
+            "scores": {
+              "A": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              },
+              "B": {
+                "AB": 6,
+                "BA": 6,
+                "final": 6
+              }
+            },
+            "damageTo": {
+              "A": 3,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "market",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 3,
+                "BA": 3,
+                "final": 3
+              },
+              "B": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              }
+            },
+            "damageTo": {
+              "A": 1.2,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "wtp",
+            "weight": 8,
+            "scores": {
+              "A": {
+                "AB": 3,
+                "BA": 2,
+                "final": 2.5
+              },
+              "B": {
+                "AB": 5,
+                "BA": 5,
+                "final": 5
+              }
+            },
+            "damageTo": {
+              "A": 2,
+              "B": 0
+            },
+            "unstable": false
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "criteria": [
+          {
+            "criterion": "differentiation",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 5,
+                "BA": 5,
+                "final": 5
+              },
+              "B": {
+                "AB": 6,
+                "BA": 5,
+                "final": 5.5
+              }
+            },
+            "damageTo": {
+              "A": 0.6,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "moat",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 3,
+                "BA": 3,
+                "final": 3
+              },
+              "B": {
+                "AB": 5,
+                "BA": 4,
+                "final": 4.5
+              }
+            },
+            "damageTo": {
+              "A": 1.5,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "timing",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 4,
+                "BA": 5,
+                "final": 4.5
+              },
+              "B": {
+                "AB": 2,
+                "BA": 3,
+                "final": 2.5
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 2
+            },
+            "unstable": false
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "criteria": [
+          {
+            "criterion": "gtm",
+            "weight": 12,
+            "scores": {
+              "A": {
+                "AB": 5,
+                "BA": 3,
+                "final": 4
+              },
+              "B": {
+                "AB": 5,
+                "BA": 5,
+                "final": 5
+              }
+            },
+            "damageTo": {
+              "A": 1.2,
+              "B": 0
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "feasibility",
+            "weight": 11,
+            "scores": {
+              "A": {
+                "AB": 7,
+                "BA": 7,
+                "final": 7
+              },
+              "B": {
+                "AB": 7,
+                "BA": 6,
+                "final": 6.5
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 0.55
+            },
+            "unstable": false
+          },
+          {
+            "criterion": "scale",
+            "weight": 10,
+            "scores": {
+              "A": {
+                "AB": 5,
+                "BA": 5,
+                "final": 5
+              },
+              "B": {
+                "AB": 4,
+                "BA": 4,
+                "final": 4
+              }
+            },
+            "damageTo": {
+              "A": 0,
+              "B": 1
+            },
+            "unstable": false
+          }
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "id": "r1.v1.A.s1",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "problem",
+        "headline": "Revisions are manual and AI drafts fail geometry",
+        "claim": "A residential remodeler or small architecture studio redrawing a plan in GUI CAD pays hours per revision, and AI-generated SVG output routinely produces invalid geometry, so the pain is recurring and the workaround is manual rework. The limit: the launch thread shows interest in code compliance ([E_archlang_1]), not evidence that firms already budget for a text-to-plan compiler.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "unsupported",
+              "note": "Snippet shows deterministic compiler and code-compliance interest, not hours per revision or invalid AI geometry."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Plausible recurring pain, but hours-per-revision and invalid AI geometry are unsupported estimates."
+        }
+      },
+      {
+        "id": "r1.v1.A.s2",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "problem",
+        "headline": "Deterministic recompile turns revisions into diffs",
+        "claim": "ArchLang compiles the same .arch source to byte-identical SVG, DXF, and PDF ([E_archlang_1]), so a revision is a diff and a recompile instead of a redraw. That is a real workflow gain for version-controlling plans, but it is a claim about tooling quality, not proof that a named buyer is searching for it today.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "supported",
+              "note": "Snippet states deterministic compiler producing byte-identical SVG/DXF/PDF from same source."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s2",
+          "verdict": "glancing",
+          "impact": 1,
+          "note": "Determinism supported by E_archlang_1 but is tooling, not demand."
+        }
+      },
+      {
+        "id": "r1.v1.A.s3",
+        "round": 1,
+        "volley": 1,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "Opponent solves viewing, not the drafting bottleneck",
+        "claim": "Pryzmera's own launch story names the sufferer: a CAD worker opening PDFs with millions of vector paths at a few frames per second ([SA1]).",
+        "evidence": [
+          "SA1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SA1",
+              "verdict": "supported",
+              "note": "Snippet describes CAD PDFs with millions of vector paths rendering at only a few frames per second."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.A.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "SA1 supports the stutter, but it does not show ArchLang's drafting pain is more urgent."
+        }
+      },
+      {
+        "id": "r1.v1.B.s1",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "problem",
+        "headline": "Engineers lose hours to stuttering CAD PDFs",
+        "claim": "Pryzmera targets a specific persona: mechanical/civil engineers and CAD technicians opening multi-million-vector drawings and thousand-page manuals on Windows. The product site claims up to 10x faster opening and >1000x faster rendering (E_pryzmera_2), so the pain is a recurring, workday-blocking stutter rather than a one-off annoyance. Limit: these are vendor benchmarks, not independently measured.",
+        "evidence": [
+          "E_pryzmera_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r1.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "partial",
+              "note": "Supports Windows and 10x/>1000x vendor claims, not engineer persona or drawing pain."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Persona and vendor benchmarks (E_pryzmera_2) are cited; pain frequency still inferred, not measured."
+        }
+      },
+      {
+        "id": "r1.v1.B.s2",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "ArchLang's buyer still needs a licensed architect",
+        "claim": "ArchLang's sufferer is architects and remodelers who want floor plans from text, which is a workflow convenience rather than a blocking cost. The evidence shows commenters pressing on US code compliance (E_archlang_1), and the product ships no code-compliance guarantee, so the highest-stakes buyer still needs a licensed architect. Limit: no data on how often this pain actually hits.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "partial",
+              "note": "Supports code-compliance questions only; buyer need for licensed architect is inference."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_archlang_1 supports compliance questions; architect-need is inference."
+        }
+      },
+      {
+        "id": "r1.v1.B.s3",
+        "round": 1,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "market",
+        "headline": "Per-seat CAD licenses give a bottom-up market",
+        "claim": "Pryzmera has a bottom-up path: CAD technicians and engineers at AEC and manufacturing firms on Windows, sold as perpetual Individual or per-seat Team licenses (E_pryzmera_3). The market is not sized in the evidence, so this is an estimate: a niche of paid seats, not a top-down TAM claim.",
+        "evidence": [
+          "E_pryzmera_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_3",
+              "verdict": "partial",
+              "note": "Supports perpetual Individual/per-seat Team licenses, not persona, firms, or market path."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v1.B.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Per-seat licenses give a unit, but no seat counts or growth; sizing remains an estimate."
+        }
+      },
+      {
+        "id": "r1.v2.A.s1",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "problem",
+        "headline": "Conceded: no compliance. The buyer is pre-permit drafting",
+        "claim": "Conceded: ArchLang ships no code-compliance guarantee, so a permitted build still needs a licensed architect. That is the wrong buyer. The persona is the remodeler or studio producing drawings for internal review and contractor bids, where a deterministic recompile replaces hours of GUI redrawing.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "respondsTo": "r1.v1.B.s2",
+        "factCheck": {
+          "shotId": "r1.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "partial",
+              "note": "Supports deterministic compiler and compliance questions; not no-guarantee, architect need, or remodeler persona."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Concession narrows ArchLang's persona to pre-permit drafting; still no evidence of that buyer."
+        }
+      },
+      {
+        "id": "r1.v2.A.s2",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "Viewing is downstream of drafting, and drafting recurs",
+        "claim": "Pryzmera's pain is real but narrow: it is viewing, not producing. The launch story describes one father's job opening CAD PDFs at a few frames per second ([SA1]), and the fix is a viewer, so the drawing already exists and the workflow is not blocked.",
+        "evidence": [
+          "SA1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SA1",
+              "verdict": "partial",
+              "note": "Supports father viewing CAD PDFs at few fps and viewer fix; not that workflow was unblocked."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Viewing-is-downstream framing has merit, but SA1 shows the stutter blocks a paid workstation."
+        }
+      },
+      {
+        "id": "r1.v2.A.s3",
+        "round": 1,
+        "volley": 2,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "wtp",
+        "headline": "Free compiler, paid hosted layer and MCP seats",
+        "claim": "ArchLang's payer is the AI-assisted CAD tool builder and the studio shipping plans, not the architect signing permits. The compiler is MIT and free ([E_archlang_3]), so the monetizable layer is hosted compile, MCP integration, and team seats. The limit: no evidence yet that anyone pays for that layer, so this is a hypothesis, not a proven model.",
+        "evidence": [
+          "E_archlang_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "partial",
+              "note": "Supports MIT release and MCP server; does not support payer identity or paid hosted layer."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.A.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Honest about the gap: MIT compiler, hypothetical hosted/MCP layer, no paying customer shown."
+        }
+      },
+      {
+        "id": "r1.v2.B.s1",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "problem",
+        "headline": "Fair: determinism is real, but demand is unproven",
+        "claim": "Correct: ArchLang's deterministic recompile is a real workflow gain, and I don't contest it. But it is tooling quality, not evidence of a buyer searching today — the launch thread shows code-compliance questions (E_archlang_1), not firms budgeting for a text-to-plan compiler. A viewer that unblocks a paid CAD workstation every day is the more urgent pain.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r1.v1.A.s2",
+        "factCheck": {
+          "shotId": "r1.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "partial",
+              "note": "Supports deterministic byte-identical output and code-compliance questions; not buyer demand or viewer urgency."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s1",
+          "verdict": "landed",
+          "impact": 1,
+          "note": "Correctly separates determinism from demand; softens ArchLang's problem claim without refuting it."
+        }
+      },
+      {
+        "id": "r1.v2.B.s2",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "problem",
+        "headline": "The stutter is real — and it is our target",
+        "claim": "That attack is right about the persona and I don't deny it: engineers open multi-million-vector PDFs and stutter. What it misses is that this is the pain Pryzmera is built for — the product site claims up to 10x faster opening and >1000x faster rendering (E_pryzmera_2), and the five-year build targeted exactly these CAD PDFs (E_pryzmera_1).",
+        "evidence": [
+          "E_pryzmera_2",
+          "E_pryzmera_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r1.v1.A.s3",
+        "factCheck": {
+          "shotId": "r1.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "supported",
+              "note": "Product site states up to 10x faster opening and >1000x faster rendering."
+            },
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "supported",
+              "note": "States 5-year build for CAD PDFs."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s2",
+          "verdict": "glancing",
+          "impact": 1,
+          "note": "Restates vendor benchmarks; SA1 already carried the pain."
+        }
+      },
+      {
+        "id": "r1.v2.B.s3",
+        "round": 1,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "problem",
+        "headline": "ArchLang's pain is a convenience, not a budget line",
+        "claim": "ArchLang's own pitch concedes the point: it describes hours of manual GUI redrawing and invalid AI-generated geometry as the pain, but cites only code-compliance questions in the launch thread (E_archlang_1). No named firm, no budget, no search behavior is shown.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r1.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "partial",
+              "note": "Shows code-compliance questions only; hours of redrawing and invalid geometry not in snippet."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r1.v2.B.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "Accurate: E_archlang_1 shows only compliance questions, no firm, budget, or search behavior."
+        }
+      },
+      {
+        "id": "r2.v1.A.s1",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "differentiation",
+        "headline": "Revisions become diffs, not redraws",
+        "claim": "A remodeler or studio redrawing a plan in GUI CAD pays hours per revision, and AI-drafted SVG output routinely yields invalid geometry. ArchLang's deterministic compiler turns a revision into a diff and a recompile, which is a real workflow gain for version-controlling plans. The limit: the launch thread shows code-compliance questions (E_archlang_1), not firms budgeting for a text-to-plan compiler.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r2.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "partial",
+              "note": "Supports deterministic compiler and code-compliance questions; not hours per revision or invalid geometry."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Determinism vs GUI CAD is real but buyer demand unproven (E_archlang_1)."
+        }
+      },
+      {
+        "id": "r2.v1.A.s2",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "Opponent speeds viewing, not producing",
+        "claim": "Pryzmera's own launch story names the sufferer: a CAD worker opening PDFs with millions of vector paths at a few frames per second (SA1). But the fix is a viewer — the drawing already exists, so the workflow is not blocked; it is merely slow. Viewing is downstream of drafting, and drafting recurs on every revision.",
+        "evidence": [
+          "SA1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r2.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SA1",
+              "verdict": "partial",
+              "note": "Supports CAD PDFs, millions of paths, few fps, and viewer context; not downstream workflow inference."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Viewing-vs-drafting framing is arguable; SA1 supports the pain, not the workflow claim."
+        }
+      },
+      {
+        "id": "r2.v1.A.s3",
+        "round": 2,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "moat",
+        "headline": "Open core, moat is the format and MCP",
+        "claim": "ArchLang is MIT-licensed with a CLI, playground, MCP server, and ChatGPT app (E_archlang_3), so anyone can fork the compiler. The defensible layer is the format plus the MCP/agent integration that AI tool builders must target to emit valid plans.",
+        "evidence": [
+          "E_archlang_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r2.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "partial",
+              "note": "Supports MIT, CLI, MCP server, and ChatGPT app; moat claim is inference, not stated."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.A.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Format/MCP moat is an inference; MIT forkability undercuts it (E_archlang_3)."
+        }
+      },
+      {
+        "id": "r2.v1.B.s1",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "differentiation",
+        "headline": "10x open and >1000x render on CAD PDFs",
+        "claim": "The one dimension that matters is raw speed on huge CAD PDFs, and the product site claims up to 10x faster opening and >1000x faster rendering versus traditional viewers (E_pryzmera_2). The launch thread confirms the build was aimed at CAD PDFs with millions of vector paths and 3-4 draw calls per page (E_pryzmera_1).",
+        "evidence": [
+          "E_pryzmera_2",
+          "E_pryzmera_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "supported",
+              "note": "Product site states up to 10x faster opening, >1000x faster rendering."
+            },
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "partial",
+              "note": "Confirms CAD PDF focus and 3-4 draw calls, but not millions of vector paths."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Vendor speed claims (E_pryzmera_2) support a real dimension but are not independent."
+        }
+      },
+      {
+        "id": "r2.v1.B.s2",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "differentiation",
+        "headline": "ArchLang's edge is determinism, not a proven buyer",
+        "claim": "ArchLang's differentiation is determinism: same .arch source compiles to byte-identical SVG, DXF and PDF (E_archlang_1). That is a real workflow gain for version-controlling plans, but it is a tooling-quality claim, not evidence that a named buyer is choosing it over today's GUI CAD. Limit: no adoption or comparison data is shown.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r2.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "supported",
+              "note": "States deterministic compiler, same source byte-identical SVG/DXF/PDF out."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s2",
+          "verdict": "landed",
+          "impact": 1,
+          "note": "Correctly separates determinism from proven buyer choice (E_archlang_1)."
+        }
+      },
+      {
+        "id": "r2.v1.B.s3",
+        "round": 2,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "moat",
+        "headline": "Five years of GPU tessellation is hard to copy",
+        "claim": "Pryzmera's moat is a custom parallel tessellator that converts PDF pages into static GPU triangle geometry rendered in 3-4 draw calls per page (E_pryzmera_1). Five years and three iterations of GPU rendering work is not a weekend clone, and it compounds as more CAD PDFs are tested.",
+        "evidence": [
+          "E_pryzmera_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r2.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "partial",
+              "note": "Supports 5-year build and 3-4 draw calls; parallel tessellator, static geometry, three iterations unstated."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v1.B.s3",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "Five-year tessellation is real (SA1) but moat is head start, not compounding."
+        }
+      },
+      {
+        "id": "r2.v2.A.s1",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "differentiation",
+        "headline": "Speed shortens a wait, not a workflow",
+        "claim": "Conceded: the site's 10x open and >1000x render are vendor claims (E_pryzmera_2), and the launch thread only confirms the CAD-PDF target and 3-4 draw calls (E_pryzmera_1). But the incumbent is a viewer, and the drawing already exists; speed shortens a wait, it doesn't change what a firm can produce.",
+        "evidence": [
+          "E_pryzmera_2",
+          "E_pryzmera_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.B.s1",
+        "factCheck": {
+          "shotId": "r2.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "supported",
+              "note": "Product site states up to 10x opening and >1000x rendering speeds."
+            },
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "supported",
+              "note": "Launch thread confirms CAD PDF target and 3-4 draw calls per page."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Correctly notes speed shortens a wait; doesn't erase the measurable edge."
+        }
+      },
+      {
+        "id": "r2.v2.A.s2",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "differentiation",
+        "headline": "The competitor is raw LLM SVG, not just CAD",
+        "claim": "Conceded: no adoption data shows a named buyer. But the comparison isn't only against GUI CAD — it's against raw LLM SVG output, which routinely produces invalid geometry. A compiler that validates walls, rooms and openings and emits byte-identical DXF/PDF (E_archlang_1) is the only deterministic target an agent can hit.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "respondsTo": "r2.v1.B.s2",
+        "factCheck": {
+          "shotId": "r2.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "partial",
+              "note": "States deterministic byte-identical SVG/DXF/PDF; does not mention validating walls, rooms, openings or raw LLM SVG failures."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Raw LLM SVG as competitor is plausible but not in E_archlang_1."
+        }
+      },
+      {
+        "id": "r2.v2.A.s3",
+        "round": 2,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "moat",
+        "headline": "Hard tech protects a feature, not a customer",
+        "claim": "Conceded: five years of custom tessellation is real work (SA1). But the launch thread itself notes rendering colored triangles is a 10-line shader, and the author says the renderer alone has little value without the tessellation pipeline (SA4).",
+        "evidence": [
+          "SA1",
+          "SA4"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.B.s3",
+        "factCheck": {
+          "shotId": "r2.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SA1",
+              "verdict": "partial",
+              "note": "Supports more than five years of work; does not specifically frame it as custom tessellation."
+            },
+            {
+              "evidenceId": "SA4",
+              "verdict": "supported",
+              "note": "Author says colored triangles use 10-line shader and questions renderer value without tessellation pipeline."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.A.s3",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "SA4 supports the 10-line shader point; softens hard-tech moat."
+        }
+      },
+      {
+        "id": "r2.v2.B.s1",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "differentiation",
+        "headline": "Viewing is recurring; drafting happens once",
+        "claim": "Fair: Pryzmera is a viewer, not a drafting tool. But the drawing already existing is exactly why the pain is recurring and unavoidable — every engineer, technician and reviewer on the team must open those same CAD PDFs and thousand-page manuals, so the slowness is paid on every review cycle, not once at design time.",
+        "evidence": [
+          "E_pryzmera_2",
+          "E_pryzmera_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.A.s2",
+        "factCheck": {
+          "shotId": "r2.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "partial",
+              "note": "Viewer and fast 1,000-page rendering supported; recurring team-wide use not stated."
+            },
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "partial",
+              "note": "CAD PDF focus supported; recurring review-cycle pain for whole team not stated."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s1",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Recurring team-wide viewing is plausible but not in E_pryzmera_1/2."
+        }
+      },
+      {
+        "id": "r2.v2.B.s2",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "differentiation",
+        "headline": "Their own evidence shows compliance worry, not demand",
+        "claim": "Fair: the launch thread shows code-compliance questions, not firms budgeting for a compiler (E_archlang_1). That concession cuts against ArchLang's own differentiation claim: the only visible market reaction is a compliance worry, while the pitch rests on an unmeasured hours-per-revision saving.",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r2.v1.A.s1",
+        "factCheck": {
+          "shotId": "r2.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "partial",
+              "note": "Compliance questions shown; absence of budgeting demand not proven by snippet."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s2",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "Compliance questions shown; absence of budgeting demand is not proven."
+        }
+      },
+      {
+        "id": "r2.v2.B.s3",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "moat",
+        "headline": "Format moats need adoption; licenses create switching cost",
+        "claim": "Fair: ArchLang's moat is the format plus MCP/agent integration, and MIT means anyone can fork the compiler (E_archlang_3). But a format only becomes a moat through adoption, and the dossier shows a solo maintainer, a playground and a ChatGPT app — no installed base of AI tool builders yet.",
+        "evidence": [
+          "E_archlang_3",
+          "E_pryzmera_3",
+          "E_pryzmera_1"
+        ],
+        "estimate": true,
+        "respondsTo": "r2.v1.A.s3",
+        "factCheck": {
+          "shotId": "r2.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "partial",
+              "note": "MIT, MCP and ChatGPT app supported; solo maintainer and adoption absence not stated."
+            },
+            {
+              "evidenceId": "E_pryzmera_3",
+              "verdict": "unsupported",
+              "note": "Pryzmera licensing does not bear on ArchLang moat or adoption."
+            },
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "unsupported",
+              "note": "Pryzmera launch does not bear on ArchLang format adoption."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s3",
+          "verdict": "landed",
+          "impact": 1,
+          "note": "Format moat needs adoption; no installed base shown (E_archlang_3)."
+        }
+      },
+      {
+        "id": "r2.v2.B.s4",
+        "round": 2,
+        "volley": 2,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "timing",
+        "headline": "AI drafting is a shared enabler, not a moat",
+        "claim": "ArchLang's timing case is that",
+        "evidence": [
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r2.v2.B.s4",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "unsupported",
+              "note": "Snippet shows launch and compliance questions, not AI drafting timing case."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r2.v2.B.s4",
+          "verdict": "whiff",
+          "impact": 0,
+          "note": "Truncated claim; E_archlang_1 does not support an AI-drafting timing argument."
+        }
+      },
+      {
+        "id": "r3.v1.A.s1",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "feasibility",
+        "headline": "v1 is already shipped, so build risk is low",
+        "claim": "ArchLang is already shipped and usable: v1.70.0 is MIT-licensed with CLI commands, a JS library, an MCP server, and a ChatGPT app (E_archlang_3), plus a live CodeMirror playground (E_archlang_2). A small team's v1 is done, not hypothetical; the six-month risk is distribution, not building a compiler.",
+        "evidence": [
+          "E_archlang_3",
+          "E_archlang_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "supported",
+              "note": "States v1.70.0 MIT with CLI, JS library, MCP server, ChatGPT app."
+            },
+            {
+              "evidenceId": "E_archlang_2",
+              "verdict": "supported",
+              "note": "States live browser playground with CodeMirror 6 editor."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s1",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_archlang_3, E_archlang_2 support shipped v1; lowers build risk."
+        }
+      },
+      {
+        "id": "r3.v1.A.s2",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "pitch",
+        "criterion": "gtm",
+        "headline": "Free playground plus MCP reaches builders at zero CAC",
+        "claim": "The first users can be reached cheaply through the channels already live: a free browser playground with no install (E_archlang_2), an MCP server and ChatGPT app that put ArchLang where AI tool builders already work (E_archlang_3), and the Show HN thread that produced compliance questions, meaning a real audience engaged (E_archlang_1). Limit: engagement is not yet a paying customer.",
+        "evidence": [
+          "E_archlang_2",
+          "E_archlang_3",
+          "E_archlang_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v1.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_2",
+              "verdict": "partial",
+              "note": "Supports live browser playground; free/no-install/zero CAC not stated."
+            },
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "partial",
+              "note": "Supports MCP server and ChatGPT app existence, not builder reach or CAC."
+            },
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "supported",
+              "note": "Supports Show HN engagement and compliance questions; not paying customers."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_archlang_2/3 show cheap reach; payer and CAC are inference."
+        }
+      },
+      {
+        "id": "r3.v1.A.s3",
+        "round": 3,
+        "volley": 1,
+        "fighter": "A",
+        "type": "attack",
+        "criterion": "scale",
+        "headline": "A format layer scales where a viewer license does not",
+        "claim": "Pryzmera is a single-purpose Windows viewer sold as perpetual licenses (E_pryzmera_3), so expansion is limited to more seats of the same tool.",
+        "evidence": [
+          "E_pryzmera_3",
+          "E_archlang_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v1.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_3",
+              "verdict": "partial",
+              "note": "Supports perpetual per-seat licenses; Windows viewer/single-purpose not stated."
+            },
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "unsupported",
+              "note": "About ArchLang features, bears nothing on Pryzmera expansion limits."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.A.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "E_pryzmera_3 supports per-seat licensing; expansion limit is inference."
+        }
+      },
+      {
+        "id": "r3.v1.B.s1",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "gtm",
+        "headline": "CAD forums plus a free trial reach the first buyers",
+        "claim": "Pryzmera's first buyers are reachable through the CAD and engineering communities that already complain about giant PDFs: the Show HN launch drew engagement and a $60 pricing debate (E_pryzmera_1), which is a cheap channel with a 30-day free trial and no sales call. The limit: engagement is not a purchase, so the first ten paying seats are still unproven.",
+        "evidence": [
+          "E_pryzmera_1",
+          "E_pryzmera_2"
+        ],
+        "estimate": false,
+        "factCheck": {
+          "shotId": "r3.v1.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "partial",
+              "note": "Shows Show HN engagement and $60 pricing pushback for CAD PDFs, not cheap channel or complaints."
+            },
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "partial",
+              "note": "States 30-day free trial; no evidence of no sales call or reach."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_pryzmera_1/2 show engagement and trial; cheap channel inferred."
+        }
+      },
+      {
+        "id": "r3.v1.B.s2",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "attack",
+        "criterion": "gtm",
+        "headline": "ArchLang's free reach has no named paying channel",
+        "claim": "ArchLang's distribution is a browser playground, a CLI, an MCP server and a ChatGPT app (E_archlang_3), but its launch thread shows commenters asking about US code compliance (E_archlang_1) — a worry, not a purchase path. Open-source reach is free, yet no channel to a paying team is named.",
+        "evidence": [
+          "E_archlang_1",
+          "E_archlang_3"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v1.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "supported",
+              "note": "Commenters asking about US code compliance; no purchase path shown."
+            },
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "partial",
+              "note": "Lists CLI, MCP server, ChatGPT app; browser playground not mentioned."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s2",
+          "verdict": "landed",
+          "impact": 2,
+          "note": "E_archlang_1/3 show free reach and compliance questions, no payer."
+        }
+      },
+      {
+        "id": "r3.v1.B.s3",
+        "round": 3,
+        "volley": 1,
+        "fighter": "B",
+        "type": "pitch",
+        "criterion": "feasibility",
+        "headline": "Five-year viewer is shipped, but maintenance is the risk",
+        "claim": "Pryzmera is Windows-only, built over five years and three iterations (E_pryzmera_1), so the remaining risk is not the viewer but sustaining it: a solo-scale team must keep pace with PDF and GPU driver changes.",
+        "evidence": [
+          "E_pryzmera_1"
+        ],
+        "estimate": true,
+        "factCheck": {
+          "shotId": "r3.v1.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "partial",
+              "note": "Supports five-year build; Windows-only and three iterations not stated here."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v1.B.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "E_pryzmera_1 supports five-year build; maintenance risk is inference."
+        }
+      },
+      {
+        "id": "r3.v2.A.s1",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "gtm",
+        "headline": "Compliance questions miss the real buyer: AI tool builders",
+        "claim": "Conceded: ArchLang's launch thread raised code compliance (E_archlang_1), not a purchase path. But the MCP server and ChatGPT app (E_archlang_3) target the buyer that needs no compliance review: AI tool builders who need deterministic geometry in their own products. That is a short, self-serve sales cycle, and the free playground (E_archlang_2) is the demo that closes it.",
+        "evidence": [
+          "E_archlang_1",
+          "E_archlang_2",
+          "E_archlang_3"
+        ],
+        "estimate": true,
+        "respondsTo": "r3.v1.B.s2",
+        "factCheck": {
+          "shotId": "r3.v2.A.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_1",
+              "verdict": "supported",
+              "note": "States launch raised US code compliance questions, not purchase path."
+            },
+            {
+              "evidenceId": "E_archlang_2",
+              "verdict": "partial",
+              "note": "Shows live playground with examples; does not state free or it closes sales."
+            },
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "partial",
+              "note": "Documents MCP server and ChatGPT app; buyer identity and sales cycle are inference."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s1",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_archlang_3 supports MCP/ChatGPT; buyer identity and short cycle inferred."
+        }
+      },
+      {
+        "id": "r3.v2.A.s2",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "gtm",
+        "headline": "Trial plus perpetual seat is a self-serve first-1,000 path",
+        "claim": "Conceded: Pryzmera's Show HN engagement is not a purchase, and the $60 pushback (E_pryzmera_1) is real. But a 30-day free trial (E_pryzmera_2) plus perpetual seats means the first ten buyers are self-serve on a single cheap channel, with no sales call and no integration work. That is a plausible first-1,000 path, not a viral hope.",
+        "evidence": [
+          "E_pryzmera_1",
+          "E_pryzmera_2",
+          "E_pryzmera_3"
+        ],
+        "estimate": true,
+        "respondsTo": "r3.v1.B.s1",
+        "factCheck": {
+          "shotId": "r3.v2.A.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "supported",
+              "note": "States Show HN engagement and $60 pricing pushback."
+            },
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "supported",
+              "note": "Product site states 30-day free trial."
+            },
+            {
+              "evidenceId": "E_pryzmera_3",
+              "verdict": "supported",
+              "note": "States perpetual individual and team per-seat licenses; volume path remains estimate."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_pryzmera_2/3 support trial and seats; first-1,000 path is estimate."
+        }
+      },
+      {
+        "id": "r3.v2.A.s3",
+        "round": 3,
+        "volley": 2,
+        "fighter": "A",
+        "type": "defense",
+        "criterion": "feasibility",
+        "headline": "Custom GPU pipeline is a five-year maintenance liability",
+        "claim": "Pryzmera's whole pipeline is custom tessellation and GPU rendering (SA2), and the author says the renderer is trivial without that pipeline (SA4). That is five years and three rewrites (SA1) to reach one platform, so maintenance is the real risk.",
+        "evidence": [
+          "SA1",
+          "SA2",
+          "SA4",
+          "E_archlang_3"
+        ],
+        "estimate": true,
+        "respondsTo": "r3.v1.B.s3",
+        "factCheck": {
+          "shotId": "r3.v2.A.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "SA1",
+              "verdict": "supported",
+              "note": "States more than 5 years and 3 iterations in different languages."
+            },
+            {
+              "evidenceId": "SA2",
+              "verdict": "supported",
+              "note": "States fully custom GPU pipeline including tessellation and rendering."
+            },
+            {
+              "evidenceId": "SA4",
+              "verdict": "supported",
+              "note": "Author says rendering mostly simple; tessellation pipeline gives value."
+            },
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "unsupported",
+              "note": "About ArchLang MCP/ChatGPT app, irrelevant to Pryzmera maintenance."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.A.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "SA1, SA2, SA4 support custom pipeline and rewrites; maintenance liability is inference."
+        }
+      },
+      {
+        "id": "r3.v2.B.s1",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "feasibility",
+        "headline": "Shipped compiler doesn't settle maintenance risk",
+        "claim": "Correct: ArchLang shipped v1.70.0 with CLI, JS library, MCP server and ChatGPT app (E_archlang_3), so its compiler is built. That doesn't lower Pryzmera's risk, which is maintenance: keeping a GPU tessellator correct across PDF and driver changes. The launch thread records MuPDF pixel-diff regression tests as the guard (E_pryzmera_1), which is a named mitigation for the risk I conceded.",
+        "evidence": [
+          "E_archlang_3",
+          "E_pryzmera_1"
+        ],
+        "estimate": false,
+        "respondsTo": "r3.v1.A.s1",
+        "factCheck": {
+          "shotId": "r3.v2.B.s1",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_archlang_3",
+              "verdict": "supported",
+              "note": "Snippet lists v1.70.0 with CLI, JS library, MCP server, ChatGPT app."
+            },
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "supported",
+              "note": "Snippet names MuPDF pixel-diff regression tests in launch thread."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s1",
+          "verdict": "landed",
+          "impact": 1,
+          "note": "E_pryzmera_1 names MuPDF pixel-diff tests as mitigation."
+        }
+      },
+      {
+        "id": "r3.v2.B.s2",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "gtm",
+        "headline": "Pushback is about price, not reach",
+        "claim": "Granted: engagement is not a paying customer, and the pricing pushback at $60 (E_pryzmera_1) is real. What it changes is price, not channel: a 30-day free trial (E_pryzmera_2) lets a CAD technician test the 10x opening claim on their own drawing before paying, which is a short, self-serve path to the first ten seats.",
+        "evidence": [
+          "E_pryzmera_1",
+          "E_pryzmera_2"
+        ],
+        "estimate": false,
+        "respondsTo": "r3.v1.A.s2",
+        "factCheck": {
+          "shotId": "r3.v2.B.s2",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_1",
+              "verdict": "supported",
+              "note": "Snippet explicitly mentions $60 pricing pushback."
+            },
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "partial",
+              "note": "Shows 30-day trial and 10x opening claim; first-ten-seats path is inference."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s2",
+          "verdict": "partial",
+          "impact": 2,
+          "note": "E_pryzmera_1/2 support price pushback and trial; path inferred."
+        }
+      },
+      {
+        "id": "r3.v2.B.s3",
+        "round": 3,
+        "volley": 2,
+        "fighter": "B",
+        "type": "defense",
+        "criterion": "scale",
+        "headline": "Viewer seats cap growth; engine has one expansion",
+        "claim": "Half right: licenses are perpetual per seat (E_pryzmera_3), and I won't claim a viewer becomes a platform. But the same GPU tessellator handles billion-pixel images (E_pryzmera_2), so the engine can expand into image viewing for the same engineering buyers, and CAD and PDF vendors are plausible acquirers.",
+        "evidence": [
+          "E_pryzmera_3",
+          "E_pryzmera_2"
+        ],
+        "estimate": true,
+        "respondsTo": "r3.v1.A.s3",
+        "factCheck": {
+          "shotId": "r3.v2.B.s3",
+          "missingIds": [],
+          "perEvidence": [
+            {
+              "evidenceId": "E_pryzmera_3",
+              "verdict": "supported",
+              "note": "Snippet shows perpetual per-seat licensing options."
+            },
+            {
+              "evidenceId": "E_pryzmera_2",
+              "verdict": "partial",
+              "note": "Shows billion-pixel image viewing; same tessellator and acquirer expansion unsupported."
+            }
+          ],
+          "numberContradicted": false,
+          "fabricated": false
+        },
+        "verdict": {
+          "shotId": "r3.v2.B.s3",
+          "verdict": "partial",
+          "impact": 1,
+          "note": "E_pryzmera_2/3 support image viewing and seats; expansion thin."
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E_archlang_1",
+        "url": "https://news.ycombinator.com/item?id=50706368",
+        "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
+        "snippet": "Launched to [engagement] and [engagement]; maintainer [submitter] describes ArchLang as a deterministic compiler (same source in, byte-identical SVG/DXF/PDF bytes out) with commenters asking about US code compliance.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_archlang"
+        }
+      },
+      {
+        "id": "E_archlang_2",
+        "url": "https://playground.archlang.uk/",
+        "title": "ArchLang Playground — code to floor plans",
+        "snippet": "Live browser playground featuring a CodeMirror 6 editor with syntax highlighting, inline lint, and multi-storey residential and public building floor plan examples.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_archlang"
+        }
+      },
+      {
+        "id": "E_archlang_3",
+        "url": "https://archlang.uk/",
+        "title": "ArchLang — floor plans as code, compiled to SVG, DXF and PDF",
+        "snippet": "Version 1.70.0 (MIT) provides CLI commands (npx @[submitter]/archlang compile/describe/validate), an MCP server, a JS library, and an ArchLang app in ChatGPT.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_archlang"
+        }
+      },
+      {
+        "id": "E_pryzmera_1",
+        "url": "https://news.ycombinator.com/item?id=50730306",
+        "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
+        "snippet": "Show HN launch reaching [engagement] and [engagement]; author [submitter] explains the 5-year build for CAD PDFs (3-4 draw calls/page, MuPDF pixel-diff regression tests) while facing $60 pricing pushback.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_pryzmera"
+        }
+      },
+      {
+        "id": "E_pryzmera_2",
+        "url": "https://pryzmera.com/",
+        "title": "Pryzmera - View Massive PDFs, Effortlessly",
+        "snippet": "Windows PDF and billion-pixel image viewer featuring 30-day free trial, up to 10x faster opening, >1000x faster rendering, <=0.03s text search in 1,000-page PDFs, arbitrary rotation, and dark mode.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_pryzmera"
+        }
+      },
+      {
+        "id": "E_pryzmera_3",
+        "url": "https://pryzmera.com/licenses/",
+        "title": "Pricing - Pryzmera",
+        "snippet": "Offers Individual perpetual licenses (1 user, 5 activations, 1 year of updates) and reassignable Team perpetual licenses (per seat, 3 activations/seat) for personal and commercial use.",
+        "retrievedAt": "2026-12-04T18:19:00.000Z",
+        "foundBy": {
+          "kind": "dossier",
+          "ideaId": "idea_pryzmera"
+        }
+      },
+      {
+        "id": "SA1",
+        "url": "https://news.ycombinator.com/item?id=50730306",
+        "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
+        "snippet": "In September of 2021, my father told me he was struggling to open PDFs. As part of his job, he had to view many PDFs with millions of vector paths that were generated by CAD software, and we could not find any PDF viewer that would render them at more than a few frames per second. I thought that if we simply converted those paths into triangles the GPU could just blast through them. Today, after more than 5 years and 3 iterations in 3 different languages, I would like to share with you the 3rd i",
+        "retrievedAt": "2026-12-24T10:46:07.337Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "A"
+        }
+      },
+      {
+        "id": "SA2",
+        "url": "https://news.ycombinator.com/item?id=50785903",
+        "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
+        "snippet": "Everything that happens after file parsing is original code: that includes tessellation, generation of the GPU representation, and rendering. Having a fully custom, GPU-based rendering pipeline is what gives Pryzmera its performance.",
+        "retrievedAt": "2026-12-24T10:46:07.337Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "A"
+        }
+      },
+      {
+        "id": "SA3",
+        "url": "https://news.ycombinator.com/item?id=50753521",
+        "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
+        "snippet": "Pryzmera doesn't use anything special to render JPEG2000 or any other type of image. It decompresses all images at their full resolution, packs them into as many texture atlases as necessary (1 is usually sufficient), and renders them with textured triangles. Hence, rendering performance is independent of the image types used in the document. The video on the website that showcases the \"Image Viewer\" capabilities is rendering an image with a resolution of 63360x35640 (that is 2.2 billion pixels,",
+        "retrievedAt": "2026-12-24T10:46:07.337Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "A"
+        }
+      },
+      {
+        "id": "SA4",
+        "url": "https://news.ycombinator.com/item?id=50750104",
+        "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
+        "snippet": "Thank you! I never thought about that. Rendering uses the 'wgpu' crate under the hood, so in theory it should be simple to run it in a web app with WebGPU; At the same time, I am not sure what would be the value of the renderer without the tessellation pipeline that populates it, because other than transparency, rendering is mostly very simple; for example, rendering colored triangles is done with a shader that is 10 lines long, and 8 of those lines aren't even executable code. And on the techni",
+        "retrievedAt": "2026-12-24T10:46:07.337Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "A"
+        }
+      },
+      {
+        "id": "SB1",
+        "url": "https://news.ycombinator.com/item?id=50706380",
+        "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
+        "snippet": "Hi HN. I'm the solo maintainer of ArchLang, an open-source DSL and compiler for floor plans. You write plain-text `.arch` source describing walls, rooms, doors, windows and furniture, and it compiles — deterministically — to SVG, DXF and PDF. Same source in, byte-identical bytes out. It isn't a renderer that draws a nice picture: it's a compiler with a linter and a geometric validator, and `compile()` never throws. Errors come back as data, each with a byte span and, where the fix is mechanical,",
+        "retrievedAt": "2026-12-24T10:46:07.337Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "B"
+        }
+      },
+      {
+        "id": "SB2",
+        "url": "https://playground.archlang.uk/",
+        "title": "ArchLang Playground — code to floor plans",
+        "snippet": "ArchLang Playground — code to floor plans Arch Lang Playground ▦ Plan: Laneway House ▾ Close Showcase Riverside House ( 2 levels ) Start here First Room Laneway House One room Garden Loft Tiny House Studio ( 1BR ) Showpiece Hillside Villa Homes City Apartment Garden Cottage Garden Courtyard House Courtyard Home Flat Renovation ( status ) Two-bed flat Attached ( strip ) Bungalow ( site + doors ) Courtyard House Courtyard Family House Townhouse ( 3 levels ) Two-storey ( 2 levels ) Turning Stair Fu",
+        "retrievedAt": "2026-12-24T10:46:07.337Z",
+        "foundBy": {
+          "kind": "scouting",
+          "fighter": "B"
+        }
+      }
+    ],
+    "tiebreak": []
+  },
+  "resolution": {
+    "rawDamage": {
+      "A": 9.5,
+      "B": 3.55
+    },
+    "delta": -5.95,
+    "deltaByOrder": {
+      "AB": -6,
+      "BA": -5.9
+    },
+    "stability": "stable",
+    "outcome": "DECISION",
+    "decisionType": "unanimous",
+    "perfect": false,
+    "winner": "B",
+    "decidedBy": "scores",
+    "lambda": 9.263157894736842,
+    "hpAfterRound": {
+      "A": [
+        43,
+        23,
+        12
+      ],
+      "B": [
+        100,
+        81,
+        67
+      ]
+    },
+    "pyrrhic": false
+  },
+  "buildHash": "5c7828cc98a6d16d1842a43a2750a4e6e3fb9a91a67256674f0c71e29722b352",
+  "date": "2026-12-24T10:46:07.337Z",
+  "notes": [
+    {
+      "order": "AB",
+      "criterion": "problem",
+      "comparison": "Both name a real sufferer, but Pryzmera's pain is documented by the founder's own account of CAD PDFs rendering at a few frames per second (SA1), while ArchLang's hours-per-revision and invalid-AI-geometry claims are unsupported estimates. Pryzmera's pain is narrower (viewing, not drafting) but more concretely evidenced."
+    },
+    {
+      "order": "AB",
+      "criterion": "market",
+      "comparison": "Neither side sizes the market. Pryzmera at least has a per-seat perpetual license and a definable Windows CAD/engineering buyer pool; ArchLang is a free MIT compiler with no stated revenue path, so its reachable market is unquantifiable."
+    },
+    {
+      "order": "AB",
+      "criterion": "wtp",
+      "comparison": "Pryzmera has a stated payer, a published price, and a trial-to-perpetual funnel, though $60 pushback (E_pryzmera_1) signals price sensitivity. ArchLang is MIT-free with only a hypothetical hosted/MCP layer and no evidence anyone pays."
+    },
+    {
+      "order": "BA",
+      "criterion": "problem",
+      "comparison": "Pryzmera names a concrete sufferer (CAD engineers opening multi-million-vector PDFs) with a recurring, workday-blocking stutter and a five-year build history (SA1, E_pryzmera_1). ArchLang's pain is real but softer: manual GUI redrawing and invalid AI geometry, with no evidence of budget or active search, and the launch thread only shows code-compliance questions (E_archlang_1)."
+    },
+    {
+      "order": "BA",
+      "criterion": "market",
+      "comparison": "Neither fighter sized the market. Pryzmera has a per-seat perpetual license and a plausible niche of Windows CAD seats; ArchLang is MIT-licensed with no revenue mechanism at all, so its reachable market is unquantified."
+    },
+    {
+      "order": "BA",
+      "criterion": "wtp",
+      "comparison": "Pryzmera has a stated payer, a stated price, and a pricing analog (perpetual desktop CAD/PDF licenses). ArchLang gives the product away under MIT and its payer is a hypothesis with no evidence anyone pays."
+    },
+    {
+      "order": "AB",
+      "criterion": "differentiation",
+      "comparison": "ArchLang's determinism is a real workflow gain over GUI CAD and raw LLM SVG, but the evidence shows only a launch thread and compliance questions, not a buyer choosing it. Pryzmera's vendor-claimed 10x open and >1000x render on CAD PDFs is a sharper, more measurable edge over Acrobat/Bluebeam, though still first-party and unverified."
+    },
+    {
+      "order": "AB",
+      "criterion": "moat",
+      "comparison": "ArchLang's MIT compiler is forkable; its only plausible moat is format adoption plus MCP/agent integration, which has no installed base yet. Pryzmera's five-year custom tessellation pipeline is hard to clone quickly, but it is a feature moat, not a compounding data or network moat."
+    },
+    {
+      "order": "AB",
+      "criterion": "timing",
+      "comparison": "ArchLang's why-now rests on AI agents drafting layouts, an enabler everyone has access to, with no datable window. Pryzmera's why-now is essentially absent: the pain existed in 2021 and the product took five years to build, so nothing recent opened a window."
+    },
+    {
+      "order": "BA",
+      "criterion": "differentiation",
+      "comparison": "Pryzmera claims a large speed edge on a narrow, painful segment (huge CAD PDFs) but the numbers are vendor benchmarks and incumbents (Acrobat, Bluebeam, PDF-XChange) already serve the space. ArchLang's determinism is a genuine workflow difference for versioning plans, but the comparison set (GUI CAD, raw LLM SVG) and buyer demand are unproven. Both are incremental-to-meaningful; neither shows a 10x edge with evidence."
+    },
+    {
+      "order": "BA",
+      "criterion": "moat",
+      "comparison": "Pryzmera's custom tessellation pipeline is genuine hard tech built over five years, but it is a feature a well-funded viewer vendor could replicate. ArchLang is MIT-licensed, so the compiler itself is forkable; any moat would have to come from format adoption and MCP integration, which has no installed base yet. Both are head-start moats at best."
+    },
+    {
+      "order": "BA",
+      "criterion": "timing",
+      "comparison": "Pryzmera's why-now is essentially absent: the problem existed in 2021 and the build took five years, with no recent enabling shift cited. ArchLang leans on the current AI-agent drafting wave, which is a real enabling change but one every competitor has access to. ArchLang has the stronger timing story, though still shared and unproven."
+    },
+    {
+      "order": "AB",
+      "criterion": "gtm",
+      "comparison": "Both have a live product and a cheap self-serve entry point, but neither has a named paying customer or a channel to the first 1,000. ArchLang's free MIT compiler plus MCP/ChatGPT app reaches AI tool builders cheaply, yet no payer is identified and the launch thread only shows compliance questions. Pryzmera has a concrete persona (Windows CAD engineers), a 30-day trial and per-seat pricing, but the only visible reaction is $60 price pushback and no purchase evidence."
+    },
+    {
+      "order": "AB",
+      "criterion": "feasibility",
+      "comparison": "Both v1s already exist, so neither faces a build-from-scratch risk. ArchLang's remaining risk is distribution and the compliance/permit boundary, which it sidesteps by targeting pre-permit drafting. Pryzmera's remaining risk is maintaining a five-year custom GPU tessellation pipeline across PDF and driver changes, with MuPDF pixel-diff regression tests as a named mitigation."
+    },
+    {
+      "order": "AB",
+      "criterion": "scale",
+      "comparison": "ArchLang is a free MIT compiler whose monetizable layer (hosted compile, MCP integration, seats) is unproven; the format-plus-agent-integration path could compound if AI drafting tools standardize on it, but there is no installed base. Pryzmera is a single-purpose Windows viewer sold as perpetual seats; expansion into gigapixel image viewing for the same buyers is plausible but thin, and CAD/PDF vendors are plausible acquirers."
+    },
+    {
+      "order": "BA",
+      "criterion": "gtm",
+      "comparison": "Pryzmera has a named, cheap, self-serve channel (Show HN/CAD communities, 30-day trial, perpetual seat) with a short cycle, but no purchase evidence and visible $60 pushback. ArchLang has free reach (playground, MCP, ChatGPT app) but no named paying channel or buyer; the launch thread surfaced compliance questions, not demand."
+    },
+    {
+      "order": "BA",
+      "criterion": "feasibility",
+      "comparison": "Both are shipped, so build risk is low for each. ArchLang's compiler is deterministic and MIT with no regulatory exposure, but it is a solo-maintainer project. Pryzmera's custom GPU tessellator is a five-year, three-rewrite maintenance liability with pixel-diff regression tests as the named mitigation."
+    },
+    {
+      "order": "BA",
+      "criterion": "scale",
+      "comparison": "Pryzmera is a single-purpose Windows viewer sold as perpetual seats; the only expansion shown is billion-pixel image viewing for the same buyers, and acquirers are speculative. ArchLang's format-plus-MCP layer could sit under many AI drafting tools, but it is MIT and has no adoption evidence."
+    }
+  ],
+  "research": {
+    "attempts": 4,
+    "found": 12,
+    "kept": 6,
+    "flags": 0,
+    "shortened": 12
+  },
+  "origins": {
+    "E_archlang_1": "Launch or community discussion",
+    "E_archlang_2": "Product site · first party",
+    "E_archlang_3": "Supplied dossier",
+    "E_pryzmera_1": "Launch or community discussion",
+    "E_pryzmera_2": "Product site · first party",
+    "E_pryzmera_3": "Product site · first party",
+    "SA1": "Launch or community discussion",
+    "SA2": "Launch or community discussion",
+    "SA3": "Launch or community discussion",
+    "SA4": "Launch or community discussion",
+    "SB1": "Launch or community discussion",
+    "SB2": "Product site · first party"
+  }
+}
