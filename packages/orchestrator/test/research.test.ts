@@ -23,7 +23,7 @@ function scenario(extra: Partial<RunLiveMatchInput> = {}) {
       expect(init?.redirect).toBe("error");
       return { ok: true, status: 200, text: async () => url.includes("algolia")
         ? JSON.stringify({ hits: [{ objectID: "123", author: "HiddenAuthor", points: 57, title: "Launch",
-          comment_text: "NameOfSubmitter received 287 points. Tried the demo." }] })
+          comment_text: "NameOfSubmitter received 287 points. Hi, I’m Eliza, founder. Tried the demo." }] })
         : "<title>Product notes</title><p>Seller lists a $39 license.</p>" };
     },
     transport: { async call(req) {
@@ -36,7 +36,7 @@ function scenario(extra: Partial<RunLiveMatchInput> = {}) {
       const invoke = (name: string, args: Record<string, string>) =>
         req.executeTool!({ id: "c1", name, arguments: args, rawArguments: JSON.stringify(args) });
       const toolOutput = await invoke("search_hn", { query: "test" });
-      expect(JSON.stringify(toolOutput)).not.toMatch(/NameOfSubmitter|287|HiddenAuthor|points/);
+      expect(JSON.stringify(toolOutput)).not.toMatch(/NameOfSubmitter|Eliza|287|HiddenAuthor|points/);
       await invoke("fetch_page_snippet", { evidenceId: "E1", url: "https://unrelated.invalid" });
       await invoke("fetch_page_snippet", { evidenceId: "unknown" });
       expect(await invoke("search_hn", { query: "over" })).toMatchObject({ error: expect.stringContaining("budget") });
@@ -64,7 +64,7 @@ describe("tool-grounded live scouting", () => {
     for (const judge of judges) {
       expect(judge.prompt.user).toContain("Product site · first party");
       expect(judge.prompt.user).toContain("Tried the demo.");
-      expect(JSON.stringify(judge)).not.toMatch(/NameOfSubmitter|211 points|92 comments|287 points|Private name|R404|HiddenAuthor/);
+      expect(JSON.stringify(judge)).not.toMatch(/NameOfSubmitter|Eliza|211 points|92 comments|287 points|Private name|R404|HiddenAuthor/);
     }
     const prior = { events: run.events, calls: run.calls };
     const resume = await runLiveMatch({ ...input, prior, transport: { call: async () => { throw new Error("Unexpected call"); } } });

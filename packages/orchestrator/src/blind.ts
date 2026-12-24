@@ -6,6 +6,9 @@ interface EntrantIdentity {
 }
 
 const aliases: Record<string, string[]> = {
+  draftmux: ["raine"],
+  gomodel: ["Jakub", "a solo founder based in Warsaw"],
+  misa77: ["welcome-to-the-sunny-side"],
   archlang: ["Chan Meng", "chanmeng666"],
   kanly: ["Piotr Migdał", "Piotr Migdal"],
 };
@@ -23,7 +26,8 @@ export function blindText(terms: readonly string[]) {
       return new RegExp(`(?<![\\p{L}\\p{N}_])${literal}(?![\\p{L}\\p{N}_])`, "giu");
     });
   return (text: string) => patterns.reduce((value, pattern) => value.replace(pattern, "[submitter]"),
-    text.replace(/\b\d[\d,]*\s+(?:HN\s+)?(?:points|upvotes|comments)\b/gi, "[engagement]")
+    text.replace(/\b(?:hi(?: there| hn)?[,!. ]+|hello[,!. ]+)?(?:[Ii][’']m|[Mm]y name is|[Ii] am)\s+\p{Lu}[\p{L}'’.-]*(?:\s+\p{Lu}[\p{L}'’.-]*){0,2}(?=,|[.!]|\s+(?:from|and I|the founder)\b)/gu, "[submitter]")
+      .replace(/\b\d[\d,]*\s+(?:HN\s+)?(?:points|upvotes|comments)\b/gi, "[engagement]")
       .replace(/\b(?:HN\s+)?(?:points|upvotes|comments)\s*[:=]\s*\d[\d,]*/gi, "[engagement]"));
 }
 
