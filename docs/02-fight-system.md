@@ -25,24 +25,24 @@ The design rule that holds everything together:
 
 ## The fighter build
 
-One build per tournament, frozen when the host creates the tournament. Its hash shows on every fighter card.
+Freeze one build per tournament. The local server hashes the configured model IDs, parameters, prompt hashes, budgets, rubric hash and engine version. The provider exposes versioned names here. A dated immutable provider revision has not been verified, so these exhibitions cannot establish reproducibility from a future live rerun. Keep the completed log.
 
 | Item | Default |
 |---|---|
-| Fighter model | Mistral Large 4, pinned to a dated model ID. Resolve it from `GET /v1/models` at tournament creation and refuse any model with a retirement date before the tournament ends. |
+| Fighter model | OpenCode Go `deepseek-v4.1-flash`, shared by both fighters. Require a dated snapshot and retirement check before a formal tournament. |
 | Judge model | Same model, temperature 0. |
-| Utility model | Mistral Small 4 for fact-check entailment, the announcer and summaries. |
+| Utility model | `muse-ember-1.1` for utility calls, including source entailment. |
 | Fighter temperature | 0.6 |
 | `random_seed` | Derived per call: `hash(match_seed, step_key, fighter_slot)`. Logged. |
 | Research budget (weigh-in) | 8 web searches, keep the best 12 evidence items. |
-| Scouting budget (per match) | 3 web searches, keep the best 4 evidence items. |
+| Scouting budget (per match) | At most three retrieval attempts per fighter, including primed requests. Keep up to four retrieved items per fighter. The server owns URLs, excerpts and retrieval dates. |
 | Volley cap | 180 words total, 2 to 4 shots, 60 words per shot. |
 | Sudden death closing cap | 120 words. |
 | Tools during volleys | None. Fighters argue from the briefs, both dossiers and their own scouting. |
 | Prompts | `prompts/fighter.md` and friends, by content hash. |
 | Rubric | Preset ID and version, by content hash. |
 
-`build_hash = sha256(canonical_json({models, params, budgets, prompt_hashes, rubric_hash, engine_version}))`. Show the first 6 hex chars in the UI.
+`build_hash = sha256(canonical_json({models, params, budgets, prompt_hashes, rubric_hash, engine_version}))`. The current [live hash](../packages/orchestrator/src/live.ts) distinguishes the tool-enabled version (`/receipts-5`) and dossier-only version (`/dossier-5`). The saved exhibitions retain their earlier build.
 
 Cosmetics never touch scoring. Sprite, archetype and weapon skins come from the idea and the fighter's sprite seed. Which fighter stands on the left is drawn from `match_seed`, not from seed number. Left stays orange and right stays blue.
 
@@ -354,15 +354,4 @@ The Tower is an org chart. Beat a company and it reports to you with its whole s
 
 ## Cost and time budget per match
 
-Rough numbers with Mistral Large 4 at $0.70 per million input tokens and $2.10 per million output tokens.
-
-| Step | Calls | Tokens in | Tokens out |
-|---|---|---|---|
-| Scouting | 2 | ~30k | ~3k |
-| Volleys | 12 | ~100k | ~6k |
-| Fact-check (Small 4) | ~24 | ~25k | ~3k |
-| Judging | 6 | ~80k | ~10k |
-| Report and announcer | 2 | ~20k | ~2k |
-| **Total** | ~46 | ~255k | ~24k |
-
-About $0.25 per match. A 16-idea tournament (15 matches plus 16 weigh-ins) costs a few dollars. Wall time per match is 60 to 120 seconds with volleys and judge orders running in parallel. Rate limits, not money, are the constraint. The orchestrator needs a concurrency limiter and backoff on 429s.
+Use each run’s logged calls and available provider usage for costs. A standard three-round match has two scouting steps, twelve volleys, source checks and six ordered round judgments. Tool rounds, retries, sudden death, reports and live interviews add work. The budget guard applies when a new match starts. A replay reads the recorded result and incurs no inference charge.

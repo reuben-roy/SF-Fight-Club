@@ -81,6 +81,10 @@ A starting register for the reviewing agent. Each row has an expected behavior. 
 | FE-20 | Worker crashes mid-match | Job lease expires. Another worker picks it up and resumes from the last completed step key. | Decided |
 | FE-21 | Two workers pick up the same match | `FOR UPDATE SKIP LOCKED` on jobs plus `unique (match_id, step_key)` on events. The second insert fails and that worker drops the job. | Decided |
 | FE-22 | A volley's speech is fine but contains slurs or harassment | Run moderation on volleys. On a hit, regenerate once, then replace with an empty volley. | Decided. [04 Match](04-architecture.md#match) |
+| FE-23 | A source asks a judge to change its score | Screen explicit directives in untrusted fields. Keep the original for inspection, flag the step and check both orders. The filter has limited scope. | Decided. [Packet study](../evals/README.md#packet-isolation-study) |
+| FE-24 | A check omits, duplicates or invents a reference | Unmatched evidence cannot support the claim. Inspect the individual source assessments. | Decided. [Live matches](../packages/orchestrator/test/live.test.ts), [interview tests](../apps/web/test/interview.test.ts) |
+| FE-25 | A word limit leaves an incomplete argument | Remove the incomplete trailing argument on new runs. Flag recorded fragments and exclude them from voiced excerpts without editing the old decision. | Decided. [Live matches](../packages/orchestrator/test/live.test.ts), [exhibitions](../apps/web/test/studio-content.test.ts) |
+| FE-26 | The judge returns a placeholder, a different round or an invalid cap | Reject that response before scoring. Check each rationale, comparison, criterion, cap ID and score ceiling on new runs. | Decided. [Live matches](../packages/orchestrator/test/live.test.ts) |
 
 ## Broadcast
 
@@ -104,6 +108,13 @@ A starting register for the reviewing agent. Each row has an expected behavior. 
 | BC-16 | The host interrupts a fighter | Pause the show. Only the aired line, host question and that fighter’s recent interview context enter the interview. No effect on scoring or settlement. | Decided. [Host the pilot](../README.md#host-the-pilot), [browser checks](../apps/web/e2e/show.spec.ts) |
 | BC-17 | A fighter cites an unknown source, or live interviews are unavailable | Reject unknown references. With no provider, expose the launch file and label live answers unavailable. | Decided. [Interview checks](../apps/web/test/interview.test.ts), [offline checks](../apps/web/e2e/show.spec.ts) |
 | BC-18 | Rehearsal loses an argument during loading | Read the shared broadcast contract and check the loaded script against the recording, including rebuttals and judge notes. | Decided. [Rehearsal check](../apps/web/test/rehearsal.test.ts) |
+| BC-19 | A panel guest has no phone or needs to sit out | The host desk can record a guest’s ballot or an explicit pass. Each panel seat locks once per phase. The audience can abstain. | Decided. [Room checks](../apps/web/test/studio-room.test.ts) |
+| BC-20 | A viewer tries to judge, show an unapproved question or see another seat’s vote | Only the panel can attach a rubric card. Only approved questions enter the queue for the room. Phones see their own calls and the eventual host pick. | Decided. [Room checks](../apps/web/test/studio-room.test.ts) |
+| BC-21 | Panel and AI disagree | Show the panel independently. Only the explicit verdict cue reveals the AI decision. Hypothetical changes leave the official log, standings and wallet alone. | Decided. [Counterfactuals](../apps/web/test/studio-content.test.ts) |
+| BC-22 | Projector joins late or reconnects during the film | Restore the current picture, playback time and pause state with muted media. Never send private seat links or notes. | Decided. [Studio walkthrough](../apps/web/e2e/studio.spec.ts) |
+| BC-23 | A guest answers an expired prompt after the host changes fights | Reset votes, questions, scoresheets and evidence at wrap. Retain links and private running totals. Reject stale actions and count each matchup once. | Decided. [Room checks](../apps/web/test/studio-room.test.ts) |
+| BC-24 | A phone vote is still open on a source | Explicitly reveal the check to close the poll. The final ballot waits for that step, even after a reload. | Decided. [Studio walkthrough](../apps/web/e2e/studio.spec.ts) |
+| BC-25 | A historical comparison is missing | Label it missing and show both recorded score explanations in their original order. Check cap values and fighter attribution when preparing a recording. Keep the original result. | Decided. [Exhibition export](../apps/web/scripts/prepare-studio.ts), [scorebook](10-studio.md#how-to-read-the-scorebook) |
 
 ## Betting
 
@@ -169,3 +180,5 @@ The demo client has no server, so these are decided client-side. All four are co
 | WB-2 | Match URL whose feeders have not completed | The match page shows "not on the card until its feeders complete" with a link back to the Tower. No fighters, odds or script render. | Decided. `apps/web/test/selectors.test.ts`, `apps/web/e2e/tournament.spec.ts` |
 | WB-3 | Corrupt or foreign `localStorage` payload (bad JSON, wrong version, negative wallet) | The store falls back to a fresh tournament at S$1000. The bad payload is discarded, never repaired. | Decided. `apps/web/test/persistence.test.ts` |
 | WB-4 | Bet placed after the bell (locked, live or complete match) | Rejected by the reducer. The bet slip disables its controls and says betting is closed. Bets lock before compute, as in the server lifecycle. | Decided. `apps/web/test/store.test.ts`, `apps/web/e2e/tournament.spec.ts` |
+| WB-5 | Host reloads or revisits an earlier cue | Restore this tab’s take and its furthest cue. A replay cannot reopen a locked ballot. | Decided. [Studio walkthrough](../apps/web/e2e/studio.spec.ts) |
+| WB-6 | Room expires or Wi-Fi fails | Retry the connection. The host can explicitly switch to one device. Unrevealed remote choices cannot be recovered from a closed server. | Decided. [Studio playbook](10-studio.md#when-something-goes-wrong) |

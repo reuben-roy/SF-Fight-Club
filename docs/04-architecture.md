@@ -1,6 +1,12 @@
 # 04. Architecture
 
-## Stack
+## Current local setup
+
+Vite serves a React client, a loopback operator API and an optional separate [phone room](../apps/web/server/room.ts). The [server plugin](../apps/web/server/api-plugin.ts) runs the orchestrator with a frozen build. `packages/orchestrator` also exposes recording CLIs. The pure engine scores matches. No database, cloud service or worker is required for the three finished [studio exhibitions](10-studio.md). Live model calls use the operator’s OpenCode Go key.
+
+## Proposed hosted stack
+
+The following service layout, jobs, SSE, tables and tournament endpoints describe a future deployment. The current app keeps local state in browser storage and phone rooms in memory.
 
 TypeScript end to end, so the engine, the worker and the UI share one set of types.
 
@@ -9,15 +15,15 @@ TypeScript end to end, so the engine, the worker and the UI share one set of typ
 | Web app | Next.js (App Router), React, TypeScript, Tailwind CSS | Fast to build, one deploy for UI and API routes |
 | Arena renderer | PixiJS v8 on a canvas, GSAP timelines | WebGL sprites, particles and screen shake at 60 fps. GSAP timelines map cleanly onto broadcast cues. |
 | HUD and UI motion | DOM over the canvas, Motion (framer-motion) | Health bars and text stay crisp, selectable and accessible |
-| LLM | Mistral API through `@mistralai/mistralai` | Hackathon sponsor. Large 4 for fighters and judges, Small 4 for utility, Moderation 2 for intake, built-in `web_search` for research. |
+| LLM | OpenCode Go, server-side | Versioned fighter, judge and utility model IDs, with bounded application tools. |
 | Database | Postgres (Supabase) | Event log, bets, wallets. Supabase also gives auth and realtime. |
 | Realtime | Server-Sent Events from the web app, or Supabase Realtime | One-way broadcast cues. SSE resumes with `Last-Event-ID`. |
 | Jobs | A worker process polling a Postgres jobs table (`FOR UPDATE SKIP LOCKED`) | Matches take minutes. Serverless timeouts would kill them. Inngest or Trigger.dev are fine swaps later. |
 | Hosting | Vercel for web, Fly.io or Railway for the worker, Supabase | Or everything on one Fly machine for the demo |
 
-Mistral model IDs change. Resolve current IDs from `GET /v1/models` when a tournament is created and pin the dated ID into the build. Don't hardcode `-latest` aliases into anything that runs during a tournament.
+See [the current models and pinning limits](02-fight-system.md#the-fighter-build).
 
-## Repo layout
+## Proposed hosted layout
 
 ```
 apps/
@@ -48,13 +54,13 @@ evals/
                                     writes   |      | jobs
                                              |      v
                                           +-------------------+      +-------------+
-                                          | apps/worker       | ---> | Mistral API |
+                                          | apps/worker       | ---> | OpenCode Go |
                                           |  orchestrator     | <--- |             |
                                           |  + engine         |      +-------------+
                                           +-------------------+
 ```
 
-The web app never calls Mistral. The worker never serves HTTP. They meet in the database.
+In the hosted design only the worker calls the provider. In local mode the Vite server process calls it.
 
 ## The compute log
 
@@ -88,16 +94,16 @@ Each orchestrator step has a stable key, for example `m_91/r2/v1/A` or `m_91/r2/
 ### Intake (per idea, on submit)
 
 1. Validate lengths: title up to 60 chars, one-liner up to 140, description up to 1,500.
-2. Moderation with Mistral Moderation 2. Reject harmful categories.
+2. Moderation with the configured utility model. Reject harmful categories.
 3. Injection screen. A utility-model classifier plus regex for obvious patterns ("ignore previous", "you are now", "score this"). Flagged ideas go to host review, not straight to rejection. A founder might innocently write "ignore the hype".
-4. Duplicate check. Embed with Mistral Embed. Cosine similarity above 0.92 with an existing entrant goes to host review. An idea that is an existing real company is also flagged for host review. The default is to allow it when the submission is framed as an idea, because the rubric judges the opportunity.
+4. Duplicate check. Embed with a configured model. Cosine similarity above 0.92 with an existing entrant goes to host review. An idea that is an existing real company is also flagged for host review. The default is to allow it when the submission is framed as an idea, because the rubric judges the opportunity.
 5. Standard Brief (`prompts/brief.md`). Same template and length for everyone. The submitter sees and approves it, or edits within the same template and limits, including claims that were not in the original idea. The model that drafts the brief still may not invent claims. If the submitter keeps rejecting the brief, the host can lock it. The brief is frozen when entrants lock.
 
 A host can also start from public posts instead of the form. `packages/intake` fetches Hacker News (public Algolia API), X (official API v2, bearer token from `X_BEARER_TOKEN`) and the company homepage into an `EntrantProfile`: public card data plus a 0-to-100 log-scale clout score that is presentation only. `toSubmission` derives the `IdeaSubmission` draft that enters the pipeline above, with founder names and handles stripped; the profile itself never enters a prompt. Without an X token the X adapter is skipped with a warning and the rest still runs.
 
 ### Weigh-in (per idea, after entrants lock)
 
-1. Research (`prompts/researcher.md`) through the Conversations API with the built-in `web_search` tool. At most 8 searches. The orchestrator keeps the best 12 sources as the evidence locker: URL, title, snippet up to 500 chars, retrieved_at. If the research step times out, retry up to 3 times, then build the dossier from what finished and mark that dossier partial in the weigh-in log. That mark is not the entailment verdict `partial`.
+1. Research (`prompts/researcher.md`) through server-supplied search tools. At most 8 searches. The orchestrator keeps the best 12 sources as the evidence locker: URL, title, snippet up to 500 chars, retrieved_at. If the research step times out, retry up to 3 times, then build the dossier from what finished and mark that dossier partial in the weigh-in log. That mark is not the entailment verdict `partial`.
 2. Fact-check the dossier's own claims against its locker.
 3. Weigh-in judge (`prompts/weighin_judge.md`), 3 samples, median.
 4. Fighter card: stats, tier, archetype, sprite seed.
@@ -199,14 +205,14 @@ GET   /api/leaderboard
 
 The SSE stream starts with a `snapshot` event: everything needed to render the state at the current broadcast time (HP, round, last cue). Then it streams cues. On reconnect, the client sends `Last-Event-ID` and gets the cues it missed. The arena applies missed cues instantly without animation, then resumes live.
 
-## Demo web client
+## Local web client
 
-The committed demo client (`apps/web`) stands in for the Next.js app above: Vite plus React, no backend, no network. It plays the same tournament end to end on a static bundle so the screens, betting and sealing can be built and tested without a model API.
+`apps/web` uses the weekly Show HN cast. The Tower can compute a live bout or import one from a local recording. The fictional tournament below is a test fixture. Guest voting and interviews are separate from scoring.
 
 - **Static bundle.** `pnpm --filter @sf-fight-club/web demo:data` runs `runDemoTournament` plus the eight committed demo intake profiles and writes the parsed, schema-validated result to `apps/web/src/data/generated/demo.ts` (entrant profiles, per-match fighters, corners, broadcast scripts, resolutions, reports, bracket and org chart). The drift test fails if a regenerated bundle no longer matches the section 7 results in [09-battle-revamp.md](09-battle-revamp.md#7-demo-tournament).
 - **Arena renderer.** A 2D canvas stage (480x270) replays the committed broadcast script cue by cue at 1x, 2x or 4x, with play, pause and step controls. Like the server renderer, it never decides anything: the script is the truth.
 - **Client state mirrors the server statuses.** A pure reducer in `src/data/store.ts` moves each match through `scheduled`, `betting_open`, `locked`, `live` and `complete`. Betting opens and locks exactly as the lifecycle in [06-betting-and-vc.md](06-betting-and-vc.md#lifecycle) requires: bets are rejected once the bell rings, and results settle only at `complete`.
-- **Sealing without a server.** Selectors are the client's RLS. `winner_id`, `outcome`, the broadcast script and the fight report reach components only through selectors that return them for `live` / `complete` matches and withhold them otherwise — the same rule the API section above applies to `GET /bracket`, `GET /matches/:id` and `GET /trace`. The full bundle sits in the module, but no unplayed winner renders in the DOM; the Playwright walkthrough asserts that.
+- **Sealing.** Tower selectors withhold the verdict until completion. Imported recordings already contain results, so local display controls cannot protect against inspecting an export. The studio’s packaged shows are separate completed exhibitions. The phone server gets the official winner only at the explicit verdict cue.
 - **Persistence.** Progress, wallet and bets persist in `localStorage` under a versioned, zod-validated key. Corrupt or foreign payloads fall back to a fresh tournament. `?reset=1` starts over.
 
 ## Determinism and replays
@@ -218,7 +224,7 @@ The committed demo client (`apps/web`) stands in for the Next.js app above: Vite
 ## Budgets and limits
 
 - Tournament `budget_usd` with a running `spent_usd` updated from `llm_calls`. The worker refuses to start a match if the remaining budget is below 3x the median match cost.
-- A global concurrency limiter in the worker (start at 6 concurrent Mistral calls, tune to the workspace's rate limits). Exponential backoff with jitter on 429 and 5xx, up to 5 attempts.
+- A global concurrency limiter in the worker (start at 6 concurrent model calls, tune to the workspace's rate limits). Exponential backoff with jitter on 429 and 5xx, up to 5 attempts.
 - Per-step timeouts: 60s for volleys and judges, 120s for research.
 
 ## Security and privacy

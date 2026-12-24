@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Match orchestrator: deterministic fixture replay and live Mistral structured-output runner.",
+  "description": "Match orchestration with deterministic fixture replay, bounded research tools and live OpenCode Go judging.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

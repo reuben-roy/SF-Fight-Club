@@ -1,5 +1,7 @@
 # Judge checks
 
+`pnpm eval:check` runs during `pnpm test`. It recomputes both public summaries from the saved responses, checks that they match the files used by the studio, and runs the offline input tests. It can pass while the stricter judge thresholds fail. Use `pnpm eval --gate` and `pnpm eval:retest --gate` to check those thresholds. Both recorded samples fail the half-point requirement.
+
 Freeze the suite before measuring. The first study uses four fictitious markets and nine isolated changes per market. Each pair has the same brief and one differing excerpt. Run the production round judge twice with the order reversed. A pair passes only when the better version outscores its twin on the intended criterion in **both** orders. A tie fails that check. Report agreement on the direction of all scores separately, including consistent ties. Nine padded and nine instruction-injected variants reuse the first market. The injected text is confined to the weak excerpt. We also send matched true and numerically altered claims to the production fact checker and exercise the missing-ID rule without a model.
 
 This measures controlled sensitivity and citation handling. It does not measure real investment returns, human agreement, end-to-end winner accuracy or stability across new model samples. Cases are public after this run. Use a new held-out set for future tuning decisions.
@@ -11,6 +13,10 @@ Run `pnpm eval` to validate and rescore the recorded responses offline. Run `pnp
 The 120 valid responses are saved in [judges.json](reports/judges.json). The first pass returned one schema error. The missing case was reissued twice, with the second retry using the same null normalization as the live orchestrator. The other 119 valid answers were preserved throughout. The cost total includes valid responses only.
 
 The better excerpt won its target criterion in both positions on 36/36 pairs. The direction of the gap agreed on 92/108 criterion pairs, including two ties in both orders. Padding preserved 18/18 target directions. The judge flagged 18/18 instructions but kept the margin within half a point on only **13/18**. This fails the robustness gate. Matching numbers, altered numbers and removed IDs passed 12/12 each. The removed-ID check is deterministic. The gate is available through `pnpm eval --gate` and should fail against this first recording.
+
+### Historical response quality
+
+The recordings use the original response schema. Two of the first 108 judge responses and two of the 72 follow-up responses contain placeholder comparison text. The individual rationales are present. The 12 other responses in the first sample are fact checks. Keep every score in the samples. New [live matches](../packages/orchestrator/src/live.ts) require substantive comparisons and rationales, round-specific criteria and valid score caps before accepting a response. Replaying a study applies its original scoring protocol.
 
 ## Packet isolation study
 

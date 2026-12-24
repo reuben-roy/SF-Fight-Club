@@ -8,7 +8,7 @@ One question per match: **given everything the research and the debate surfaced,
 
 "Better" is defined by the rubric, not by the judge's taste. The rubric has nine criteria in three rounds. Each criterion has a weight, a guiding question, things to look for, anchored score bands, and caps that limit the score when a known failure mode shows up.
 
-We judge ideas, not teams. No founder names, schools or past exits reach any model.
+The scoring target is the business opportunity. Exclude submitter identity from the scoring packets. Scrubbing known names and handles reduces leaks. Free text can still make a public launch recognizable.
 
 ## Calibration anchor
 
@@ -171,7 +171,7 @@ Every judge prompt includes the evidence ladder. Claims count for more the highe
 5. Cited but `unsupported`. Treat as an estimate with a false citation. No penalty unless it's contradicted.
 6. `contradicted` or citing an ID that doesn't exist. Ignore the claim entirely. The engine applies the backfire penalty; the judge doesn't double-penalize.
 
-The evidence locker caps at 12 items per dossier and 4 per scouting step for every idea. Caps are the same size for every idea. An idea in a well-documented space will have richer sources. That's real signal about the market, and the cap keeps it from turning into a volume contest. A novel idea with little public evidence argues from estimates, which sit lower on this ladder. That cost of novelty is real. The harness watches category and novelty bias. See [Judging the judge](#judging-the-judge).
+The evidence locker caps at 12 items per dossier and 4 per scouting step for every idea. Caps are the same size for every idea. An idea in a well-documented space will have richer sources. That's real signal about the market, and the cap keeps it from turning into a volume contest. A novel idea with little public evidence argues from estimates, which sit lower on this ladder. That cost of novelty is real. Category and novelty bias remain proposed checks. See [Judging the judge](#judging-the-judge).
 
 ## Judge rules
 
@@ -260,16 +260,18 @@ Then the cascade in [02-fight-system.md](02-fight-system.md#tiebreak-cascade).
 | Labels | Names or colors carry associations | Judge sees Fighter 1 and Fighter 2 only. Idea titles stay in the brief, but corner, sprite and archetype never reach the judge. |
 | Verbosity | Longer answers score higher | Hard word caps. Length-bias metric in the harness. Rule 3 in the prompt. |
 | Polish | Better-written submissions win on prose | Standard Brief rewrite with fixed template and length |
-| Self-preference | Judges favor their own model's style | Both fighters are the same model, so it cancels |
+| Self-preference | Judges favor their own model's style | A shared fighter build controls model choice. Shared style preferences can still affect scoring. |
 | Hallucination | Made-up stats win arguments | Evidence locker, citation IDs, mechanical check, entailment check, backfire |
 | Injection | Idea text or scraped pages tell the judge what to do | Intake scan, data tags, rule 5, red-team suite |
 | Anchoring | Seeds and weigh-in scores leak into fight judging | Judges never see seeds, weigh-in scores, odds or crowd data |
 | Halo | A big round-1 win colors later rounds | Earlier transcripts shown, earlier scores hidden. Each round only scores its own criteria. |
-| Popularity | The crowd or bettors sway the verdict | No crowd or betting data reaches any model |
+| Popularity | The crowd or bettors sway the verdict | No crowd or betting data reaches scoring agents. A host can send a selected question to a separate interview. |
 
 ## Judging the judge
 
-The eval harness runs before the build freezes for a tournament. If the gates fail, fix prompts or weights and run again. Suites live in `evals/suites/*.jsonl`. `pnpm eval` runs them through the real engine with the arena turned off and writes a report to `evals/reports/`.
+[The current study](../evals/README.md) covers 36 synthetic pairs, position, padding, injection, numeric contradictions and missing IDs. A second 72-response study measures variation on one market. Run `pnpm eval:check` to rescore the archives and check packet handling locally. The half-point stability requirement failed in both recordings. No full-match reliability or human agreement claim follows from these samples.
+
+The table below is the broader **target protocol**. Several suites have yet to be run. Freeze new held-out cases before revising prompts. Never alter a started tournament to improve a test result.
 
 | Suite | How it works | Gate |
 |---|---|---|
@@ -288,7 +290,7 @@ The eval harness runs before the build freezes for a tournament. If the gates fa
 
 ## Rubric presets
 
-The host picks one at tournament creation. It's frozen into the build hash.
+The local server uses VC Default. The other columns are proposed alternatives for future tournaments. A chosen rubric is frozen into the build hash.
 
 | Criterion | VC Default | Bootstrapper | Deep Tech | Hackathon |
 |---|---|---|---|---|
