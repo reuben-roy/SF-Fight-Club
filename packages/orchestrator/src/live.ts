@@ -188,7 +188,7 @@ interface LiveCtx {
 }
 
 export function liveBuildHash(build: FighterBuild, tools: boolean) {
-  return buildHash({ ...build, engineVersion: build.engineVersion + (tools ? "/receipts-4" : "/dossier-4") });
+  return buildHash({ ...build, engineVersion: build.engineVersion + (tools ? "/receipts-5" : "/dossier-5") });
 }
 
 const filteredRequest = z.object({ inputFiltered: z.literal(true) });
@@ -567,6 +567,39 @@ async function ensureFact(ctx: LiveCtx, round: RoundNumber, volley: 1 | 2, slot:
   });
 }
 
+function missingText(value: string) {
+  const content = value.trim();
+  return !content || /^(?:(?:placeholder|unused|tbd)\b|(?:none|null|n\/?a|[.·…-]+)[.!]?$)/i.test(content) ||
+    /^(?:\[|\()?\s*(?:to be (?:filled|replaced|added)|(?:replaced|provided) (?:below|later))\b/i.test(content);
+}
+
+function liveJudgment(rubric: Rubric, round: RoundNumber) {
+  return roundJudgmentSchema.superRefine(({ criteria }, issues) => {
+    const expected = rubric.criteria.filter((row) => row.round === round);
+    for (const [i,row] of criteria.entries()) {
+      const entry = expected.find((c) => c.id === row.criterion);
+      if (!entry) {
+        issues.addIssue({ code:"custom",path:["criteria",i,"criterion"],
+          message:"Score this round only. Expected " + expected.map((c) => c.id).join(", ") });
+        continue;
+      }
+      if (missingText(row.comparison)) issues.addIssue({ code:"custom",path:["criteria",i,"comparison"],
+        message:"Write a comparison of both ideas on this criterion. Do not use placeholders." });
+      for (const label of ["fighter_1","fighter_2"] as const) {
+        const side = row[label];
+        if (missingText(side.rationale)) issues.addIssue({ code:"custom",path:["criteria",i,label,"rationale"],
+          message:"Explain this score using the evidence and rubric." });
+        for (const id of side.capsApplied) {
+          const cap = entry.caps.find((c) => c.id === id);
+          if (!cap || side.score > cap.maxScore) issues.addIssue({ code:"custom",path:["criteria",i,label,"capsApplied"],
+            message:cap ? "The selected rubric cap permits at most " + cap.maxScore + " points." :
+              "Only apply caps listed for this criterion. Use [] when none apply." });
+        }
+      }
+    }
+  });
+}
+
 async function ensureJudge(ctx: LiveCtx, round: RoundNumber, order: JudgeOrder): Promise<RoundJudgment> {
   const key = stepKey.judge(round, order);
   const existing = find(ctx, key);
@@ -591,7 +624,7 @@ async function ensureJudge(ctx: LiveCtx, round: RoundNumber, order: JudgeOrder):
       temperature: ctx.input.build.params.judgeTemperature,
       schemaName: "RoundJudgment",
       jsonSchema: ctx.schemas["round-judgment.json"],
-      schema: roundJudgmentSchema,
+      schema: liveJudgment(ctx.input.rubric,round),
       volley: false,
       build: (attempt) => {
         const packet = screen(ctx,key,judgeRequest(ctx, { stepKey: key, round, order, fighter1, ...attemptFields(attempt) }));
@@ -864,9 +897,7 @@ async function ensureClosing(ctx: LiveCtx, slot: Slot): Promise<Volley> {
 const substantiveVolley = volleyModelOutputSchema.superRefine(({ shots }, context) => {
   for (const [index, shot] of shots.entries()) {
     for (const field of ["claim", "headline"] as const) {
-      const content = shot[field].trim();
-      if (!content || /^(?:(?:placeholder|unused|tbd)\b|(?:none|null|n\/?a|[.·…-]+)[.!]?$)/i.test(content) ||
-          /\b(?:to be (?:filled|replaced|added)|(?:replaced|provided) (?:below|later))\b/i.test(content)) {
+      if (missingText(shot[field])) {
         context.addIssue({ code: "custom", path: ["shots", index, field], message:
           "Write a real headline and a complete argument for every shot. Include the evidence and its limits in the claim." });
       }
