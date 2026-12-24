@@ -115,6 +115,7 @@ A starting register for the reviewing agent. Each row has an expected behavior. 
 | BC-23 | A guest answers an expired prompt after the host changes fights | Reset votes, questions, scoresheets and evidence at wrap. Retain links and private running totals. Reject stale actions and count each matchup once. | Decided. [Room checks](../apps/web/test/studio-room.test.ts) |
 | BC-24 | A phone vote is still open on a source | Explicitly reveal the check to close the poll. The final ballot waits for that step, even after a reload. | Decided. [Studio walkthrough](../apps/web/e2e/studio.spec.ts) |
 | BC-25 | A historical comparison is missing | Label it missing and show both recorded score explanations in their original order. Check cap values and fighter attribution when preparing a recording. Keep the original result. | Decided. [Exhibition export](../apps/web/scripts/prepare-studio.ts), [scorebook](10-studio.md#how-to-read-the-scorebook) |
+| BC-26 | An investor backs a company and expects the AI to pick the other side | Count the check in the panel vote and the prediction in the game. A pass cannot predict. Keep reasons private even during a guest spotlight. | Decided. [Ballots](../apps/web/test/studio-room.test.ts), [phone and projector](../apps/web/e2e/studio.spec.ts) |
 
 ## Betting
 

@@ -8,7 +8,7 @@ A single-elimination tournament where startup ideas fight each other through ide
 
 Run `pnpm install` once, then `pnpm studio`. The [host desk](docs/10-studio.md) opens at `/studio`. On a Mac with dependencies installed, double-click [Host Fight Night.command](scripts/Host%20Fight%20Night.command). Leave the terminal open until the show ends.
 
-Play [the one-minute trailer](apps/web/public/media/studio/preview.mp4) or [the opening film](apps/web/public/media/studio/opening.mp4). Pick one of three completed exhibitions. Run the cast, take the host's lines yourself or use captions. Host solo or add up to six guest judges. Invite phones on trusted Wi-Fi or pass a single device. The audience can challenge a source, ask questions and try to beat the host. The panel reveals its calls before the recorded AI verdict. All checks and predictions use play money.
+Play [the one-minute trailer](apps/web/public/media/studio/preview.mp4) or [the opening film](apps/web/public/media/studio/opening.mp4). Pick one of three completed exhibitions. Run the cast, take the host's lines yourself or use captions. Host solo or add up to six guest judges. Invite phones on trusted Wi-Fi or pass a single device. The audience can challenge a source, ask questions and try to beat the host. Guests can back one startup and predict the AI will choose the other. The panel reveals its calls before the recorded AI verdict. All checks and predictions use play money.
 
 Recordings, ballots and the scorebook work without a provider key. Phone rooms need the local development server. Fresh interviews and new live Tower fights also need the operator's OpenCode Go account. Keep the host server on loopback. The room opens a separate, temporary HTTP port only on the network you select.
 

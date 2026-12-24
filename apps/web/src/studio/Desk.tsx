@@ -119,6 +119,8 @@ export function HumanCalls({ people, episode, reveal, spotlight, giveFloor }: {
       <div key={p.name}>
         <b>{p.name}　{reveal ? signed(points(p.final,episode.record.resolution.winner)) + " pts" : ""}</b>
         <small>{p.opening && callName(p.opening.pick,episode.names)} → {p.final && callName(p.final.pick,episode.names)}</small>
+        {p.final?.prediction && p.final.prediction !== p.final.pick &&
+          <strong>Expects the AI to pick {callName(p.final.prediction,episode.names)}</strong>}
         {p.opening?.reason && <p>First　{p.opening.reason}</p>}
         {p.final?.reason && <p>Final　{p.final.reason}</p>}
         {p.final?.card && <details><summary>Round marks</summary>
@@ -152,7 +154,7 @@ export function After({ episode, take, running, seconds, toggle, reset, pivot, s
   const { scene, people } = take;
   const loser = episode.names[corner(opposite(episode.record.resolution.winner))];
   if (scene === "panel") return <><h3>Who switched?</h3>
-    <p>{take.info.guests.length ? "Give someone the mic. Only their calls and a follow-up question go on screen." :
+    <p>{take.info.guests.length ? "Give someone the mic. Their picks and a follow-up go on screen. Ask who expects the judges to disagree." :
       "Defend your final call before you open the scorecards."} Each seat gets one vote. Check size only changes prediction points.</p>
     <HumanCalls people={people} episode={episode} reveal={false} spotlight={spotlight}
       giveFloor={take.info.guests.length ? giveFloor : undefined}/></>;

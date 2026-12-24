@@ -177,6 +177,7 @@ describe("Fight Night recordings", () => {
       { name:"Silent",role:"audience" }], receipts:["S1","S2"],
       questions:[{ name:"New",text:"Can you prove this?",approved:true,id:"q",votes:1,rescue:false }] }, "B");
     expect(stats).toEqual({opening:3, returned:2, switched:1, final:3, panelSwitches:0, panelCalls:2,
+      panelPredictions:2, differentPredictions:0,
       questions:1, inspections:2, sourceVotes:0, sourceMatches:0, panelVerdict:"opposed"});
   });
 

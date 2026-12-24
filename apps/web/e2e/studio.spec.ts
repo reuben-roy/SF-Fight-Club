@@ -6,8 +6,9 @@ const next = (page: Page) => page.locator(".fn-transport .fn-hot");
 const board = (page: Page) => page.getByRole("region", { name: "Fight Night stage" });
 const host = (page: Page) => page.getByRole("complementary", { name: "Host controls" });
 
-async function vote(page: Page, name: string, reason = "", size = 1) {
+async function vote(page: Page, name: string, reason = "", size = 1, prediction?: string) {
   await button(page,name).click();
+  if (prediction) await button(page,"Predict " + prediction).click();
   if (size !== 1) await button(page,new RegExp("±" + size + " pt")).click();
   if (reason) await page.getByPlaceholder("Optional · one line for the panel").fill(reason);
   await button(page,/Lock (first impression|final call)/).click();
@@ -291,8 +292,10 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await button(nora,/buyers will pay.*Even/).click();
   await expect(nora.getByText(/Judge a round/)).toContainText("2 marked");
   await expect(viewer.getByText(/Judge a round/)).toHaveCount(0);
-  await Promise.all([vote(page,"Device","Rae stands",2),vote(nora,"Kanly","Nora stands",3),
+  await Promise.all([vote(page,"Device","Rae stands",2),vote(nora,"Kanly","Nora stands",3,"Device"),
     vote(eli,"Kanly","Eli flips"),vote(viewer,"Kanly","Viewer secret",3)]);
+  await expect(nora.locator("body")).toContainText("Your AI prediction Device");
+  await expect(host(page)).not.toContainText("Expects the AI to pick");
   await expect(board(page)).toContainText("3 / 3");
   await expect(host(page)).toContainText("1 of 1 voted");
   await expect(page.locator("body")).not.toContainText("Nora stands");
@@ -308,6 +311,10 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await expect(board(page)).toContainText("Kanly");
   await expect(board(page)).toContainText("S$60k");
   await expect(board(page)).toContainText("S$25k");
+  await expect(host(page)).toContainText("Expects the AI to pick Device");
+  await button(page,"Give Nora the floor").click();
+  await expect(board(screen)).toContainText("You back Kanly but expect the judges to pick Device.");
+  await expect(board(screen)).not.toContainText("Nora stands");
   await button(page,"Give Eli the floor").click();
   await expect(board(screen)).toContainText("What did Kanly say that got you off the fence?");
   await expect(eli.locator("body")).toContainText("What did Kanly say that got you off the fence?");
@@ -325,7 +332,9 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await expect(board(screen)).toContainText("5.95");
   await expect(viewer.getByText("You beat the host!")).toBeVisible();
   await expect(board(page)).toContainText("5.95");
-  await expect(board(page)).toContainText("2 guests and 1 viewer");
+  await expect(board(page)).toContainText("1 guest and 1 viewer");
+  await expect(nora.locator("body")).toContainText("You backed Kanly. You predicted Device.");
+  await expect(nora.locator("body")).toContainText("You -3 pts");
   await expect(nora.getByText("Your scorecard")).toBeVisible();
   await expect(nora.getByText(/You · Device.*AI · Kanly/)).toBeVisible();
   await expect(viewer.getByText("Your scorecard")).toHaveCount(0);
@@ -369,6 +378,7 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   expect(JSON.parse(text).sourceReview.audience).toContainEqual({entry:"supported",count:1});
   expect(JSON.parse(text).criterionComparisons).toMatchObject([{criterion:"problem",different:1},{criterion:"market",matched:1}]);
   expect(JSON.parse(text)).toMatchObject({ panelVote:"A", crowdVote:"A", audience:{votedTwice:1,beatHost:1}, changedPanelCalls:1 });
+  expect(JSON.parse(text)).toMatchObject({panelPredictions:{A:1,B:2,different:1},audience:{predictions:{A:1,B:0,different:0}}});
   await button(page,/Next fight · keep seats/).click();
   await expect(page.getByRole("heading",{name:"The wrong doorway",exact:true})).toBeVisible();
   await expect(viewer.getByText("The wrong doorway")).toBeVisible();
@@ -391,6 +401,7 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await expect(record).toContainText("Source votes that matched the AI");
   await record.getByText("The first dollar").click();
   await expect(record).toContainText("1 / 1 / 1");
+  await expect(record).toContainText("Expected the AI to pick the other side1 of 3");
   await expect(record).not.toContainText("Finn");
   await expect(record).not.toContainText("Nora stands");
   await button(page,"Clear local scores").click();

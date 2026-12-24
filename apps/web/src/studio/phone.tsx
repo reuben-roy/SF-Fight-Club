@@ -119,6 +119,7 @@ function Phone() {
           {phase && (vote ? (
             <section className="paper">
               <div className="mono">Locked · {phase}</div><h2>{callName(vote.pick, view.prompt.fighters)}</h2>
+              {vote.prediction && <p>Your AI prediction　<b>{callName(vote.prediction,view.prompt.fighters)}</b></p>}
               <p>{vote.reason || "Watch the stage for the next cue."}</p>
             </section>
           ) : <section className="paper"><CallForm key={view.bout + phase} phase={phase} name={view.me.name} info={view.prompt}
@@ -132,6 +133,8 @@ function Phone() {
           {view.winner && <section className="paper">
             <div className="mono">Blind verdict</div><h2>{callName(view.winner, view.prompt.fighters)} wins</h2>
             {view.me.final && view.hostCall ? <>
+              {view.me.final.prediction && <p>You backed {callName(view.me.final.pick,view.prompt.fighters)}.
+                {" "}You predicted {callName(view.me.final.prediction,view.prompt.fighters)}.</p>}
               <p>You {signed(myPoints)} pts　 /　 {view.prompt.host} {signed(hostPoints)} pts</p>
               <b>{myPoints > hostPoints ? "You beat the host!" : myPoints === hostPoints ? "A dead heat." : "The host takes this one."}</b>
             </> : <p>You sat out the final call.</p>}

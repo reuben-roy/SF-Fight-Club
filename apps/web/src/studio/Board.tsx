@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { type Ballot, type Member, type Side, callName, majority, points, questionForCall, signed, sizes, tally } from "./ballots.js";
+import { type Ballot, type Member, type Side, callName, majority, points, publicCall, questionForCall, signed, sizes, tally } from "./ballots.js";
 import { type Episode, type Scene, beatOf, corner, criteria, leadingCriterion, opposite, outcomeText, rounds, score, stepOf, winnerLabel } from "./format.js";
 import { Product } from "./Product.js";
 import type { Review } from "./ballots.js";
@@ -37,7 +37,6 @@ export interface Picture {
   answer?: { who: string; question: string; line: string; status: string };
 }
 export function pictureOf(episode: Episode, take: Take, extra: Pick<Picture, "seconds" | "locked" | "reduced" | "currentGuest">): Picture {
-  const pickOnly = (vote?: Ballot) => vote && ({ pick: vote.pick, confidence: vote.confidence, reason: "" });
   const afterPanel = stepOf(take.scene) >= stepOf("panel");
   const afterVerdict = stepOf(take.scene) >= stepOf("verdict");
   const crowd = take.people.filter((p) => p.role === "audience");
@@ -47,7 +46,7 @@ export function pictureOf(episode: Episode, take: Take, extra: Pick<Picture, "se
   return {
     id: episode.id, scene: take.scene, host: take.info.host, ...extra,
     panel: afterPanel ? take.people.filter((p) => p.role !== "audience").map((p) => ({
-      name: p.name, role: p.role, opening: pickOnly(p.opening), final: pickOnly(p.final),
+      name: p.name, role: p.role, opening: publicCall(p.opening), final: publicCall(p.final),
     })) : [],
     audience: afterPanel ? tally(crowd,"final") : undefined,
     beatHost: afterVerdict ? crowd.filter((m) => m.final && points(m.final,result) > points(hostCall,result)).length : undefined,

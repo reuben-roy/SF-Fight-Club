@@ -20,10 +20,11 @@ export const rubricQuestions: Record<CriterionId,string> = {
 };
 export const ballot = z.strictObject({
   pick: z.enum(["A", "B", "pass"]),
+  prediction: side.optional(),
   confidence: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   reason: z.string().trim().max(160),
   card: scorecard.optional(),
-});
+}).refine((vote) => vote.pick !== "pass" || !vote.prediction, "A pass has no prediction.");
 export const stage = z.enum(["waiting", "opening", "floor", "final", "panel", "verdict", "rescue", "wrap"]);
 export const prompt = z.strictObject({
   title: z.string().min(1).max(160),
@@ -110,13 +111,29 @@ export function callName(pick: Ballot["pick"], fighters: readonly [string, strin
   return pick === "pass" ? "Pass" : fighters[pick === "A" ? 0 : 1];
 }
 export function points(vote: Ballot | undefined, winner: Side) {
-  return !vote || vote.pick === "pass" ? 0 : vote.pick === winner ? vote.confidence : -vote.confidence;
+  if (!vote || vote.pick === "pass") return 0;
+  return (vote.prediction ?? vote.pick) === winner ? vote.confidence : -vote.confidence;
+}
+export function publicCall(vote?: Ballot): Ballot | undefined {
+  return vote && { pick:vote.pick, confidence:vote.confidence, reason:"", ...(vote.prediction && {prediction:vote.prediction}) };
+}
+export function predictions(people: Member[]) {
+  const result = { A:0, B:0, different:0 };
+  for (const { final } of people) {
+    if (!final || final.pick === "pass") continue;
+    const forecast = final.prediction ?? final.pick;
+    result[forecast]++;
+    if (forecast !== final.pick) result.different++;
+  }
+  return result;
 }
 export function questionForCall(person: Member, fighters: readonly [string,string]) {
   const { opening, final } = person;
   if (!opening || !final) return "Which question would you ask first?";
   const pick = callName(final.pick, fighters);
   const first = callName(opening.pick, fighters);
+  if (final.prediction && final.prediction !== final.pick)
+    return "You back " + pick + " but expect the judges to pick " + callName(final.prediction,fighters) + ". Where will you disagree?";
   if (final.pick === "pass") return opening.pick === "pass"
     ? "If you could ask both sides for one piece of proof, what would it be?"
     : "What made you pull your check from " + first + "?";

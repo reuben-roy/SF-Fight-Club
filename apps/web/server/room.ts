@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { z } from "zod";
 import {
-  assessment, ballot, exhibit, opinion, panel, points, prompt, scorecard, seatName, side, stage, type Scorecard,
+  assessment, ballot, exhibit, opinion, panel, points, prompt, publicCall, scorecard, seatName, side, stage, type Scorecard,
   type Assessment, type Exhibit, type Opinion, type Review,
   type Ballot, type FloorQuestion, type HostView, type Member, type Phase, type PhoneView, type Prompt, type Room, type Stage,
 } from "../src/studio/ballots.js";
@@ -93,6 +93,7 @@ export class Floor {
     const person = [...this.members.values()].find((p) => p.role !== "audience" && p.name === name);
     if (!person || this.stage !== phase || person[phase]) throw new Error("This vote is closed or already locked.");
     if (phase !== "final" && vote.card) throw new Error("Only final ballots accept scorecards.");
+    if (phase !== "final" && vote.prediction) throw new Error("Predictions open on the final call.");
     person[phase] = ballot.parse(vote);
   }
   present(item: Exhibit) {
@@ -186,6 +187,7 @@ export class Floor {
       if (this.stage !== action.stage || me[action.stage]) throw new Error("Voting is closed or your call is already locked.");
       if (action.vote.card && (me.role === "audience" || action.stage !== "final"))
         throw new Error("Only final panel ballots accept scorecards.");
+      if (action.vote.prediction && action.stage !== "final") throw new Error("Predictions open on the final call.");
       me[action.stage] = action.vote;
     } else if (action.type === "rate") {
       this.rate(me.name, action.choice, true);
@@ -211,7 +213,7 @@ export class Floor {
         ? { item: this.exhibit, mine: this.opinions.get(me.name), result: this.review()?.result } : undefined,
       prompt: this.info, stage: this.stage, me: { ...me }, winner: this.winner,
       grades: this.winner && me.final?.card ? this.grades : undefined,
-      hostCall: hostCall && { pick: hostCall.pick, confidence: hostCall.confidence, reason: "" },
+      hostCall: publicCall(hostCall),
       questions: this.visibleQuestions().flatMap((q) => {
         const entry = this.questions.get(q.id)!;
         const mine = entry.owner === id;

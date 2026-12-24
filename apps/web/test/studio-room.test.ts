@@ -25,6 +25,35 @@ function recording() {
 }
 
 describe("Ringside ballots", () => {
+  it("counts the check in the panel vote and the independent prediction in the game", () => {
+    const floor = new Floor(info);
+    const guest = floor.seats[0]!;
+    const viewer = floor.join(floor.audience,"Lou");
+    const split = { ...b, prediction:"A" as const };
+    const vote = { type:"vote",stage:"final",vote:split };
+    expect(points(split,"A")).toBe(1);
+    expect(points(split,"B")).toBe(-1);
+    floor.advance("opening");
+    expect(() => floor.cast("Jo","opening",split)).toThrow();
+    expect(() => floor.phone(guest,{ ...vote,stage:"opening" })).toThrow();
+    for (const name of ["Jo","Maya","Kim"]) floor.cast(name,"opening",a);
+    floor.advance("floor");
+    floor.advance("final");
+    expect(() => floor.phone(guest,{ ...vote,vote:{...pass,prediction:"A"} })).toThrow();
+    floor.cast("Jo","final",{ ...b, prediction:"A",card:{gtm:"A"} });
+    floor.cast("Maya","final",pass);
+    floor.phone(guest,vote);
+    floor.phone(viewer,{ ...vote,vote:{ ...a,prediction:"B" } });
+    expect(JSON.stringify(floor.read())).not.toContain("prediction");
+    floor.advance("panel");
+    const panel = floor.read().members.filter((m) => m.role !== "audience");
+    expect(majority(tally(panel,"final"))).toBe("B");
+    expect(floor.phone(guest,read).hostCall).toBeUndefined();
+    floor.advance("verdict","A");
+    expect(floor.phone(guest,read).hostCall).toEqual({pick:"B",prediction:"A",confidence:1,reason:""});
+    expect(floor.phone(guest,read).night).toEqual({mine:1,host:1,played:1});
+    expect(floor.phone(viewer,read).night).toEqual({mine:-3,host:1,played:1});
+  });
   it("serves only the phone client and fails closed on a recorded verdict imported into its build", async () => {
     const assets = await companion();
     expect([...assets.keys()].sort()).toEqual(["/","/seat.css","/seat.js"]);

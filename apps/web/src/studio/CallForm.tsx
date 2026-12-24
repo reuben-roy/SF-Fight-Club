@@ -12,6 +12,7 @@ export function CallForm({ info, phase, name, opening, busy, onLock }: {
   onLock: (vote: Ballot) => void;
 }) {
   const [pick, select] = useState<Ballot["pick"]>();
+  const [forecast, predict] = useState<Ballot["prediction"]>();
   const [confidence, size] = useState<Ballot["confidence"]>(1);
   const [reason, explain] = useState("");
   const [card, mark] = useState<Scorecard>({});
@@ -27,6 +28,7 @@ export function CallForm({ info, phase, name, opening, busy, onLock }: {
     <form className="sfc-call" onSubmit={(event) => {
       event.preventDefault();
       if (pick && !busy) onLock({ pick, confidence: pick === "pass" ? 1 : confidence, reason: reason.trim(),
+        ...(phase === "final" && pick !== "pass" ? { prediction: forecast ?? pick } : {}),
         ...(count && phase === "final" && focus >= 0 ? { card } : {}) });
     }}>
       <div className="call-person">{name}<small>{phase === "opening" ? "First impression" : "Final call"}</small></div>
@@ -46,10 +48,19 @@ export function CallForm({ info, phase, name, opening, busy, onLock }: {
         <div className="call-options">
           {([1, 2, 3] as const).map((amount) => (
             <button type="button" key={amount} aria-pressed={confidence === amount} onClick={() => size(amount)}>
-              {sizes[amount - 1]} <small>±{amount} pt{amount === 1 ? "" : "s"}</small>
+              {sizes[amount - 1]} <small>±{amount} pt{amount === 1 ? "" : "s"}{phase === "opening" ? " at final" : ""}</small>
             </button>
           ))}
         </div>
+      </fieldset>}
+      {phase === "final" && pick && pick !== "pass" && <fieldset disabled={busy}>
+        <legend>Who will the AI pick?</legend>
+        <div className="call-options call-forecast">
+          {(["A", "B"] as const).map((side) => <button key={side} type="button"
+            aria-label={"Predict " + callName(side, info.fighters)} aria-pressed={(forecast ?? pick) === side}
+            data-corner={side} onClick={() => predict(side)}>{callName(side, info.fighters)}</button>)}
+        </div>
+        <p className="call-hint">Only this prediction scores points. Your check can go to the other side.</p>
       </fieldset>}
       <label>{phase === "opening" ? "What could change your mind?" : "What settled it for you?"}
         <input value={reason} maxLength={160} onChange={(e) => explain(e.target.value)} placeholder="Optional · one line for the panel" />
@@ -76,7 +87,8 @@ export function CallForm({ info, phase, name, opening, busy, onLock }: {
       <button className="call-lock" type="submit" disabled={!pick || busy}>
         {busy ? "Saving…" : phase === "opening" ? "Lock first impression" : "Lock final call"} →
       </button>
-      <p>Play money only. Only the final call scores. Match the blind verdict to win points, miss it to lose them. A pass scores 0.</p>
+      <p>Play money only. {phase === "opening" ? "The first vote earns no points." :
+        "A correct prediction wins points. A miss loses them. A pass scores 0."} {focus >= 0 && "Panel picks can go on air. Notes stay with the host."}</p>
     </form>
   );
 }

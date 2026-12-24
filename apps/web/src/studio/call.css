@@ -6,6 +6,8 @@
 .sfc-call legend { margin: 0 0 8px; padding: 0; }
 .sfc-call .call-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .sfc-call .call-options:has([data-corner]) { grid-template-columns: 1fr 1fr .7fr; }
+.sfc-call .call-options.call-forecast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sfc-call p.call-hint { margin-top: 7px; }
 .sfc-call button, .sfc-call input { color: inherit; background: #fffcf5; border: 1px solid #bdb7af; border-radius: 5px; padding: 9px 5px; min-height: 45px; overflow-wrap: anywhere; font: inherit; font-weight: 700; }
 .sfc-call button small { font-size: 11px; font-weight: 500; display: block; }
 .sfc-call button[aria-pressed=true] { color: white; background: #1c1825; border-color: #1c1825; }

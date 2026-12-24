@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { opinion, review, pollStats } from "./ballots.js";
+import { opinion, review, pollStats, predictions } from "./ballots.js";
 import { compareCards } from "./audit.js";
 import { type Episode, type Scene, scenes, stageOf, stepOf } from "./format.js";
 import { type Member, type Phase, type Ballot, type HostView, type Prompt, type Room, panel, member, points, prompt, room, tally, majority, side, floorQuestion } from "./ballots.js";
@@ -95,6 +95,7 @@ const count = z.number().int().nonnegative();
 const engagement = z.object({
   opening: count, returned: count, switched: count, final: count,
   panelSwitches: count, panelCalls: count, questions: count, inspections: count,
+  panelPredictions: count.optional(), differentPredictions: count.optional(),
   sourceVotes: count, sourceMatches: count, panelVerdict: z.enum(["matched","opposed","pass","split"]),
 });
 export function participation(data: Take, winner: z.infer<typeof side>): z.infer<typeof engagement> {
@@ -103,12 +104,14 @@ export function participation(data: Take, winner: z.infer<typeof side>): z.infer
   const opening = crowd.filter((p) => p.opening);
   const final = tally(crowd,"final");
   const panel = tally(guests,"final");
+  const game = predictions(guests);
   const pick = majority(panel);
   const poll = data.review?.result;
   const checks = poll ? [...poll.judges,...poll.audience] : [];
   return {
     opening: opening.length, returned: opening.filter((p) => p.final).length, switched: final.switched, final: final.total,
     panelSwitches: panel.switched, panelCalls: panel.total,
+    panelPredictions: game.A+game.B, differentPredictions:game.different,
     questions: data.questions.filter((q) => q.approved && !q.rescue).length,
     inspections: data.receipts.length, sourceVotes: checks.length,
     sourceMatches: checks.filter((v) => v === poll?.model.verdict).length,
@@ -170,7 +173,8 @@ export function recap(episode: Episode, data: Take) {
     buildHash: episode.record.buildHash, research: episode.record.research, panel: named.map((person) => ({
       ...person, points: points(person.final, result.winner),
     })), panelVote: majority(total), crowdVote: crowd.total ? majority(crowd) : null,
-    audience: { joined: audience.length, first: tally(audience, "opening"), final: crowd,
+    panelPredictions: predictions(named),
+    audience: { joined: audience.length, first: tally(audience, "opening"), final: crowd, predictions:predictions(audience),
       votedTwice: both.length, beatHost: audience.filter((p) => p.final && points(p.final, result.winner) > hostScore).length },
     changedPanelCalls: total.switched, pivot: data.pivot,
     criterionComparisons: compareCards(episode.record,named),

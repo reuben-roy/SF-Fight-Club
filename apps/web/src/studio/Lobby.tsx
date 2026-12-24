@@ -80,6 +80,7 @@ function Participation({ data }: { data: Result[] }) {
       <summary>{f.name}</summary>
       <dl>
         <div><dt>Panel majority</dt><dd>{majority[f.panelVerdict]}</dd></div>
+        {!!f.panelPredictions && <div><dt>Expected the AI to pick the other side</dt><dd>{f.differentPredictions} of {f.panelPredictions}</dd></div>}
         {(f.opening > 0 || f.final > 0) && <>
           <div><dt>Audience · first / final / both</dt><dd>{f.opening} / {f.final} / {f.returned}</dd></div>
           <div><dt>Audience switches</dt><dd>{f.switched} of {f.returned}</dd></div>
@@ -97,7 +98,7 @@ export function History({ data, onClose, onClear }: { data: Result[]; onClose: (
   const [confirm, ask] = useState(false);
   return <Pop title="Season record" onClose={onClose}>
     <h2>Who reads the ring?</h2>
-    <p>Only the first verdict per match on this browser counts. Each final call wins or loses its confidence points. A pass earns zero.</p>
+    <p>Only the first verdict per match on this browser counts. Each prediction wins or loses its confidence points. A pass earns zero.</p>
     {data.length === 0 ? <p>Host a fight to put your name on the board.</p> :
       <><ol className="fn-standings">{standings(data).map((r) => <li key={r.name}>
         <b>{r.name}</b><span>{r.bouts} {r.bouts === 1 ? "fight" : "fights"}</span><strong>{signed(r.points)} pts</strong>
