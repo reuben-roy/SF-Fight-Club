@@ -15,12 +15,13 @@ import { adaptRun, fighterBriefSchema, HN_CAST, hnSide, runExportSchema } from "
 import { bracketSeedOf, HN_TOURNAMENT } from "../src/data/hn-tournament.js";
 import { panelInputSchema, rebuttalInputSchema } from "../src/investors/contracts.js";
 
+import { rooms, addresses } from "./room.js";
 import { interview } from "./ringside.js";
 import { questionSchema } from "../src/show/contracts.js";
 import { castIdentityTerms, scoringDossier } from "./scoring-input.js";
 
 const hash = (value: unknown) => createHash("sha256").update(canonicalJson(value)).digest("hex");
-const paths = new Set(["/api/ask-fighter", "/api/hn-cast", "/api/investor-panel", "/api/shark-rebuttal", "/api/run-live-bout"]);
+const paths = new Set(["/api/studio", "/api/ask-fighter", "/api/hn-cast", "/api/investor-panel", "/api/shark-rebuttal", "/api/run-live-bout"]);
 const castById = new Map(HN_CAST.entrants.map((entry) => [entry.id, { entry, seed: bracketSeedOf(HN_TOURNAMENT, entry.id) ?? 1 }]));
 
 const liveBoutSchema = z.strictObject({
@@ -150,6 +151,8 @@ function repoEnv() {
 }
 
 function attachApi(server: ViteDevServer | PreviewServer, offlineOnly: boolean) {
+  const studio = rooms(body, send);
+  server.httpServer?.once("close", studio.stop);
   const env = offlineOnly ? {} : repoEnv();
   const key = ((process.env.SF_OFFLINE ?? env.SF_OFFLINE) === "1" || offlineOnly) ? "" :
     process.env.OPENCODE_GO_KEY?.trim() || env.OPENCODE_GO_KEY?.trim() || "";
@@ -200,6 +203,16 @@ function attachApi(server: ViteDevServer | PreviewServer, offlineOnly: boolean) 
   });
 
   async function handle(path: string, req: IncomingMessage): Promise<unknown> {
+    if (path === "/api/studio") {
+      if (!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress ?? "") ||
+          !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host ?? ""))
+        throw new HttpError(403, "Open the studio on the host computer.");
+      if (req.method === "GET") return { addresses: addresses() };
+      if (req.method !== "POST" || !req.headers.origin || new URL(req.headers.origin).host !== req.headers.host)
+        throw new HttpError(403, "Use the host console.");
+      try { return await studio.handle(await body(req)); }
+      catch (error) { throw new HttpError(400, error instanceof Error && !(error instanceof z.ZodError) ? error.message : "Invalid room command."); }
+    }
     if (path === "/api/hn-cast" && req.method === "GET") {
       return { ...HN_CAST, liveApiAvailable: Boolean(transport), buildHash: tournamentBuildHash };
     }

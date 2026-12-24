@@ -1,0 +1,18 @@
+.sfc-call { display: grid; gap: 16px; color: #191622; font: 600 15px/1.35 system-ui, sans-serif; }
+.sfc-call p { font-size: 13px; font-weight: 450; color: #625d61; margin: 0; }
+.sfc-call .call-person { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 850; font-size: 23px; line-height: 1.08; overflow-wrap: anywhere; letter-spacing: -.04em; }
+.sfc-call .call-person small { color: #746456; font: bold 11px/1.2 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; text-align: right; }
+.sfc-call fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+.sfc-call legend { margin: 0 0 8px; padding: 0; }
+.sfc-call .call-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sfc-call .call-options:has([data-corner]) { grid-template-columns: 1fr 1fr .7fr; }
+.sfc-call button, .sfc-call input { color: inherit; background: #fffcf5; border: 1px solid #bdb7af; border-radius: 5px; padding: 9px 5px; min-height: 45px; overflow-wrap: anywhere; font: inherit; font-weight: 700; }
+.sfc-call button small { font-size: 11px; font-weight: 500; display: block; }
+.sfc-call button[aria-pressed=true] { color: white; background: #1c1825; border-color: #1c1825; }
+.sfc-call button[data-corner=A][aria-pressed=true] { background: #ba351d; border-color: #ba351d; }
+.sfc-call button[data-corner=B][aria-pressed=true] { background: #135484; border-color: #135484; }
+.sfc-call button:hover:not(:disabled) { border-color: #251c1a; }
+.sfc-call input { font-weight: 450; font-size: 16px; width: 100%; margin-top: 7px; padding-inline: 12px; }
+.sfc-call .call-lock { background: #fc5931; border: 0; color: #1a1211; min-height: 48px; font-weight: 800; }
+.sfc-call button:disabled { cursor: default; opacity: .58; }
+.sfc-call button:focus-visible, .sfc-call input:focus-visible { outline: 3px solid #058b85; outline-offset: 2px; }
