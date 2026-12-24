@@ -257,6 +257,20 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   expect(JSON.parse(text)).toMatchObject({ panelVote:"A", crowdVote:"A", audience:{votedTwice:1,beatHost:1}, changedPanelCalls:1 });
   await next(page).click();
   await expect(viewer.getByRole("alert")).toContainText("Lost contact");
+  await page.reload();
+  await button(page,"Season record").click();
+  const record = page.getByRole("dialog");
+  await expect(record).toContainText("1 of 1 · 100%");
+  await expect(record).toContainText("Source votes that matched the AI");
+  await record.getByText("The first dollar").click();
+  await expect(record).toContainText("1 / 1 / 1");
+  await expect(record).not.toContainText("Finn");
+  await expect(record).not.toContainText("Nora stands");
+  await button(page,"Clear local scores").click();
+  await button(page,"Confirm clearing local scores").click();
+  await page.reload();
+  await button(page,"Season record").click();
+  await expect(record).toContainText("Host a fight");
   await Promise.all([screen.close(),nora.close(),eli.close(),viewer.close()]);
 });
 

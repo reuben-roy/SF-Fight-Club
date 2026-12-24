@@ -258,6 +258,12 @@
 .fn-standings li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; border-bottom: 1px dashed #948679; }
 .fn-standings li b { margin-right: auto; }
 .fn-standings li strong { min-width: 66px; }
+.fn-season { display: grid; gap: 10px; }
+.fn-season > b { font-size: 20px; }
+.fn-season dl { margin: 0; padding: 10px 14px; background: #fffaf2; border-radius: 4px; font-size: 14px; }
+.fn-season dl > div { display: flex; gap: 15px; justify-content: space-between; padding: 4px 0; }
+.fn-season dd { font-weight: 700; text-align: right; margin: 0; flex-shrink: 0; }
+.fn-season summary { cursor: pointer; font-weight: 650; padding-block: 6px; border-bottom: 1px solid #21182530; }
 .fn-receipt, .fn-scorebook { display: grid; gap: 15px; line-height: 1.45; }
 .fn-receipt > p:not(.fn-over) { font-size: 18px; }
 .fn-receipt h3,.fn-scorebook h3 { font-size: 24px; font-weight: 750; letter-spacing: -.035em; }

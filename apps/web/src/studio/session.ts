@@ -90,8 +90,33 @@ export function resumeOnDevice(current: Take): Take {
     review: current.review?.result ? current.review : undefined };
 }
 
+const count = z.number().int().nonnegative();
+const engagement = z.object({
+  opening: count, returned: count, switched: count, final: count,
+  panelSwitches: count, panelCalls: count, questions: count, inspections: count,
+  sourceVotes: count, sourceMatches: count, panelVerdict: z.enum(["matched","opposed","pass","split"]),
+});
+export function participation(data: Take, winner: z.infer<typeof side>): z.infer<typeof engagement> {
+  const guests = data.people.filter((p) => p.role !== "audience");
+  const crowd = data.people.filter((p) => p.role === "audience");
+  const opening = crowd.filter((p) => p.opening);
+  const final = tally(crowd,"final");
+  const panel = tally(guests,"final");
+  const pick = majority(panel);
+  const poll = data.review?.result;
+  const checks = poll ? [...poll.judges,...poll.audience] : [];
+  return {
+    opening: opening.length, returned: opening.filter((p) => p.final).length, switched: final.switched, final: final.total,
+    panelSwitches: panel.switched, panelCalls: panel.total,
+    questions: data.questions.filter((q) => q.approved && !q.rescue).length,
+    inspections: data.receipts.length, sourceVotes: checks.length,
+    sourceMatches: checks.filter((v) => v === poll?.model.verdict).length,
+    panelVerdict: pick === "pass" || pick === "split" ? pick : pick === winner ? "matched" : "opposed",
+  };
+}
 const savedResult = z.object({
   id: z.string(), name: z.string(), winner: side, at: z.number(),
+  engagement: engagement.optional(),
   calls: z.array(z.object({ name: z.string(), role: z.enum(["guest","host"]), points: z.number() })),
 });
 export type Result = z.infer<typeof savedResult>;
@@ -106,6 +131,7 @@ export function keepResult(episode: Episode, current: Take) {
   const winner = episode.record.resolution.winner;
   const row: Result = {
     id: current.matchId, name: episode.title, winner, at: current.openedAt,
+    engagement: participation(current,winner),
     calls: current.people.flatMap((p) => p.role === "audience" ? [] : [{ role: p.role, name: p.name, points: points(p.final, winner) }]),
   };
   const next = [...history, row].slice(-100);

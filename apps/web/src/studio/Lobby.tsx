@@ -57,6 +57,40 @@ export function Invite({ session, view, close, disconnect, info }: {
   </Pop>;
 }
 
+function Participation({ data }: { data: Result[] }) {
+  const recorded = data.flatMap(({name,id,engagement}) => engagement ? [{name,id,...engagement}] : []);
+  if (!recorded.length) return null;
+  const first = recorded.reduce((sum,f) => sum + f.opening,0);
+  const both = recorded.reduce((sum,f) => sum + f.returned,0);
+  const changes = recorded.reduce((sum,f) => sum + f.panelSwitches,0);
+  const total = recorded.reduce((sum,f) => sum + f.panelCalls,0);
+  const votes = recorded.reduce((sum,f) => sum + f.sourceVotes,0);
+  const matches = recorded.reduce((sum,f) => sum + f.sourceMatches,0);
+  const majority = { matched:"Picked the winner", opposed:"Backed the runner-up", pass:"Passed", split:"Split" };
+  return <section className="fn-season">
+    <b>Through the verdict</b>
+    <dl>
+      {first > 0 && <div><dt>Opening audience ballots with a final call</dt><dd>{both} of {first} · {Math.round(100*both/first)}%</dd></div>}
+      <div><dt>Panel seats that changed picks</dt><dd>{changes} of {total}</dd></div>
+      {votes > 0 && <div><dt>Source votes that matched the AI</dt><dd>{matches} of {votes}</dd></div>}
+    </dl>
+    {recorded.map((f) => <details key={f.id}>
+      <summary>{f.name}</summary>
+      <dl>
+        <div><dt>Panel majority</dt><dd>{majority[f.panelVerdict]}</dd></div>
+        {(f.opening > 0 || f.final > 0) && <>
+          <div><dt>Audience · first / final / both</dt><dd>{f.opening} / {f.final} / {f.returned}</dd></div>
+          <div><dt>Audience switches</dt><dd>{f.switched} of {f.returned}</dd></div>
+        </>}
+        <div><dt>Approved questions</dt><dd>{f.questions}</dd></div>
+        <div><dt>Arguments inspected by host</dt><dd>{f.inspections}</dd></div>
+        {f.sourceVotes > 0 && <div><dt>Agreed on the source</dt><dd>{f.sourceMatches} of {f.sourceVotes}</dd></div>}
+      </dl>
+    </details>)}
+    <small>Each seat counts once per fight. A pass is a ballot. Agreement measures shared judgment, and a returning vote only tells us who voted twice.</small>
+  </section>;
+}
+
 export function History({ data, onClose, onClear }: { data: Result[]; onClose: () => void; onClear: () => void }) {
   const [confirm, ask] = useState(false);
   return <Pop title="Season record" onClose={onClose}>
@@ -66,6 +100,7 @@ export function History({ data, onClose, onClear }: { data: Result[]; onClose: (
       <><ol className="fn-standings">{standings(data).map((r) => <li key={r.name}>
         <b>{r.name}</b><span>{r.bouts} {r.bouts === 1 ? "fight" : "fights"}</span><strong>{signed(r.points)} pts</strong>
       </li>)}</ol>
+      <Participation data={data}/>
       {confirm ? <button className="fn-dark" onClick={onClear}>Confirm clearing local scores</button> :
         <button className="fn-text" onClick={() => ask(true)}>Clear local scores</button>}</>}
   </Pop>;
@@ -95,6 +130,8 @@ export function Lobby({ choices, episode, select, host, guests, setHost, setGues
   const [trailer, setTrailer] = useState(false);
   const info = prompt.safeParse({ title: episode.title, fighters: episode.names, briefs: episode.briefs, host, guests });
   const locked = busy || !!session;
+  const joined = view?.seats.filter((s) => s.connected).length ?? 0;
+  const audience = view?.members.filter((m) => m.role === "audience").length ?? 0;
   const nextGuest = useRef<HTMLInputElement>(null);
   const focusGuest = useRef(false);
   useEffect(() => { if (focusGuest.current) { nextGuest.current?.focus(); focusGuest.current = false; } }, [guests.length]);
@@ -151,7 +188,7 @@ export function Lobby({ choices, episode, select, host, guests, setHost, setGues
           </div>)}
         </div>
         {!info.success && <p role="alert">Enter a different name for each seat.</p>}
-        <div className="fn-connect"><small>{session ? view?.seats.filter((s) => s.connected).length + " guests connected" : "Solo or up to 6 guests"}</small>
+        <div className="fn-connect"><small>{session ? joined + "/" + guests.length + " guests joined · " + audience + " in crowd" : "Solo or up to 6 guests"}</small>
           <button disabled={busy} className="fn-text" onClick={() => void inviteOptions()}>{session ? "Show invitations" : joining ? "Cancel" : "Invite phones"}</button></div>
         {joining && !session && <div className="fn-network">
           {problem ? <p role="alert">{problem}</p> : <>

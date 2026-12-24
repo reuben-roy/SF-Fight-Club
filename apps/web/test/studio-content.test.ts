@@ -6,7 +6,7 @@ import { features, replays } from "../src/studio/episodes.js";
 import { assessment, exhibit, questionForCall, type Prompt, type Room } from "../src/studio/ballots.js";
 import { checkFor, beatOf, scenes } from "../src/studio/format.js";
 import { pictureOf } from "../src/studio/Board.js";
-import { keepResult, move, recap, start, type Take } from "../src/studio/session.js";
+import { keepResult, move, participation, recap, start, type Take } from "../src/studio/session.js";
 import { completedState } from "./tournament-fixture.js";
 
 const feature = features[0]!;
@@ -132,6 +132,16 @@ describe("Fight Night recordings", () => {
     expect(update(call,call)).toContain("strongest argument against Kanly");
   });
 
+  it("tracks returning audience ballots separately from late votes and anonymizes counts", () => {
+    const stats = participation({ ...take,people:[...take.people,
+      { name:"New",role:"audience",final:call },{ name:"Left",role:"audience",opening:call },
+      { name:"Changed",role:"audience",opening:call,final:{...call,pick:"pass"} },
+      { name:"Silent",role:"audience" }], receipts:["S1","S2"],
+      questions:[{ name:"New",text:"Can you prove this?",approved:true,id:"q",votes:1,rescue:false }] }, "B");
+    expect(stats).toEqual({opening:3, returned:2, switched:1, final:3, panelSwitches:0, panelCalls:2,
+      questions:1, inspections:2, sourceVotes:0, sourceMatches:0, panelVerdict:"opposed"});
+  });
+
   it("counts only the first reveal and never credits an audience seat", () => {
     const storage = new Map();
     vi.stubGlobal("localStorage",{ getItem: (key: string) => storage.get(key), setItem: (key: string,value:string) => storage.set(key,value) });
@@ -140,6 +150,7 @@ describe("Fight Night recordings", () => {
       const finished = { ...take,scene:"verdict" as const,furthest:"verdict" as const };
       const first = keepResult(feature,finished);
       expect(first[0]?.calls).toHaveLength(2);
+      expect(JSON.stringify(first)).not.toMatch(/Private reasoning|Crowd member|admin|#seat=|#join=/);
       expect(keepResult(feature,{...finished,people:[]})).toEqual(first);
     } finally { vi.unstubAllGlobals(); }
   });
