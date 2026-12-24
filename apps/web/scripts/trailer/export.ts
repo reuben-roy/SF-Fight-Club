@@ -1,13 +1,28 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, statSync } from "node:fs";
+import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import { cues } from "./cues.js";
+import { captions, cues, transcript } from "../../src/studio/trailer.js";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
 const work = resolve(root,".tmp/studio/trailer");
 const publicDir = resolve(root,"apps/web/public/media/studio");
 mkdirSync(work,{recursive:true});
+
+function subtitles() {
+  const time = (seconds: number) => new Date(Math.round(seconds*1000)).toISOString().slice(11,23).replace(".",",");
+  const lines = captions.map(({start,end,speaker,text}) => ({
+    start, end, line:(speaker ? speaker + "\n" : "") + text,
+  }));
+  lines.push({ start:54.25, end:56.6, line:"[On screen] Who gets your check?" });
+  lines.push({ start:56.7, end:59.9, line:"[Bell rings]\nSF Fight Club" });
+  const srt = lines.map(({start,end,line},i) => [i+1,time(start)+" --> "+time(end),line].join("\n")).join("\n\n");
+  writeFileSync(resolve(work,"The first dollar.srt"),srt+"\n");
+  const words = transcript.map(({speaker,words}) => speaker + "\n" + words);
+  writeFileSync(resolve(work,"The first dollar.txt"),["SF FIGHT CLUB   /   THE FIRST DOLLAR",...words,"[On screen] Who gets your check?","[The bell rings.] SF Fight Club. Two ideas, one winner."].join("\n\n")+"\n");
+}
+subtitles();
+if (process.argv.includes("--text-only")) process.exit(0);
 
 function ffmpeg(...args: string[]) {
   const result=spawnSync("ffmpeg",["-nostdin","-hide_banner","-v","error","-y",...args],{cwd:root,stdio:"inherit"});

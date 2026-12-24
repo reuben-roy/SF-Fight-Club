@@ -38,5 +38,11 @@ export const cues = [
     [3.47,5.12,"what could change your mind."],
   ]],
 ] as const;
-export const captions = cues.flatMap(([,offset,lines]) =>
-  lines.map(([start,end,text]) => ({ start: start + offset, end: end + offset, text })));
+const speakers: Record<typeof cues[number][0],string> = {
+  habit:"Announcer", "habit-A":"Kanly", "habit-B":"Device", "habit-3":"Device", "habit-4":"Kanly", opening:"Announcer",
+};
+export const captions = cues.flatMap(([clip,offset,lines]) =>
+  lines.map(([start,end,text],i) => ({ start: start + offset, end: end + offset, text, speaker:i === 0 ? speakers[clip] : "" })));
+export const transcript = cues.map(([clip,,lines]) => ({
+  speaker: speakers[clip], words: lines.map(([, ,line]) => line).join(" "),
+}));

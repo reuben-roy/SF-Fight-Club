@@ -82,10 +82,11 @@ export function useScreen(picture: Output, video: HTMLVideoElement | null) {
 
 function BeforeShow({ bill,episode }: { bill: Bill; episode: Episode }) {
   const film = useRef<HTMLVideoElement>(null);
-  if (bill.film) return <div className="fn-board fn-cinema">
+  if (bill.film) return <section className="fn-board fn-cinema" aria-label={bill.film === "opening" ?
+    "SF Fight Club opening · 12 seconds" : "The first dollar · captioned trailer · 60 seconds"}>
     {bill.film === "opening" ? <Opening video={film} muted controlled={false}/> :
       <video className="fn-film" aria-label="The first dollar trailer" src={assets + "preview.mp4"} muted playsInline preload="auto"/>}
-  </div>;
+  </section>;
   return <section className="fn-board fn-incoming" aria-label="Up next" data-backdrop="bay">
     <div className="fn-bug"><b>SF</b> FIGHT CLUB</div>
     <div className="fn-broadcast-tag">Doors open　/　Play money</div>

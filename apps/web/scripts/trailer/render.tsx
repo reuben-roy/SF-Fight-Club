@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import type { CSSProperties, ReactNode } from "react";
 import { Product } from "../../src/studio/Product.js";
 import recording from "../../src/studio/episodes/habit.json";
-import { captions } from "./cues.js";
+import { captions } from "../../src/studio/trailer.js";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
 const work = resolve(root,".tmp/studio");

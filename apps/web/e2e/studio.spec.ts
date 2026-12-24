@@ -40,6 +40,12 @@ test("a silent preview plays each film at its advertised length without starting
     await expect(projected).toHaveJSProperty("muted",true);
     await expect.poll(() => projected.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.2);
     await expect.poll(() => projected.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(length,1);
+    await expect(screen.getByRole("region",{name:new RegExp(length + " seconds")})).toBeVisible();
+    if (length === 60) {
+      await page.getByText("Read the trailer transcript").click();
+      await expect(page.getByRole("dialog")).toContainText("Who pays it?");
+      await expect(page.getByRole("dialog")).toContainText("how hard is it to leave?");
+    }
     await button(page,"Close").click();
     await expect(screen.getByRole("region",{name:"Up next"})).toBeVisible();
     await expect(board(page)).toHaveCount(0);

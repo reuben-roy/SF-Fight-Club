@@ -170,7 +170,9 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
   const vote = scene === "opening" || scene === "final";
   const ring = scene === "questions" || scene === "rescue";
   const curtain = scene === "hook" || wrap;
-  if (scene === "film") return <div className="fn-board fn-cinema"><Opening video={filmRef ?? remote} muted={muted} controlled={!!filmRef} onEnd={onEnd}/></div>;
+  if (scene === "film") return <section className="fn-board fn-cinema" aria-label="SF Fight Club rooftop opening · 12 seconds">
+    <Opening video={filmRef ?? remote} muted={muted} controlled={!!filmRef} onEnd={onEnd}/>
+  </section>;
   const player = side ? corner(side) : 0;
   const topic = picture.prompt ?? (line || (scene === "rescue" ? episode.rescue : "What would make you walk away?"));
   return <section className="fn-board" data-scene={scene} data-backdrop={curtain ? "bay" : chapter ? "ring" : ring ? "floor" : "overhead"}

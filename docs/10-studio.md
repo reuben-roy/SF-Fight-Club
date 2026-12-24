@@ -6,7 +6,7 @@ The audience has one pretend check to write. The first call captures instinct. T
 
 Run `pnpm install` once at the repository root. Run `pnpm studio` or double-click [Host Fight Night.command](../scripts/Host%20Fight%20Night.command) on macOS. The launcher opens `/studio`. Keep that terminal open. Use a recent Chromium browser for the tested setup.
 
-1. **Choose a fight.** Start with *The first dollar*. The one-minute trailer gives the crowd a taste of the argument without the verdict. Use **Matchup poster** for a public PNG. Send personal seat links separately.
+1. **Choose a fight.** Start with *The first dollar*. The one-minute trailer gives the crowd a taste of the argument without the verdict. Expand **Read the trailer transcript** below the film to read along by speaker. Use **Matchup poster** for a public PNG. Send personal seat links separately.
 2. **Choose the sound.** Full cast reads all 16 spoken cues in each featured fight. I’ll host leaves you the presenter’s lines, including the verdict and the closing question. Silent gives you the text and muted films. Use one sound output on the host computer.
 3. **Add guests.** Enter your name and up to six distinct guest names. Use the same names across the night for standings. The desk assigns Market, Moat and Execution in rotation. A guest can score more than one round.
 4. **Open Audience screen.** Allow the pop-up and move it to a second display. Double-click the picture for full screen. Share only that window. Leave private votes, interview drafts and personal invitations on the host laptop. The muted screen follows the host, including pauses in the opening.
@@ -106,3 +106,5 @@ bash packages/video/blender/pitches.sh
 ```
 
 The renderers resume from existing frames. Move the corresponding old frame folders aside before changing a scene or caption. The opening uses 288 frames and the inserts use 96 each. All run at 24 fps. The original recorded scores, sound effect and cast tracks are already included. The last command mixes the tracks, exports the 1080p master to `.tmp/studio/trailer/The first dollar.mp4` and writes the 720p preview to the web app. The opening, silent pitch inserts and stills also go to `apps/web/public/media/studio`.
+
+The trailer export also writes a timed SRT and a plain text transcript beside the master. Run `(cd apps/web && pnpm exec tsx scripts/trailer/export.ts --text-only)` to regenerate just those files. The film already has visual captions.

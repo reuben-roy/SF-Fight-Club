@@ -81,6 +81,9 @@
 .fn .fn-text, .fn-ticket a { color: #922c13; font-size: 14px; font-weight: 680; }
 .fn .fn-text:hover:not(:disabled), .fn-ticket a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .fn-ticket small, .fn-pop small { font-size: 13px; color: #695c57; line-height: 1.34; font-weight: 480; }
+.fn-pop .fn-transcript { padding-top: 12px; border-top: 1px dashed #ad9f8e; line-height: 1.5; }
+.fn-transcript summary { cursor: pointer; font-weight: 750; }
+.fn-transcript p { margin-block: 12px; max-width: 72ch; }
 .fn-seats, .fn-network, .fn-start { display: grid; gap: 9px; }
 .fn-seats label, .fn-seats > div { display: flex; align-items: center; gap: 8px; }
 .fn-seats label { font: 700 13px/1.1 var(--fn-mono); flex: 1; white-space: nowrap; min-width: 0; }

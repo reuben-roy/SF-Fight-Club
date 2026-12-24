@@ -8,6 +8,7 @@ import { Poster } from "./Poster.js";
 import type { Preview } from "./Screen.js";
 import { modes, standings, type Result, type Mode } from "./session.js";
 import { failure, networks } from "./useFloor.js";
+import { transcript } from "./trailer.js";
 
 export function Mark() {
   return <Link to="/" className="fn-mark" aria-label="SF Fight Club home"><b>SF</b> Fight Club</Link>;
@@ -126,6 +127,11 @@ function Trailer({ film, muted, close, project }: {
         muted={muted} playsInline controls poster={assets + "bay.webp"}/>}
     <small>{opening ? "At sunset, the camera follows the bridge into a rooftop ring. The sign lights up. Two ideas, one winner." :
       "Kanly vs Device. A preview of the first fight, with adapted dialogue and captions. The verdict stays a surprise."}</small>
+    {!opening && <details className="fn-transcript">
+      <summary>Read the trailer transcript</summary>
+      {transcript.map(({speaker,words},i) => <p key={i}><b>{speaker}</b>　{words}</p>)}
+      <small>Who gets your check? A bell rings over the title. SF Fight Club. Two ideas, one winner.</small>
+    </details>}
   </Pop>;
 }
 
