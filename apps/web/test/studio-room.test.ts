@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Floor } from "../server/room.js";
+import { gunzipSync } from "node:zlib";
+import { companion, Floor } from "../server/room.js";
 import { hostView, majority, points, prompt, tally, type Ballot, type Member } from "../src/studio/ballots.js";
 
 const info = prompt.parse({
@@ -24,6 +25,15 @@ function recording() {
 }
 
 describe("Ringside ballots", () => {
+  it("serves only the phone client and fails closed on a recorded verdict imported into its build", async () => {
+    const assets = await companion();
+    expect([...assets.keys()].sort()).toEqual(["/","/seat.css","/seat.js"]);
+    for (const { text,gzip } of assets.values()) {
+      expect(gunzipSync(gzip).toString()).toEqual(text);
+      expect(text).not.toMatch(/OPENCODE_GO_KEY|\/api\/|fight-night-habit-card1/);
+    }
+    await expect(companion("src/studio/episodes/habit.json")).rejects.toThrow(/private import/);
+  });
   it("carries seats and personal points through the card without carrying votes, questions or duplicate results", () => {
     const { floor, seat, viewer } = recording();
     const second = { ...info,title:"A new matchup",fighters:["M","Z"] as [string,string] };

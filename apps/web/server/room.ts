@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { networkInterfaces } from "node:os";
+import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { z } from "zod";
@@ -227,14 +228,23 @@ export function addresses() {
 }
 const join = z.strictObject({ code: z.string(), name: seatName });
 const content = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SF Fight Club · Ringside</title><link rel="stylesheet" href="/seat.css"><body><main id="seat"></main><script src="/seat.js"></script></body></html>';
-async function companion() {
+export async function companion(entry = "src/studio/phone.tsx") {
   const bundle = await build({
-    entryPoints: [fileURLToPath(new URL("../src/studio/phone.tsx", import.meta.url))],
+    absWorkingDir: fileURLToPath(new URL("../", import.meta.url)),
+    entryPoints: [entry], metafile: true,
     platform: "browser", format: "iife", target: "es2022", jsx: "automatic", bundle: true,
     minify: true, write: false, outdir: "seat", define: { "process.env.NODE_ENV": '"production"' },
   });
-  return new Map([["/", content], ...bundle.outputFiles.map((f): [string,string] =>
-    [f.path.endsWith(".js") ? "/seat.js" : "/seat.css", f.text])]);
+  const privateInput = Object.keys(bundle.metafile.inputs).find((path) => {
+    if (/(^|\/)node_modules\//.test(path) && !path.includes("@sf-fight-club/")) return false;
+    if (path === "../../packages/schemas/dist/common.js") return false;
+    return !/^src\/studio\/(phone\.tsx|ballots\.ts|EvidenceVote\.tsx|CallForm\.tsx|[\w-]+\.css)$/.test(path);
+  });
+  if (privateInput || bundle.outputFiles.some((file) => /OPENCODE_GO_KEY|\/api\//.test(file.text)))
+    throw new Error("Phone bundle contains a private import or host endpoint.");
+  const assets: [string,string][] = [["/",content], ...bundle.outputFiles.map((f): [string,string] =>
+    [f.path.endsWith(".js") ? "/seat.js" : "/seat.css", f.text])];
+  return new Map(assets.map(([path,text]) => [path,{ text, gzip:gzipSync(text) }]));
 }
 
 type ReadBody = (request: IncomingMessage) => Promise<unknown>;
@@ -256,8 +266,11 @@ export function rooms(body: ReadBody, send: Send) {
       if (!base || "http://" + req.headers.host !== base) return send(res,403,{error:"Invalid host."});
       const asset = assets.get(req.url ?? "");
       if (asset && req.method === "GET") {
+        const compress = req.headers["accept-encoding"]?.split(",").some((t) => t.trim() === "gzip");
+        res.setHeader("Vary","Accept-Encoding");
+        if (compress) res.setHeader("Content-Encoding","gzip");
         res.writeHead(200, { "Content-Type": (req.url === "/" ? "text/html" : req.url === "/seat.js" ? "text/javascript" : "text/css") + "; charset=utf-8" });
-        res.end(asset);
+        res.end(compress ? asset.gzip : asset.text);
         return;
       }
       if (req.method !== "POST" || req.headers.origin !== base) return send(res,404,{error:"Unavailable."});
