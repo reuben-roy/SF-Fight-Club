@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { parseEnv } from "node:util";
 import {
-  buildHash, canonicalJson, computePromptHashes, createOpenCodeTransport, INVESTOR_ROSTER, loadPromptTemplates,
+  liveBuildHash, canonicalJson, computePromptHashes, createOpenCodeTransport, INVESTOR_ROSTER, loadPromptTemplates,
   OPENCODE_GO_MODELS, runInvestorPanel, runLiveMatch, runSharkRebuttal, selectSpotlightSharks,
   type FighterInput, type LiveTransport, type MatchRun,
 } from "@sf-fight-club/orchestrator";
@@ -17,7 +17,7 @@ import { panelInputSchema, rebuttalInputSchema } from "../src/investors/contract
 
 import { interview } from "./ringside.js";
 import { questionSchema } from "../src/show/contracts.js";
-import { blindScoringTransport, castIdentityTerms, scoringDossier } from "./scoring-input.js";
+import { castIdentityTerms, scoringDossier } from "./scoring-input.js";
 
 const hash = (value: unknown) => createHash("sha256").update(canonicalJson(value)).digest("hex");
 const paths = new Set(["/api/ask-fighter", "/api/hn-cast", "/api/investor-panel", "/api/shark-rebuttal", "/api/run-live-bout"]);
@@ -154,7 +154,7 @@ function attachApi(server: ViteDevServer | PreviewServer, offlineOnly: boolean) 
   const key = ((process.env.SF_OFFLINE ?? env.SF_OFFLINE) === "1" || offlineOnly) ? "" :
     process.env.OPENCODE_GO_KEY?.trim() || env.OPENCODE_GO_KEY?.trim() || "";
   const transport = key ? createOpenCodeTransport({ apiKey: key }) : null;
-  const scoringTransport = transport ? blindScoringTransport(transport, HN_CAST.entrants.flatMap(castIdentityTerms)) : null;
+  const scoringTransport = transport;
   let interviewing = false;
   const attempts = new Map<string, {
     pairing: string;
@@ -178,7 +178,7 @@ function attachApi(server: ViteDevServer | PreviewServer, offlineOnly: boolean) 
     };
   })();
   /** The one frozen fighter build every entrant in this tournament runs. */
-  const tournamentBuildHash = buildHash(frozen.build);
+  const tournamentBuildHash = liveBuildHash(frozen.build, true);
 
   server.middlewares.use((req, res, next) => {
     const path = req.url?.split("?")[0] ?? "";
@@ -305,6 +305,8 @@ function attachApi(server: ViteDevServer | PreviewServer, offlineOnly: boolean) 
       status: prior ? "computing" : "locked", at: new Date().toISOString(),
       fighters: { A: a.fighter, B: b.fighter }, dossierEvidence: [...a.evidence, ...b.evidence],
       transport: countingTransport, enableScoutingTools: true,
+      identityTerms: HN_CAST.entrants.flatMap(castIdentityTerms),
+      productUrls: HN_CAST.entrants.map((e) => e.productUrl),
       ...(prior ? { prior: { events: prior.events, calls: prior.calls } } : {}),
     }).then((run) => {
       attempt.prior = run;

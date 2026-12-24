@@ -436,6 +436,7 @@ async function fetchWithTimeout(
   try {
     const response = await fetchImpl(url, {
       method: "GET",
+      redirect: "error",
       headers,
       ...(controller ? { signal: controller.signal } : {}),
     });

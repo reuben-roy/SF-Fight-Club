@@ -1,0 +1,90 @@
+import { describe, expect, it } from "vitest";
+import { AT, build, matchInput } from "./helpers.js";
+import {
+  OPENCODE_GO_MODELS, computePromptHashes, createFixturePlayer, permitVsFogcastTape,
+  runLiveMatch, suddenDeathTape, type TransportCallRequest, type RunLiveMatchInput,
+} from "../src/index.js";
+
+function scenario(extra: Partial<RunLiveMatchInput> = {}) {
+  const base = matchInput();
+  const calls: TransportCallRequest[] = [];
+  const urls: string[] = [];
+  const player = createFixturePlayer(suddenDeathTape());
+  base.fighters.A.dossierSummary = "NameOfSubmitter reached 211 points and 92 comments.";
+  base.fighters.A.brief.strippedContent = ["Private name hidden by intake"];
+  const input: RunLiveMatchInput = {
+    ...base,
+    build: { ...build(), models: OPENCODE_GO_MODELS, promptHashes: computePromptHashes() },
+    at: AT, status: "locked", enableScoutingTools: true,
+    identityTerms: ["NameOfSubmitter"],
+    productUrls: ["https://example.com"],
+    toolFetch: async (url, init) => {
+      urls.push(url);
+      expect(init?.redirect).toBe("error");
+      return { ok: true, status: 200, text: async () => url.includes("algolia")
+        ? JSON.stringify({ hits: [{ objectID: "123", author: "HiddenAuthor", points: 57, title: "Launch",
+          comment_text: "NameOfSubmitter received 287 points. Tried the demo." }] })
+        : "<title>Product notes</title><p>Seller lists a $39 license.</p>" };
+    },
+    transport: { async call(req) {
+      calls.push(req);
+      const next = player.next(req.stepKey);
+      if (next.kind !== "output") throw new Error("Expected replay");
+      const result = (output: unknown) => ({ kind: "output" as const, tokensIn: 1, tokensOut: 1, latencyMs: 1, costUsd: 0, output });
+      if (!req.stepKey.startsWith("scout/")) return result(next.output);
+      if (req.stepKey === "scout/B" || !req.executeTool) return result({ sourceIds: ["R1", "fake"] });
+      const invoke = (name: string, args: Record<string, string>) =>
+        req.executeTool!({ id: "c1", name, arguments: args, rawArguments: JSON.stringify(args) });
+      const toolOutput = await invoke("search_hn", { query: "test" });
+      expect(JSON.stringify(toolOutput)).not.toMatch(/NameOfSubmitter|287|HiddenAuthor|points/);
+      await invoke("fetch_page_snippet", { evidenceId: "E1", url: "https://unrelated.invalid" });
+      await invoke("fetch_page_snippet", { evidenceId: "unknown" });
+      expect(await invoke("search_hn", { query: "over" })).toMatchObject({ error: expect.stringContaining("budget") });
+      return result({ sourceIds: ["R2", "R1", "R2", "R404"] });
+    } },
+    ...extra,
+  };
+  return { input, calls, urls };
+}
+
+describe("tool-grounded live scouting", () => {
+  it("uses only real retrievals, bounds calls and hides identities all the way through sudden death", async () => {
+    const { input, calls, urls } = scenario();
+    const run = await runLiveMatch(input);
+    expect(run.status).toBe("sealed");
+    expect(urls).toHaveLength(2);
+    expect(urls[1]).toBe("https://example.com/permits");
+    const scouts = run.events.filter((e) => e.type === "scouting.completed");
+    expect(scouts[0]?.evidence.map((e) => e.id)).toEqual(["SA1", "SA2"]);
+    expect(scouts[0]?.evidence[0]).toMatchObject({ retrievedAt: AT, snippet: expect.stringContaining("$39 license") });
+    expect(scouts[0]?.evidence[1]?.url).toBe("https://news.ycombinator.com/item?id=123");
+    expect(scouts[1]?.evidence).toEqual([]);
+    const judges = calls.filter((r) => r.role === "judge");
+    expect(judges.length).toBeGreaterThan(6);
+    for (const judge of judges) {
+      expect(judge.prompt.user).toContain("Product site · first party");
+      expect(judge.prompt.user).toContain("Tried the demo.");
+      expect(JSON.stringify(judge)).not.toMatch(/NameOfSubmitter|211 points|92 comments|287 points|Private name|R404|HiddenAuthor/);
+    }
+    const prior = { events: run.events, calls: run.calls };
+    const resume = await runLiveMatch({ ...input, prior, transport: { call: async () => { throw new Error("Unexpected call"); } } });
+    expect(resume.resolution).toEqual(run.resolution);
+    await expect(runLiveMatch({ ...input, prior, enableScoutingTools: false })).rejects.toMatchObject({ code: "build_mismatch" });
+  });
+  it("cannot add an unsolicited source with tools disabled", async () => {
+    const { input, urls } = scenario({ enableScoutingTools: false });
+    const run = await runLiveMatch(input);
+    expect(run.status).toBe("sealed");
+    expect(urls).toEqual([]);
+    expect(run.events.filter((e) => e.type === "scouting.completed").flatMap((e) => e.evidence)).toEqual([]);
+  });
+  it("rejects inline excerpts as a response even when the model invents a retrieval date", async () => {
+    const old = permitVsFogcastTape().steps["scout/A"]!.attempts[0]!;
+    if (old.kind !== "output") throw new Error("Missing fixture");
+    const { input } = scenario({ transport: { call: async () =>
+      ({ kind: "output", output: old.output, tokensIn: 1, tokensOut: 1, latencyMs: 1, costUsd: 0 }) } });
+    const run = await runLiveMatch(input);
+    expect(run.status).toBe("failed");
+    expect(run.events.some((e) => e.type === "scouting.completed")).toBe(false);
+  });
+});

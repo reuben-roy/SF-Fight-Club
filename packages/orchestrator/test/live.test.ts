@@ -183,6 +183,7 @@ function createTapeMockFetch(tape: FixtureTape): {
           }),
       };
     }
+    if (stepKeyValue.startsWith("scout/")) return chatOkResponse({ sourceIds: [] });
     return url.endsWith("/responses") ? responsesOkResponse(next.output) : chatOkResponse(next.output);
   };
 
@@ -229,7 +230,7 @@ describe("live OpenCode Go structured-output match runner", () => {
     expect(liveRun.calls.length).toBe(recorded.length);
     expect(recorded.length).toBeGreaterThan(15);
 
-    // Every HTTP request routed properly: deepseek-v4.1-flash -> /chat/completions, muse-spark-1.3-contributor -> /responses.
+    // Every HTTP request routed properly: deepseek-v4.1-flash -> /chat/completions, muse-ember-1.1 -> /responses.
     for (const httpCall of recorded) {
       expect(httpCall.headers.Authorization).toBe("Bearer oc-test-key");
       expect(httpCall.headers["x-opencode-session"]).toMatch(new RegExp(`^sfc-match:${baseInput.matchId}:`));
@@ -485,8 +486,6 @@ describe("live OpenCode Go structured-output match runner", () => {
 
     // 1. Malformed JSON content retries once with previousError appended and recovers.
     const tape = permitVsFogcastTape();
-    const goodScoutA = tape.steps["scout/A"]!.attempts[0]!;
-    if (goodScoutA.kind !== "output") throw new Error("expected output");
 
     let scoutAttempts = 0;
     const seenUsers: string[] = [];
@@ -519,10 +518,11 @@ describe("live OpenCode Go structured-output match runner", () => {
                 }),
             };
           }
-          return chatOkResponse(goodScoutA.output);
+          return chatOkResponse({ sourceIds: [] });
         }
         const next = basePlayer.next(activeKey);
         if (next.kind !== "output") throw new Error("unexpected non-output");
+        if (activeKey.startsWith("scout/")) return chatOkResponse({ sourceIds: [] });
         return url.endsWith("/responses") ? responsesOkResponse(next.output) : chatOkResponse(next.output);
       },
     });
@@ -657,7 +657,7 @@ describe("live OpenCode Go structured-output match runner", () => {
         if (next.kind !== "output") throw new Error("unexpected non-output");
         return {
           kind: "output",
-          output: next.output,
+          output: req.stepKey.startsWith("scout/") ? { sourceIds: [] } : next.output,
           latencyMs: 10,
           tokensIn: 100,
           tokensOut: 50,

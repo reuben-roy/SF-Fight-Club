@@ -19,6 +19,16 @@ describe("truncateAtCap", () => {
 });
 
 describe("mergeFactChecks", () => {
+  it("ignores uncited verdicts and never counts a missing check as support", () => {
+    const [check] = mergeFactChecks([{
+      id: "s", type: "pitch", criterion: "market", headline: "Trial", claim: "100 businesses.",
+      evidence: ["E1"], estimate: false,
+    }], [{
+      shotId: "s", missingIds: [], numberContradicted: true, fabricated: true,
+      perEvidence: [{ evidenceId: "E2", verdict: "contradicted", note: "Unrelated source." }],
+    }], new Set(["E1", "E2"]));
+    expect(check).toMatchObject({ fabricated: false, perEvidence: [{ evidenceId: "E1", verdict: "unsupported" }] });
+  });
   it("treats a missing locker id as a fabrication even when the model disagrees (FE-7)", () => {
     const [check] = mergeFactChecks(
       [

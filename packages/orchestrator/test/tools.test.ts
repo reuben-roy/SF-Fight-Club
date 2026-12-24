@@ -238,7 +238,7 @@ describe("OpenCode Go multi-turn tool calling & research tools", () => {
     expect(pageToolMsg.role === "tool" && pageToolMsg.content).not.toContain("evil()");
   });
 
-  it("runs multi-turn tool calling on /responses (muse-spark-1.3-contributor) with and without previous_response_id", async () => {
+  it("runs multi-turn tool calling on /responses (muse-ember-1.1) with and without previous_response_id", async () => {
     // 1. With envelope.id -> sends previous_response_id + function_call_output items.
     const withIdPayloads: OpenCodeResponsesPayload[] = [];
     let withIdTurn = 0;
@@ -850,7 +850,7 @@ describe("OpenCode Go multi-turn tool calling & research tools", () => {
               choices: [
                 {
                   finish_reason: "stop",
-                  message: { role: "assistant", content: JSON.stringify(next.output) },
+                  message: { role: "assistant", content: JSON.stringify(activeStep.startsWith("scout/") ? { sourceIds: [] } : next.output) },
                 },
               ],
               usage: { prompt_tokens: 150, completion_tokens: 50 },

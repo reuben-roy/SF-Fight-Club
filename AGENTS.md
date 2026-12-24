@@ -4,7 +4,7 @@ Guidance for coding agents working in this repo.
 
 ## What this is
 
-SF Fight Club: a tournament where startup ideas fight through identical OpenCode Go agents (`deepseek-v4.1-flash` for fighters & judges, `muse-spark-1.3-contributor` for utility). Read [README.md](README.md) first, then the docs in number order.
+SF Fight Club: a tournament where startup ideas fight through identical OpenCode Go agents (`deepseek-v4.1-flash` for fighters & judges, `muse-ember-1.1` for utility). Read [README.md](README.md) first, then the docs in number order.
 
 ## Sources of truth
 

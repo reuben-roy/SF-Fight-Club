@@ -21,6 +21,7 @@ export type FetchLike = (
     headers?: Record<string, string>;
     body?: string;
     signal?: AbortSignal;
+    redirect?: "error";
   },
 ) => Promise<HttpResponseLike>;
 
@@ -224,8 +225,8 @@ export const OPENCODE_GO_API_BASE = "https://opencode.ai/inference/go/openai/v1"
 export const OPENCODE_GO_MODELS = {
   fighter: "deepseek-v4.1-flash",
   judge: "deepseek-v4.1-flash",
-  utility: "muse-spark-1.3-contributor",
-  moderation: "muse-spark-1.3-contributor",
+  utility: "muse-ember-1.1",
+  moderation: "muse-ember-1.1",
   embed: "text-embedding-3-small",
 } as const;
 
@@ -245,6 +246,7 @@ const DEFAULT_USER_AGENT = "sf-fight-club/1.0";
 const DEFAULT_PRICING: Readonly<Record<string, ModelPricing>> = {
   "deepseek-v4.1-flash": { inputPerMillionUsd: 0.15, outputPerMillionUsd: 0.6 },
   "deepseek-v4-pro": { inputPerMillionUsd: 0.66, outputPerMillionUsd: 1.98 },
+  "muse-ember-1.1": { inputPerMillionUsd: 0.07, outputPerMillionUsd: 0.35 },
   "muse-spark-1.3-contributor": { inputPerMillionUsd: 0.1, outputPerMillionUsd: 0.2 },
   "muse-spark-1.2-contributor": { inputPerMillionUsd: 0.1, outputPerMillionUsd: 0.2 },
   "minimax-m3.1-flash": { inputPerMillionUsd: 0.15, outputPerMillionUsd: 0.6 },
@@ -518,7 +520,7 @@ function normalizeMaxToolRounds(value: number | undefined): number {
 
 /**
  * Native-`fetch` OpenCode Go structured-output transport supporting both `/chat/completions`
- * (`deepseek-v4.1-flash`) and `/responses` (`muse-spark-1.3-contributor`), including multi-turn
+ * (`deepseek-v4.1-flash`) and `/responses` (`muse-ember-1.1`), including multi-turn
  * function tool calling with accumulated token/cost telemetry.
  * Dependency-inject `fetch` and `clock` for deterministic offline tests.
  */

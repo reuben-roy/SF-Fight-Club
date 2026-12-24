@@ -44,7 +44,7 @@ export interface VolleyRequest {
   dossierSummary: string;
   opponentBrief: StandardBrief;
   opponentDossierSummary: string;
-  evidence: { id: string; title: string; snippet: string; side: "self" | "opponent" }[];
+  evidence: { id: string; title: string; origin?: string; snippet: string; side: "self" | "opponent" }[];
   criteria: CriterionBrief[];
   ownVolley1?: PacketVolley;
   opponentVolley1?: PacketVolley;
@@ -67,7 +67,7 @@ export interface JudgeRequest {
   criteria: CriterionBrief[];
   fighter1: JudgeFighterView;
   fighter2: JudgeFighterView;
-  evidence: { id: string; title: string; snippet: string; side: "fighter_1" | "fighter_2" }[];
+  evidence: { id: string; title: string; origin?: string; snippet: string; side: "fighter_1" | "fighter_2" }[];
   earlierRounds: { round: RoundNumber; fighter1: PacketVolley[]; fighter2: PacketVolley[] }[];
   previousError?: string;
 }
@@ -76,7 +76,7 @@ export interface FactCheckRequest {
   stepKey: string;
   round: RoundNumber;
   shots: PacketShot[];
-  locker: { id: string; title: string; snippet: string }[];
+  locker: { id: string; title: string; origin?: string; snippet: string }[];
   previousError?: string;
 }
 

@@ -343,7 +343,7 @@ describe("14-fund domain investor panel, spotlight selection, shark rebuttals, a
       },
     });
 
-    // 1. Over /responses (muse-spark-1.3-contributor) with citedPoint.
+    // 1. Over /responses (muse-ember-1.1) with citedPoint.
     const doubled = await runSharkRebuttal({
       matchId: MATCH_ID,
       persona,
@@ -464,6 +464,7 @@ describe("14-fund domain investor panel, spotlight selection, shark rebuttals, a
           }
           const next = player.next(currentStepKey);
           if (next.kind !== "output") throw new Error("unexpected non-output");
+          if (currentStepKey.startsWith("scout/")) return chatJson({ sourceIds: [] });
           return url.endsWith("/responses") ? responsesJson(next.output) : chatJson(next.output);
         },
       });

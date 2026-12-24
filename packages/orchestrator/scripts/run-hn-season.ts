@@ -38,6 +38,8 @@ import {
   OrchestratorError,
   assertPinnedBuildModels,
   canonicalJson,
+  castIdentityTerms,
+  scoringDossier,
   computePromptHashes,
   createOpenCodeTransport,
   runInvestorPanel,
@@ -65,6 +67,7 @@ interface CliArgs {
 }
 
 interface NormalizedEntrant {
+  founderHandle?: string;
   id: string;
   ideaId: string;
   name: string;
@@ -206,7 +209,7 @@ function usage(): string {
     "Usage:",
     "  pnpm --filter @sf-fight-club/orchestrator run:hn -- \\",
     "    [--cast <hn-weekly-cast.json>] [--match <0..N> | --full] [--out <season.json>] \\",
-    "    [--tools] [--resume <prior.json>] [--investors <1..14>] [--host-pick <A|B>] [--sealed] [--api-base <url>]",
+    "    [--tools | --dossier-only] [--resume <prior.json>] [--investors <1..14>] [--host-pick <A|B>] [--sealed] [--api-base <url>]",
     "",
     "Reads a weekly HN cast JSON (default packages/intake/data/hn-weekly-cast.json),",
     "runs live matches + 14-fund investor panels via OpenCode Go (OPENCODE_GO_KEY from .env),",
@@ -219,7 +222,7 @@ function parseArgs(argv: string[]): CliArgs {
   let out = "hn-season-run.json";
   let matchIndex = 0;
   let full = false;
-  let tools = false;
+  let tools = true;
   let resume: string | undefined;
   let publish = true;
   let investorsLimit: number | undefined;
@@ -235,6 +238,10 @@ function parseArgs(argv: string[]): CliArgs {
     if (arg === "--") continue;
     if (arg === "--full") {
       full = true;
+      continue;
+    }
+    if (arg === "--dossier-only") {
+      tools = false;
       continue;
     }
     if (arg === "--tools") {
@@ -369,8 +376,8 @@ function normalizeEntrant(raw: unknown, index: number, nowIso: string): Normaliz
           `Teams in ${category} deal with slow manual workflows that ${name} aims to eliminate.`,
         customer: asString(obj.customer) ?? `Early adopters and technical buyers in ${category}.`,
         solution: asString(obj.solution) ?? oneLiner,
-        businessModel: asString(obj.businessModel) ?? "SaaS subscription with usage-based expansion.",
-        whyNow: asString(obj.whyNow) ?? "Recent Show HN traction and developer demand signal acute timing.",
+        businessModel: asString(obj.businessModel) ?? "Payer and pricing unknown.",
+        whyNow: asString(obj.whyNow) ?? "No timing evidence supplied.",
         category,
         strippedContent: [],
       });
@@ -462,6 +469,7 @@ function normalizeEntrant(raw: unknown, index: number, nowIso: string): Normaliz
 
   return {
     id,
+    founderHandle: asString(obj.founderHandle),
     ideaId,
     name,
     category,
@@ -512,7 +520,11 @@ function loadCast(
     throw new Error(`HN cast must contain at least 2 entrants (found ${rawEntries.length})`);
   }
 
-  const entrants = rawEntries.map((entry, index) => normalizeEntrant(entry, index, nowIso));
+  const entrants = rawEntries.map((entry, index) => {
+    const raw = normalizeEntrant(entry, index, nowIso);
+    const { brief, dossierSummary, evidence } = scoringDossier({ ...raw, evidence: raw.dossierEvidence });
+    return { ...raw, brief, dossierSummary, dossierEvidence: evidence };
+  });
   // A weekly cast enters level: the app's weekly draw has no weigh-in, so the
   // recorder must not invent one or the season would not import.
   if (weekKey) {
@@ -700,6 +712,8 @@ async function main(): Promise<void> {
       dossierEvidence,
       transport,
       enableScoutingTools: args.tools,
+      identityTerms: entrants.flatMap(castIdentityTerms),
+      productUrls: entrants.flatMap((e) => e.url ?? []),
       publish: args.publish,
       ...(priorEntry ? { prior: { events: priorEntry.run.events, calls: priorEntry.run.calls } } : {}),
     });

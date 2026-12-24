@@ -240,7 +240,7 @@ export interface RunInvestorPanelInput {
   transport: LiveTransport;
   /** Optional subset of investor personas or IDs from INVESTOR_ROSTER. Defaults to all 14. */
   investors?: readonly (InvestorPersona | string)[];
-  /** Pinned OpenCode Go model ID. Defaults to `muse-spark-1.3-contributor`. */
+  /** Pinned OpenCode Go model ID. Defaults to `muse-ember-1.1`. */
   model?: string;
   temperature?: number;
   /** Maximum concurrent investor calls. Defaults to 4. */
@@ -268,7 +268,7 @@ export interface RunSharkRebuttalInput {
   hostPick?: Slot;
   evidence?: readonly EvidenceItem[];
   transport: LiveTransport;
-  /** Pinned OpenCode Go model ID. Defaults to `muse-spark-1.3-contributor`. */
+  /** Pinned OpenCode Go model ID. Defaults to `muse-ember-1.1`. */
   model?: string;
   temperature?: number;
   enableTools?: boolean;

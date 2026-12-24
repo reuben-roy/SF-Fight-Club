@@ -29,7 +29,7 @@ export type {
   SharkRebuttalResult,
 } from "./investors.js";
 export { closingScope, shotId, stepKey, volleyScope } from "./keys.js";
-export { runLiveMatch, scoutingOutputSchema } from "./live.js";
+export { liveBuildHash, runLiveMatch, scoutingOutputSchema } from "./live.js";
 export type { RunLiveMatchInput, SleepFn } from "./live.js";
 export {
   OPENCODE_GO_API_BASE,
@@ -114,3 +114,5 @@ export { randomFighter1, runMatch } from "./run.js";
 export { permitVsFogcastTape, suddenDeathTape, withStep } from "./tapes.js";
 export { truncateAtCap, wordCount } from "./text.js";
 export type { FighterInput, LlmCall, MatchRun, OrchestratorWarning, PublicFighter, PublicMatch, RunMatchInput } from "./types.js";
+export { blindText, castIdentityTerms, scoringDossier } from "./blind.js";
+export { sourceKind } from "./research.js";

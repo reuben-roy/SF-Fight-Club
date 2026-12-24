@@ -36,6 +36,8 @@ A starting register for the reviewing agent. Each row has an expected behavior. 
 | RW-5 | Two weigh-in samples differ wildly | Median of 3 absorbs one outlier. Log the spread on the fighter card in the host console. | Decided |
 | RW-6 | All entrants get the same weigh-in total | Seeding falls back to random draw with a logged seed | Decided. [02 Brackets](02-fight-system.md#brackets) |
 | RW-7 | Model ID in the build is retired before the tournament ends | Tournament creation refuses models with a retirement date before the end date | Decided |
+| RW-8 | A scout offers a fabricated excerpt or a source ID from another fighter | Only choose IDs produced by that fighter's retrieval tools. Drop unmatched IDs and log a warning. | Decided. [Research tests](../packages/orchestrator/test/research.test.ts) |
+| RW-9 | A caller changes research mode during a resume | Reject the build mismatch before invoking any model. | Decided. [Research tests](../packages/orchestrator/test/research.test.ts) |
 
 ## Bracket
 

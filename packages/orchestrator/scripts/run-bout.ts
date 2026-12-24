@@ -60,6 +60,8 @@ const boutInputSchema = z.strictObject({
     A: fighterInputSchema,
     B: fighterInputSchema,
   }),
+  identityTerms: z.array(z.string()).optional(),
+  productUrls: z.array(z.string().url()).optional(),
   dossierEvidence: z.array(evidenceItemSchema),
   budget: z
     .strictObject({
@@ -313,6 +315,9 @@ async function main(): Promise<void> {
     calibration: rubricDoc.calibration,
     fighters: bout.fighters,
     dossierEvidence: bout.dossierEvidence,
+    identityTerms: bout.identityTerms,
+    productUrls: bout.productUrls,
+    enableScoutingTools: true,
     transport,
     ...(prior ? { prior } : {}),
     ...(bout.budget ? { budget: bout.budget } : {}),

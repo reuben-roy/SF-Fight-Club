@@ -2,7 +2,7 @@
 
 Startup ideas enter the ring. One gets the belt.
 
-A single-elimination tournament where startup ideas fight each other through identical AI agents (`deepseek-v4.1-flash` and `muse-spark-1.3-contributor` via OpenCode Go). Every idea gets a fighter with the same model, prompt, tools and budgets, so the only thing that differs is the idea. Fighters research, then argue across three rounds (Market, Moat, Execution). A position-swapped judge panel scores both ideas on a nine-criterion rubric, and those scores drive the health bars. Ballistas fly, shields pop, somebody gets K.O.'d, and the winner climbs the Tower. Every hit links to a receipt: the argument, the judge's reasoning and the sources.
+A single-elimination tournament where startup ideas fight each other through identical AI agents (`deepseek-v4.1-flash` and `muse-ember-1.1` via OpenCode Go). Every idea gets a fighter with the same model, prompt, tools and budgets, so the only thing that differs is the idea. Fighters research, then argue across three rounds (Market, Moat, Execution). A position-swapped judge panel scores both ideas on a nine-criterion rubric, and those scores drive the health bars. Ballistas fly, shields pop, somebody gets K.O.'d, and the winner climbs the Tower. Every hit links to a receipt: the argument, the judge's reasoning and the sources.
 
 ## Host the pilot
 

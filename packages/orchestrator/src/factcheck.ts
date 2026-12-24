@@ -13,8 +13,14 @@ export function mergeFactChecks(
   return shots.map((shot) => {
     const fromModel = modelChecks.find((check) => check.shotId === shot.id);
     const missingIds = [...new Set(mechanicalMissingIds(shot, locker))];
-    const numberContradicted = fromModel?.numberContradicted ?? false;
-    const perEvidence = (fromModel?.perEvidence ?? []).filter((item) => !missingIds.includes(item.evidenceId));
+    const perEvidence = [...new Set(shot.evidence)].filter((id) => locker.has(id)).map((evidenceId) => {
+      const matches = fromModel?.perEvidence.filter((item) => item.evidenceId === evidenceId) ?? [];
+      return matches.length === 1 ? matches[0]! : {
+        evidenceId, verdict: "unsupported" as const, note: "No unique check returned for this citation.",
+      };
+    });
+    const numberContradicted = Boolean(fromModel?.numberContradicted &&
+      perEvidence.some((item) => item.verdict === "contradicted"));
     return {
       shotId: shot.id,
       missingIds,
