@@ -1,7 +1,7 @@
 import { statSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { CRITERION_IDS } from "@sf-fight-club/schemas";
-import { compareCards, coverage, recordedCard, testVerdict } from "../src/studio/audit.js";
+import { compareCards, coverage, recordedCard, testVerdict, traceResearch } from "../src/studio/audit.js";
 import { features, replays } from "../src/studio/episodes.js";
 import { assessment, exhibit, questionForCall, type Prompt, type Room } from "../src/studio/ballots.js";
 import { checkFor, beatOf, scenes } from "../src/studio/format.js";
@@ -130,6 +130,18 @@ describe("Fight Night recordings", () => {
     expect(update(call,{ ...call,confidence:1 })).toContain("cut your check");
     expect(update({ ...call,confidence:1 },call)).toContain("bigger check");
     expect(update(call,call)).toContain("strongest argument against Kanly");
+  });
+
+  it("counts retrieval, use and unique additional pages separately", () => {
+    const reports = features.map(({record}) => {
+      const {rows,...counts} = traceResearch(record);
+      expect(rows).toHaveLength(record.research!.kept);
+      for (const row of rows) for (const citation of row.citations) expect(citation.verdict).toBeTruthy();
+      return counts;
+    });
+    expect(reports).toEqual([
+      { used:1, newPages:0, citations:5 },{ used:3, newPages:2, citations:8 },{ used:3, newPages:2, citations:13 },
+    ]);
   });
 
   it("tracks returning audience ballots separately from late votes and anonymizes counts", () => {

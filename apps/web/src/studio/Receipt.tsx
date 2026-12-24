@@ -1,9 +1,11 @@
 import type { FilmShot } from "../data/demo-bundle.js";
 import { useState } from "react";
-import { coverage, needsReview } from "./audit.js";
+import { coverage, needsReview, traceResearch } from "./audit.js";
 import { criteria, corner, score, type Episode } from "./format.js";
 
-export function SourceFile({ episode, shot, revealed, sealed }: { episode: Episode; shot: FilmShot; revealed: boolean; sealed?: string }) {
+export function SourceFile({ episode, shot, revealed, sealed, selected, select }: {
+  episode: Episode; shot: FilmShot; revealed: boolean; sealed?: string; selected?: string; select: (id: string) => void;
+}) {
   const record = episode.record;
   const check = shot.factCheck;
   return <article className="fn-receipt">
@@ -27,6 +29,9 @@ export function SourceFile({ episode, shot, revealed, sealed }: { episode: Episo
         <h4>{link ? <a href={link} target="_blank" rel="noreferrer">{source.title} ↗</a> : source.title}</h4>
         <p>{source.snippet}</p>
         <small>Saved {source.retrievedAt.slice(0,10)} · Static excerpt</small>
+        {shot.evidence.length > 1 && <button className="fn-text" onClick={() => select(id)} aria-pressed={selected === id}>
+          {selected === id ? "On stage · " + id : "Show " + id + " on stage"}
+        </button>}
         {id === sealed ? <p className="fn-check">The source check opens during cross-examination.</p> : <p className="fn-check" data-support={fact?.verdict}>
           <b>AI check · {fact?.verdict ?? "unchecked"}</b> {fact?.note}
         </p>}
@@ -36,7 +41,32 @@ export function SourceFile({ episode, shot, revealed, sealed }: { episode: Episo
   </article>;
 }
 
-export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: (id: string) => void }) {
+type Inspect = (shot: string, source?: string) => void;
+function ScoutLog({ episode, inspect }: { episode: Episode; inspect: Inspect }) {
+  const { record, names } = episode;
+  const { rows,used,newPages,citations } = traceResearch(record);
+  if (!rows.length) return null;
+  return <section className="fn-scouts">
+    <h3>What did the tools add?</h3>
+    <p>Fighters cited <b>{used} of {rows.length}</b> kept excerpts in {citations} citation{citations === 1 ? "" : "s"}.
+      {" "}{newPages} cited {newPages === 1 ? "page was" : "pages were"} outside the launch files.</p>
+    <small>Page counts use the saved links. A fresh page can repeat an earlier claim. It may even come from the same author.</small>
+    {rows.map(({item,slot,inDossier,citations}) => <details key={item.id}>
+      <summary><b>{item.id}　{names[corner(slot)]} scout</b> · {citations.length ? "Cited " + citations.length + "×" : "Uncited"}
+        <small>{record.origins[item.id]}　/　{inDossier ? "Page already in file" : "Additional page"}</small>
+      </summary>
+      <div>
+        <p>{item.snippet}</p>
+        <a target="_blank" rel="noreferrer" href={item.url}>{item.title} ↗</a>
+        {citations.map((c) => <button className="fn-argument" key={c.id} onClick={() => inspect(c.id,item.id)}>
+          <span className="fn-over">{c.id}　/　{c.verdict || "unchecked"}</span>{c.headline} ↗
+        </button>)}
+      </div>
+    </details>)}
+  </section>;
+}
+
+export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: Inspect }) {
   const { record, names } = episode;
   const { research, resolution } = record;
   const [filter, choose] = useState("All");
@@ -60,6 +90,7 @@ export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: (id
         <div className="fn-row" key={key}><span>{heading}</span>{results.map((r,i) => <b key={i}>{r[key]}</b>)}</div>)}
       <small>Each use of an excerpt counts separately. A company page can confirm what the company says. Independently verifying the claim takes more evidence.</small>
     </section>
+    {research && <ScoutLog episode={episode} inspect={inspect}/>}
     {record.film.rounds.map((r) => <section key={r.round}>
       <h3>Round {r.round}</h3>
       <div className="fn-row fn-over"><span>Criterion</span><span>{names[0]}</span><span>{names[1]}</span></div>

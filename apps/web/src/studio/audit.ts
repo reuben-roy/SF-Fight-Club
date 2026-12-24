@@ -65,3 +65,25 @@ export function needsReview(shot: FilmShot) {
     !shot.factCheck.perEvidence.some((c) => c.verdict === "supported") ||
     shot.factCheck.perEvidence.some((c) => c.verdict === "contradicted");
 }
+
+export function traceResearch({ film }: Recording) {
+  const pageKey = (raw: string) => {
+    try {
+      const url = new URL(raw);
+      url.hash = "";
+      return url.href;
+    } catch { return raw; }
+  };
+  const dossier = new Set(film.evidence.filter((e) => e.foundBy.kind === "dossier").map((e) => pageKey(e.url)));
+  const rows = film.evidence.flatMap((item) => {
+    if (item.foundBy.kind !== "scouting") return [];
+    const page = pageKey(item.url);
+    const citations = film.shots.filter((s) => s.evidence.includes(item.id)).map((s) => ({
+      id:s.id, headline:s.headline, verdict:s.factCheck?.perEvidence.find((p) => p.evidenceId === item.id)?.verdict,
+    }));
+    return [{ item, page, slot:item.foundBy.fighter, inDossier:dossier.has(page), citations }];
+  });
+  const used = rows.filter((r) => r.citations.length > 0);
+  const extra = new Set(used.filter((r) => !r.inDossier).map((r) => r.page));
+  return { rows, used:used.length, newPages:extra.size, citations:used.flatMap((r) => r.citations).length };
+}

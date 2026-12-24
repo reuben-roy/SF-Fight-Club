@@ -58,6 +58,7 @@ export default function Studio() {
   const [guestTurn, rotate] = useState(0);
   const [spotlight, giveFloor] = useState<string>();
   const [receipt, inspect] = useState("");
+  const [citation, focusCitation] = useState<string>();
   const [fromScores, fromBook] = useState(false);
   const [answer, project] = useState<Picture["answer"]>();
   const [even, callEven] = useState<Picture["even"]>();
@@ -80,6 +81,7 @@ export default function Studio() {
   const locked = !voting || !take ? 0 : view ? view.seats.filter((p) => p[scene]).length : take.people.filter((p) => p[scene]).length;
   const guest = guests.length ? guests[(Math.max(beat.index,0) + guestTurn) % guests.length]! : host;
   const shot = episode.record.film.shots.find((s) => s.id === receipt);
+  const chosen = citation && shot?.evidence.includes(citation) ? citation : shot?.evidence[0];
   const challenge = checkFor(episode);
   const review = view?.review ?? take?.review;
   const checking = scene === "questions" && !take?.checkDismissed && review;
@@ -93,7 +95,7 @@ export default function Studio() {
   if (picture && checking) picture.check = { item: checking.item, result: checking.result };
   else if (picture && answer) picture.answer = answer;
   if (picture && shot && dialog === "receipt") {
-    const e = episode.record.film.evidence.find((e) => e.id === shot.evidence[0]);
+    const e = episode.record.film.evidence.find((e) => e.id === chosen);
     const check = shot.factCheck?.perEvidence.find((v) => v.evidenceId === e?.id);
     picture.evidence = {
       id: e?.id ?? shot.id, title: e?.title ?? shot.headline, excerpt: e?.snippet ?? shot.claim,
@@ -160,8 +162,8 @@ export default function Studio() {
     if (which) pause();
     pop(which);
   }
-  function openReceipt(id: string, book = false) {
-    inspect(id); fromBook(book); project(undefined);
+  function openReceipt(id: string, book = false, source?: string) {
+    inspect(id); focusCitation(source); fromBook(book); project(undefined);
     save((t) => t && ({ ...t, receipts: [...new Set([...t.receipts,id])] }));
     show("receipt");
   }
@@ -369,10 +371,11 @@ export default function Studio() {
         <button className="fn-text" onClick={() => show(null)}>Cancel</button>
       </Pop>}
       {dialog === "receipt" && shot && take && <Pop title="Check the claim" onClose={() => show(fromScores ? "score" : null)}>
-        <SourceFile episode={episode} shot={shot} sealed={sealed} revealed={here >= stepOf("verdict")}/>
+        <SourceFile episode={episode} shot={shot} sealed={sealed} selected={chosen} select={focusCitation}
+          revealed={here >= stepOf("verdict")}/>
       </Pop>}
       {dialog === "score" && take && here >= stepOf("verdict") && <Pop title="The scorecards" wide onClose={() => show(null)}>
-        <ScoreBook episode={episode} inspect={(id) => openReceipt(id,true)}/>
+        <ScoreBook episode={episode} inspect={(id,source) => openReceipt(id,true,source)}/>
       </Pop>}
     </div>
   </main>;

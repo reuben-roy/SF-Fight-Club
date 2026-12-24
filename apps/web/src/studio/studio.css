@@ -285,6 +285,11 @@
 .fn-scorebook summary { cursor: pointer; display: block; }
 .fn-scorebook details { padding-block: 12px; border-top: 1px solid #d6cec3; }
 .fn-scorebook details p { margin-top: 14px; font-weight: 450; }
+.fn-scouts summary small { display: block; margin-top: 4px; }
+.fn-scouts details > div { display: grid; gap: 14px; }
+.fn-scouts a { text-decoration: underline; }
+.fn-scouts .fn-argument { font-size: 14px; }
+.fn .fn-receipt button[aria-pressed=true] { color: #275c49; justify-self: start; }
 .fn .fn-argument { text-align: left; display: grid; gap: 6px; padding: 0 0 14px; border-bottom: 1px dashed #ac9a8d; font-weight: 630; }
 .fn .fn-argument:hover { color: #a53e21; }
 .fn-meta { font: 12px/1.6 var(--fn-mono); overflow-wrap: anywhere; }
