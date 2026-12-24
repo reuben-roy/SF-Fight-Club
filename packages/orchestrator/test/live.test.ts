@@ -205,7 +205,7 @@ function createTapeMockFetch(tape: FixtureTape): {
 }
 
 describe("live OpenCode Go structured-output match runner", () => {
-  it.each(["", "   ", "placeholder", "unused"])("retries a hollow fighter claim (%j) before judging it", async (claim) => {
+  it.each(["", "   ", "placeholder", "unused", "placeholder — replaced below", "placeholder (will be replaced below)"])("retries a hollow fighter claim (%j) before judging it", async (claim) => {
     const { transport } = createTapeMockFetch(permitVsFogcastTape());
     const input = matchInput({ build: PINNED_BUILD });
     const key = stepKey.volley(1, 1, "A");
@@ -223,6 +223,27 @@ describe("live OpenCode Go structured-output match runner", () => {
     });
     expect(run.calls.filter((call) => call.stepKey === key).map((call) => call.ok)).toEqual([false, true]);
     expect(JSON.stringify(run.events)).not.toContain("An impressive slogan");
+  });
+
+  it("translates the flat wire format into typed shots and keeps only defense targets", async () => {
+    const { transport } = createTapeMockFetch(permitVsFogcastTape());
+    const input = matchInput({ build: PINNED_BUILD });
+    const run = await runLiveMatch({
+      matchId: input.matchId, matchSeed: input.matchSeed, status: "locked", at: AT,
+      build: PINNED_BUILD, rubric: rubric(), fighters: input.fighters, dossierEvidence: dossierEvidence(),
+      sleep: NOOP_SLEEP, transport: { call: async (request) => {
+        const reply = await transport.call(request);
+        if (request.schemaName !== "Volley" || reply.kind !== "output") return reply;
+        const shots = (reply.output as { shots: { claim: string; respondsTo?: string }[] }).shots;
+        return { ...reply, output: { shots: shots.map(({ claim, ...shot }) => ({
+          ...shot, argument: claim + " That affects the buyer.", respondsTo: shot.respondsTo ?? "spurious",
+        })) } };
+      } },
+    });
+    const shots = run.events.flatMap((e) => e.type === "volley.submitted" ? e.volley.shots : []);
+    expect(shots.some((s) => s.claim.includes("affects the buyer"))).toBe(true);
+    expect(shots.some((s) => s.type === "defense" && s.respondsTo)).toBe(true);
+    expect(shots.every((s) => s.respondsTo !== "spurious")).toBe(true);
   });
 
   it("runs a full end-to-end sealed match over mocked OpenCode Go HTTP, enforces blind judges, and feeds buildShowCut", async () => {

@@ -14,6 +14,7 @@ import {
   type TiebreakInput,
 } from "@sf-fight-club/engine";
 import {
+  criterionIdSchema,
   evidenceItemSchema,
   factCheckResultSchema,
   fightReportSchema,
@@ -186,7 +187,7 @@ interface LiveCtx {
 }
 
 export function liveBuildHash(build: FighterBuild, tools: boolean) {
-  return buildHash({ ...build, engineVersion: build.engineVersion + (tools ? "/receipts-2" : "/dossier-2") });
+  return buildHash({ ...build, engineVersion: build.engineVersion + (tools ? "/receipts-3" : "/dossier-3") });
 }
 
 const defaultSleep: SleepFn = (ms) =>
@@ -846,7 +847,8 @@ const substantiveVolley = volleyModelOutputSchema.superRefine(({ shots }, contex
   for (const [index, shot] of shots.entries()) {
     for (const field of ["claim", "headline"] as const) {
       const content = shot[field].trim();
-      if (!content || /^(?:placeholder|unused|none|null|tbd|n\/?a|[.·…-]+)[.!]?$/i.test(content)) {
+      if (!content || /^(?:(?:placeholder|unused|tbd)\b|(?:none|null|n\/?a|[.·…-]+)[.!]?$)/i.test(content) ||
+          /\b(?:to be (?:filled|replaced|added)|(?:replaced|provided) (?:below|later))\b/i.test(content)) {
         context.addIssue({ code: "custom", path: ["shots", index, field], message:
           "Write a real headline and a complete argument for every shot. Include the evidence and its limits in the claim." });
       }
@@ -854,12 +856,28 @@ const substantiveVolley = volleyModelOutputSchema.superRefine(({ shots }, contex
   }
 });
 
-function argumentSchema(schema: JsonSchema): JsonSchema {
-  return JSON.parse(JSON.stringify(schema, (key, value) => {
-    if (key === "claim") return { ...value, minLength: 12, description: "The actual argument in 1 or 2 complete sentences. Aim for 25 to 35 words." };
-    if (key === "headline") return { ...value, minLength: 1 };
-    return value;
-  }));
+// A single wire shape keeps a constrained decoder from filling unrelated union
+// branches with dummy text. The ledger still uses the canonical Shot contract.
+const argument = z.strictObject({
+  criterion: criterionIdSchema,
+  type: z.enum(["pitch", "attack", "defense"]),
+  argument: z.string().min(12).describe("One or two sentences of specific reasoning. State the evidence and its limits."),
+  headline: z.string().min(1).describe("A short caption summarizing your argument."),
+  evidence: z.array(z.string().min(1)),
+  estimate: z.boolean(),
+  respondsTo: z.string().min(1).optional().describe("The opposing shot ID for a defense, null otherwise."),
+});
+const wireVolley = z.strictObject({ shots: z.array(argument) });
+const liveVolley = z.union([
+  wireVolley.transform(({ shots }) => ({ shots: shots.map(({ argument, respondsTo, ...shot }) => ({
+    ...shot, claim: argument, ...(shot.type === "defense" ? { respondsTo } : {}),
+  })) })),
+  volleyModelOutputSchema,
+]).pipe(substantiveVolley);
+
+function argumentSchema(kind: VolleyKind, budgets: FighterBuild["budgets"]): JsonSchema {
+  const [min, max] = kind === "closing" ? [1, 1] : budgets.shotsPerVolley;
+  return toMistralJsonSchema(z.strictObject({ shots: z.array(argument).min(min!).max(max!) }));
 }
 
 async function createVolley(
@@ -899,8 +917,8 @@ async function createVolley(
     role: "fighter",
     temperature: ctx.input.build.params.fighterTemperature,
     schemaName: "Volley",
-    jsonSchema: argumentSchema(ctx.schemas["volley.json"]),
-    schema: substantiveVolley,
+    jsonSchema: argumentSchema(spec.kind, ctx.input.build.budgets),
+    schema: liveVolley,
     volley: true,
     build: (attempt) => {
       const packet = volleyRequest(ctx, spec, attempt);

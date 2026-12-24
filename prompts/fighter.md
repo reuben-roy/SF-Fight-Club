@@ -25,7 +25,7 @@ Shots:
 - `pitch`: a claim for your own idea on one criterion.
 - `attack`: a claim against the opponent idea on one criterion.
 - `defense`: a direct response to one opponent shot. Set `respondsTo` to that shot's ID.
-- Each shot has a `headline` of at most {{headlineMaxWords}} words (it's read aloud and shown as a caption, so make it land) and a `claim` of at most {{shotMaxWords}} words with the full argument.
+- Each shot has a `headline` of at most {{headlineMaxWords}} words (it's read aloud and shown as a caption, so make it land) and an `argument` of at most {{shotMaxWords}} words with the full argument.
 - {{shotsMin}} to {{shotsMax}} shots per volley, {{volleyMaxWords}} words total including headlines. Aim for three shots of 25–35 words each. Every claim must explain a mechanism and why it matters. State the limit of the evidence.
 
 Your idea:
@@ -74,7 +74,7 @@ Earlier rounds, for context:
 {{priorRoundsTranscript}}
 </volley>
 
-Write volley 1. You haven't seen the opponent's volley for this round. Use `pitch` and `attack` shots only. Lead with your strongest point on the criterion that matters most for this matchup. Return the shots now. Each must include a short headline and a full argument in the claim field. Write one or two complete sentences per claim.
+Write volley 1. You haven't seen the opponent's volley for this round. Use `pitch` and `attack` shots only. Lead with your strongest point on the criterion that matters most for this matchup. Return the shots now. Each must include a short headline and a substantive explanation in the argument field. Write one or two complete sentences per claim.
 
 ## user: volley 2 (counter)
 
@@ -94,7 +94,7 @@ Your volley 1 this round:
 {{ownVolley1Json}}
 </volley>
 
-Write volley 2. Defend against the opponent shots that hurt your idea most (`defense` with `respondsTo`), and press where the opponent is weakest. If an opponent shot is correct, don't deny it. Contest its importance or move to stronger ground. Return a full argument in every claim field, with one or two complete sentences per claim.
+Write volley 2. Defend against the opponent shots that hurt your idea most (`defense` with `respondsTo`), and press where the opponent is weakest. If an opponent shot is correct, don't deny it. Contest its importance or move to stronger ground. Return a full argument in every argument field, with one or two complete sentences per claim.
 
 ## user: closing (sudden death)
 
