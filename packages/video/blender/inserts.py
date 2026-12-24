@@ -1,4 +1,4 @@
-"""Four insert shots on the rooftop set. Each take lasts 96 frames at 24 fps."""
+"""Rooftop inserts. Each take lasts 96 frames at 24 fps."""
 from math import cos, sin, pi
 
 
@@ -131,6 +131,9 @@ def shoot(s, take):
         tile(-1.64)
         mixer(1.64)
     if take == "dollar": coin()
+    if take in ("archlang","pryzmera","draftmux","gomodel"):
+        from props import build
+        build(s,take,mount,attach,lacquer,porcelain,chrome,amber,enamel,wood,neon)
     s.light("Soft reflection",(-2,-3,5.3),(0,0,2.5),"ffe2bc",145,2.2)
     for f in range(1,97):
         t = (f-1)/95
@@ -142,8 +145,12 @@ def shoot(s, take):
             pos=(-.12+.34*t,-3.51+.45*t,2.36+.33*t)
             target=(0,0,2.69)
             lens=24
+        elif take == "archlang":
+            pos=(-1.7+2.85*t,-3.22+.55*t,4.17+1.05*t)
+            target=(0,-.06,2.39)
+            lens=30
         else:
-            sign=1 if take=="kanly" else -1
+            sign=1 if take in ("kanly","draftmux") else -1
             pos=(sign*(-1.53+2.13*t),-3.02-.44*t,4.05-.85*t)
             target=(0,0,3.01 if take=="kanly" else 2.965)
             lens=25 if take=="kanly" else 28
