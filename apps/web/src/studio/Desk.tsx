@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { castOf } from "../data/hn-tournament.js";
-import { type Member, type HostView, type Ballot, type Phase, type FloorQuestion, callName, points, signed } from "./ballots.js";
+import { type Member, type HostView, type Ballot, type Phase, type FloorQuestion, callName, gradeName, points, signed } from "./ballots.js";
+import { CRITERION_IDS } from "@sf-fight-club/schemas/common";
 import { CallForm } from "./CallForm.js";
 import { type Review, type Opinion } from "./ballots.js";
 import { Question, Rating, Comparison } from "./EvidenceVote.js";
-import { beatOf, corner, opposite, stepOf, type Episode } from "./format.js";
+import { beatOf, corner, criteria, opposite, stepOf, type Episode } from "./format.js";
 import { type Take, recap } from "./session.js";
 
 export function Booth({ take, view, phase, cast, busy }: {
@@ -120,6 +121,12 @@ export function HumanCalls({ people, episode, reveal, spotlight, giveFloor }: {
         <small>{p.opening && callName(p.opening.pick,episode.names)} → {p.final && callName(p.final.pick,episode.names)}</small>
         {p.opening?.reason && <p>First　{p.opening.reason}</p>}
         {p.final?.reason && <p>Final　{p.final.reason}</p>}
+        {p.final?.card && <details><summary>Round marks</summary>
+          {CRITERION_IDS.map((id) => {
+            const grade = p.final?.card?.[id];
+            return grade && <small key={id}>{criteria[id]} · {gradeName(grade,episode.names)}</small>;
+          })}
+        </details>}
         {giveFloor && <button className="fn-text" aria-pressed={p.name === spotlight}
           onClick={() => giveFloor(p.name === spotlight ? undefined : p.name)}>
           {p.name === spotlight ? "Back to panel" : "Give " + p.name + " the floor"}
@@ -136,9 +143,10 @@ function download(episode: Episode, take: Take) {
   link.href = url; link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export function After({ episode, take, running, seconds, toggle, reset, pivot, scores, history, test, spotlight, giveFloor }: {
+export function After({ episode, take, running, seconds, toggle, reset, pivot, scores, history, test, spotlight, giveFloor, compare }: {
   episode: Episode; take: Take; running: boolean; seconds: number; toggle: () => void; reset: () => void;
   spotlight?: string; giveFloor: (name?: string) => void;
+  compare?: () => void;
   pivot: (text: string) => void; scores: () => void; history: () => void; test: () => void;
 }) {
   const { scene, people } = take;
@@ -150,6 +158,7 @@ export function After({ episode, take, running, seconds, toggle, reset, pivot, s
       giveFloor={take.info.guests.length ? giveFloor : undefined}/></>;
   if (scene === "verdict") return <><h3>Why this decision?</h3><p>{episode.takeaway}</p>
     <button className="fn-dark" onClick={scores}>Open scorecards</button>
+    {compare && <button className="fn-dark" onClick={compare}>Compare panel and AI</button>}
     {episode.record.thresholds && <button className="fn-text" onClick={test}>Challenge the verdict</button>}
     <small>The same model scored both orders. Stability describes which side led. The exact gap can vary on a repeat. A win measures the case presented here.</small>
     <HumanCalls people={people} episode={episode} reveal/></>;
@@ -165,7 +174,7 @@ export function After({ episode, take, running, seconds, toggle, reset, pivot, s
     <p>Changed picks　{summary.changedPanelCalls}<br/>Arguments inspected　{take.receipts.length}<br/>Live replies　{take.interviews}</p>
     {summary.audience.joined > 0 && <p>{summary.audience.votedTwice} of {summary.audience.joined} audience seats voted twice. {summary.audience.beatHost} beat the host.</p>}
     <button className="fn-dark" onClick={() => download(episode,take)}>Download show notes ↓</button>
-    <small>Includes named panel votes, approved question text and aggregate audience counts. Keep it private.</small>
+    <small>Includes named panel votes, scorecards, approved question text and aggregate audience counts. Keep it private.</small>
     <button className="fn-text" onClick={scores}>See all {episode.record.film.shots.length} arguments</button>
     <button className="fn-text" onClick={history}>Season record</button>
     {stepOf(take.furthest) >= stepOf("wrap") && <small>Only the first verdict per match counts on this browser.</small>}</>;

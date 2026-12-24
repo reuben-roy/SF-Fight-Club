@@ -22,3 +22,5 @@ button:disabled { opacity: .55; cursor: auto; }
 article { margin-block: 18px; padding: 18px; background: #ffffff10; border-radius: 9px; }
 article button { justify-self: start; color: #fff0da; background: #ffffff19; }
 footer { padding: 26px 0; color: #c4bbc6; }
+.marks { margin-top: 23px; }
+.marks article { padding: 13px 0 0; border-top: 1px dashed #30283c6e; }

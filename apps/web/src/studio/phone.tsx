@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { callName, points, questionForCall, signed, type PhoneView } from "./ballots.js";
+import { CRITERION_IDS } from "@sf-fight-club/schemas/common";
+import { callName, focusAreas, focusOf, gradeName, points, questionForCall, rubricQuestions, signed, type PhoneView } from "./ballots.js";
 import { Comparison, Question, Rating } from "./EvidenceVote.js";
 import { CallForm } from "./CallForm.js";
 import "./phone.css";
@@ -111,7 +112,10 @@ function Phone() {
               <p>Read locked. Wait for the comparison.</p> :
               <Rating busy={busy || offline} rate={(choice) => void act({ type: "rate", choice })}/>}
           </section>}
-          {view.stage === "waiting" && <p>Watch <b>{view.prompt.title}</b> on the big screen. Your ballot opens after the introductions.</p>}
+          {view.stage === "waiting" && <>
+            <p>Watch <b>{view.prompt.title}</b> on the big screen. Your ballot opens after the introductions.</p>
+            {view.me.role === "guest" && <p>Your guest round　<b>{focusAreas[focusOf(view.prompt,view.me.name)]}</b>. At the final call you can judge this round or any other.</p>}
+          </>}
           {phase && (vote ? (
             <section className="paper">
               <div className="mono">Locked · {phase}</div><h2>{callName(vote.pick, view.prompt.fighters)}</h2>
@@ -131,6 +135,18 @@ function Phone() {
               <p>You {signed(myPoints)} pts　 /　 {view.prompt.host} {signed(hostPoints)} pts</p>
               <b>{myPoints > hostPoints ? "You beat the host!" : myPoints === hostPoints ? "A dead heat." : "The host takes this one."}</b>
             </> : <p>You sat out the final call.</p>}
+            {view.grades && <div className="marks">
+              <h2>Your scorecard</h2>
+              {CRITERION_IDS.map((id) => {
+                const yours = view.me.final?.card?.[id];
+                const ai = view.grades?.[id];
+                if (!yours || !ai) return null;
+                return <article key={id}>
+                  <b>{rubricQuestions[id]}</b>
+                  <p>You · {gradeName(yours,view.prompt.fighters)}　/　AI · {gradeName(ai,view.prompt.fighters)}</p>
+                </article>;
+              })}
+            </div>}
           </section>}
           {(view.stage === "floor" || rescue) && <section>
             <form onSubmit={(e) => { e.preventDefault(); void act({ type: "ask", text: draft }); }}>

@@ -14,5 +14,11 @@
 .sfc-call button:hover:not(:disabled) { border-color: #251c1a; }
 .sfc-call input { font-weight: 450; font-size: 16px; width: 100%; margin-top: 7px; padding-inline: 12px; }
 .sfc-call .call-lock { background: #fc5931; border: 0; color: #1a1211; min-height: 48px; font-weight: 800; }
+.sfc-call .call-card { border-block: 1px dashed #28212550; }
+.sfc-call .call-card summary { padding: 12px 0; cursor: pointer; font-weight: 750; }
+.sfc-call .call-card p { margin-bottom: 12px; }
+.sfc-call .call-card button { font-size: 13px; }
+.sfc-call .call-card fieldset { margin-block: 17px; font-size: 14px; }
+.sfc-call .call-card > .call-options button { min-height: 38px; padding: 5px; }
 .sfc-call button:disabled { cursor: default; opacity: .58; }
 .sfc-call button:focus-visible, .sfc-call input:focus-visible { outline: 3px solid #058b85; outline-offset: 2px; }

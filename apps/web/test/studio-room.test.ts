@@ -68,6 +68,36 @@ describe("Ringside ballots", () => {
     floor.advance("wrap");
     expect(() => floor.join(floor.audience,"Late")).toThrow();
   });
+  it("keeps individual judging cards private and only offers the AI comparison at the verdict", () => {
+    const floor = new Floor(info);
+    const seat = floor.seats[0]!;
+    const crowd = floor.join(floor.audience, "Ash");
+    const card = { problem:"B", gtm:"tie" } as const;
+    const vote = { type:"vote",stage:"final", vote:{ ...b,card } };
+    expect(() => floor.advance("opening","B",card)).toThrow();
+    floor.advance("opening");
+    expect(() => floor.phone(seat,{ ...vote,stage:"opening" })).toThrow();
+    expect(() => floor.cast("Jo","opening",{ ...a,card })).toThrow();
+    for (const name of ["Jo","Kim","Maya"]) floor.cast(name,"opening",a);
+    floor.advance("floor");
+    floor.advance("final");
+    expect(() => floor.phone(crowd,vote)).toThrow();
+    expect(() => floor.phone(seat,{ ...vote,vote:{ ...a,card:{ popularity:"A" } } })).toThrow();
+    floor.phone(seat,vote);
+    floor.cast("Jo","final",{ ...a,card:{ feasibility:"tie" } });
+    floor.cast("Maya","final",pass);
+    expect(JSON.stringify(floor.read())).not.toContain("problem");
+    floor.advance("panel");
+    expect(floor.read().members[1]?.final?.card).toEqual(card);
+    expect(floor.phone(seat,read).grades).toBeUndefined();
+    expect(JSON.stringify(floor.phone(crowd,read))).not.toContain("problem");
+    floor.advance("verdict","A",{ problem:"A",gtm:"A" });
+    expect(floor.phone(seat,read).grades).toEqual({problem:"A",gtm:"A"});
+    expect(floor.phone(seat,read).hostCall?.card).toBeUndefined();
+    expect(floor.phone(crowd,read).grades).toBeUndefined();
+    expect(floor.phone(crowd,read).hostCall?.card).toBeUndefined();
+  });
+
   it("requires moderation before distribution and caps submissions and upvotes", () => {
     const { floor, seat, viewer } = recording();
     const ask = { type: "ask", text: "Could a school pay?" };

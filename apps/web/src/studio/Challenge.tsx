@@ -1,7 +1,46 @@
 import { signedGap } from "@sf-fight-club/engine";
 import type { CriterionId } from "@sf-fight-club/schemas";
-import { testVerdict } from "./audit.js";
+import { testVerdict, type CallComparison } from "./audit.js";
+import { gradeName, rubricQuestions } from "./ballots.js";
 import { corner, criteria, outcomeText, type Episode } from "./format.js";
+
+export function Discussion({ episode, row }: { episode: Episode; row: CallComparison }) {
+  const { names } = episode;
+  const { votes, official, AB, BA, criterion, matched, total } = row;
+  return <div className="fn-verdict fn-example">
+    <p className="fn-over">Guest scorecards　/　{criteria[criterion]}　/　{row.weight}% weight</p>
+    <h2>{matched === total ? "In agreement" : "Make the case"}</h2>
+    <p className="fn-logline">{rubricQuestions[criterion]}</p>
+    <div className="fn-order">
+      <div><small>Panel · {total} {total === 1 ? "vote" : "votes"}</small>
+        <b>{names[0]} {votes.A}　{names[1]} {votes.B}　Even {votes.tie}</b></div>
+      <div><small>Blind judge</small><b>{gradeName(official,names)}</b></div>
+    </div>
+    <div className="fn-crowd">{names[0]} first · {gradeName(AB,names)}　/　{names[1]} first · {gradeName(BA,names)}</div>
+  </div>;
+}
+
+export function DiscussionDesk({ episode, rows, selected, select, test }: {
+  episode: Episode; rows: CallComparison[]; selected: CallComparison;
+  select: (row?: CallComparison) => void; test: (id: CriterionId) => void;
+}) {
+  const passed = rows.reduce((sum,row) => sum + row.matched,0);
+  const total = rows.reduce((sum,row) => sum + row.total,0);
+  return <>
+    <h3>Compare the calls</h3>
+    <p>{passed} of {total} panel marks matched the blind judge. An even call is a vote. Blank answers are skipped.</p>
+    <div className="fn-ballots">{rows.map((row) => (
+      <button key={row.criterion} aria-pressed={row.criterion === selected.criterion} onClick={() => select(row)}>
+        <b>{criteria[row.criterion]}</b><small>{row.different ? row.different + " differ" : "All agree"}</small>
+      </button>
+    ))}</div>
+    <p>{selected.AB !== selected.BA ? "The judge’s two passes differ. " : ""}What evidence would settle this?</p>
+    {episode.record.thresholds && <button className="fn-dark" onClick={() => test(selected.criterion)}>
+      Call {criteria[selected.criterion].toLowerCase()} even
+    </button>}
+    <button className="fn-text" onClick={() => select()}>Return to verdict</button>
+  </>;
+}
 
 export function Experiment({ episode, even }: { episode: Episode; even: CriterionId[] }) {
   const result = testVerdict(episode.record,even);

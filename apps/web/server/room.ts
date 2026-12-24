@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { z } from "zod";
 import {
-  assessment, ballot, exhibit, opinion, panel, prompt, seatName, side, stage,
+  assessment, ballot, exhibit, opinion, panel, prompt, scorecard, seatName, side, stage, type Scorecard,
   type Assessment, type Exhibit, type Opinion, type Review,
   type Ballot, type FloorQuestion, type HostView, type Member, type Phase, type PhoneView, type Prompt, type Room, type Stage,
 } from "../src/studio/ballots.js";
@@ -22,7 +22,7 @@ const phoneAction = z.discriminatedUnion("type", [
 const control = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("create"), prompt, address: z.string() }),
   z.strictObject({ type: z.literal("read"), key: z.string() }),
-  z.strictObject({ type: z.literal("advance"), key: z.string(), stage, winner: side.optional() }),
+  z.strictObject({ type: z.literal("advance"), key: z.string(), stage, winner: side.optional(), grades: scorecard.optional() }),
   z.strictObject({ type: z.literal("cast"), key: z.string(), name: seatName, stage: voteStage, vote: ballot }),
   z.strictObject({ type: z.literal("exhibit"), key: z.string(), item: exhibit }),
   z.strictObject({ type: z.literal("rate"), key: z.string(), name: seatName, choice: opinion }),
@@ -41,6 +41,7 @@ export class Floor {
   private submissions = new Map<string, number>();
   private stage: Stage = "waiting";
   private winner?: "A" | "B";
+  private grades?: Scorecard;
   private readonly host = token();
   private exhibit?: Exhibit;
   private model?: Assessment;
@@ -65,6 +66,7 @@ export class Floor {
   cast(name: string, phase: Phase, vote: Ballot) {
     const person = [...this.members.values()].find((p) => p.role !== "audience" && p.name === name);
     if (!person || this.stage !== phase || person[phase]) throw new Error("This vote is closed or already locked.");
+    if (phase !== "final" && vote.card) throw new Error("Only final ballots accept scorecards.");
     person[phase] = ballot.parse(vote);
   }
   present(item: Exhibit) {
@@ -95,9 +97,10 @@ export class Floor {
       },
     };
   }
-  advance(next: Stage, winner?: "A" | "B") {
+  advance(next: Stage, winner?: "A" | "B", grades?: Scorecard) {
     const order: readonly Stage[] = stage.options;
     const change = order.indexOf(next) - order.indexOf(this.stage);
+    if (next !== "verdict" && (winner || grades)) throw new Error("Keep the verdict sealed until its cue.");
     if (change === 0) return;
     if (change !== 1) throw new Error("Wrong phase.");
     if (next === "final" && this.exhibit && !this.model) throw new Error("Finish the source check first.");
@@ -108,6 +111,7 @@ export class Floor {
     }
     if (next === "verdict") {
       if (!winner) throw new Error("Missing verdict.");
+      this.grades = grades && scorecard.parse(grades);
       this.winner = winner;
     }
     this.stage = next;
@@ -143,6 +147,8 @@ export class Floor {
     this.connected.add(id);
     if (action.type === "vote") {
       if (this.stage !== action.stage || me[action.stage]) throw new Error("Voting is closed or your call is already locked.");
+      if (action.vote.card && (me.role === "audience" || action.stage !== "final"))
+        throw new Error("Only final panel ballots accept scorecards.");
       me[action.stage] = action.vote;
     } else if (action.type === "rate") {
       this.rate(me.name, action.choice, true);
@@ -165,7 +171,9 @@ export class Floor {
     return {
       check: this.stage === "floor" && this.exhibit
         ? { item: this.exhibit, mine: this.opinions.get(me.name), result: this.review()?.result } : undefined,
-      prompt: this.info, stage: this.stage, me: { ...me }, winner: this.winner, hostCall: hostCall && { ...hostCall, reason: "" },
+      prompt: this.info, stage: this.stage, me: { ...me }, winner: this.winner,
+      grades: this.winner && me.final?.card ? this.grades : undefined,
+      hostCall: hostCall && { pick: hostCall.pick, confidence: hostCall.confidence, reason: "" },
       questions: this.visibleQuestions().flatMap((q) => {
         const entry = this.questions.get(q.id)!;
         const mine = entry.owner === id;
@@ -255,7 +263,7 @@ export function rooms(body: ReadBody, send: Send) {
       if (cmd.type === "create") return create(cmd.prompt, cmd.address);
       const room = sessions.get(cmd.key);
       if (!room) throw new Error("Room expired. Continue on this screen.");
-      if (cmd.type === "advance") room.floor.advance(cmd.stage,cmd.winner);
+      if (cmd.type === "advance") room.floor.advance(cmd.stage,cmd.winner,cmd.grades);
       if (cmd.type === "cast") room.floor.cast(cmd.name,cmd.stage,cmd.vote);
       if (cmd.type === "exhibit") room.floor.present(cmd.item);
       if (cmd.type === "rate") room.floor.rate(cmd.name,cmd.choice);

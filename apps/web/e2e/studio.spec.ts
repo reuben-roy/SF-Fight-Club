@@ -199,6 +199,13 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await expect(board(screen)).toContainText(question);
   await next(page).click();
   await button(page,/Rae.*Vote here/).click();
+  await nora.getByText(/Judge a round/).click();
+  await button(nora,/Whose customers.*Device/).click();
+  await button(nora,/larger market.*Device/).click();
+  await button(nora,/buyers will pay.*Even/).click();
+  await button(nora,/buyers will pay.*Even/).click();
+  await expect(nora.getByText(/Judge a round/)).toContainText("2 marked");
+  await expect(viewer.getByText(/Judge a round/)).toHaveCount(0);
   await Promise.all([vote(page,"Device","Rae stands",2),vote(nora,"Kanly","Nora stands",3),
     vote(eli,"Kanly","Eli flips"),vote(viewer,"Kanly","Viewer secret",3)]);
   await expect(board(page)).toContainText("3 / 3");
@@ -210,6 +217,8 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await next(page).click();
   await expect(board(screen)).toContainText("Nora");
   await expect(board(screen)).not.toContainText("Nora stands");
+  await expect(board(screen)).not.toContainText("Whose customers");
+  await expect(nora.getByText("Your scorecard")).toHaveCount(0);
   await expect(host(page)).toContainText("Nora stands");
   await expect(board(page)).toContainText("Kanly");
   await expect(board(page)).toContainText("S$60k");
@@ -232,6 +241,16 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   await expect(viewer.getByText("You beat the host!")).toBeVisible();
   await expect(board(page)).toContainText("5.95");
   await expect(board(page)).toContainText("2 guests and 1 viewer");
+  await expect(nora.getByText("Your scorecard")).toBeVisible();
+  await expect(nora.getByText(/You · Device.*AI · Kanly/)).toBeVisible();
+  await expect(viewer.getByText("Your scorecard")).toHaveCount(0);
+  await button(page,"Compare panel and AI").click();
+  await expect(host(page)).toContainText("1 of 2 panel marks matched");
+  await expect(board(screen)).toContainText("Whose customers need a fix sooner?");
+  await expect(board(screen)).not.toContainText("Nora");
+  await button(page,"Call urgency even").click();
+  await expect(board(screen)).toContainText("Kanly +2.95");
+  await button(page,"Return to verdict").click();
   await button(page,"Challenge the verdict").click();
   await button(page,/Urgency.*Kanly/).click();
   await expect(board(screen)).toContainText("Kanly +2.95");
@@ -254,6 +273,7 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   expect(text).not.toContain("Finn");
   expect(JSON.parse(text).sourceReview).toMatchObject({ evidenceId: "E_kanly_2", model: {verdict:"unsupported"} });
   expect(JSON.parse(text).sourceReview.audience).toContainEqual({entry:"supported",count:1});
+  expect(JSON.parse(text).criterionComparisons).toMatchObject([{criterion:"problem",different:1},{criterion:"market",matched:1}]);
   expect(JSON.parse(text)).toMatchObject({ panelVote:"A", crowdVote:"A", audience:{votedTwice:1,beatHost:1}, changedPanelCalls:1 });
   await next(page).click();
   await expect(viewer.getByRole("alert")).toContainText("Lost contact");

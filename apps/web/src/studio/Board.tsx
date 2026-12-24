@@ -5,7 +5,8 @@ import { type Episode, type Scene, beatOf, corner, criteria, leadingCriterion, o
 import { Product } from "./Product.js";
 import type { Review } from "./ballots.js";
 import { Question, Comparison } from "./EvidenceVote.js";
-import { Experiment } from "./Challenge.js";
+import { Discussion, Experiment } from "./Challenge.js";
+import type { CallComparison } from "./audit.js";
 import type { CriterionId } from "@sf-fight-club/schemas";
 import type { Take } from "./session.js";
 
@@ -30,10 +31,12 @@ export interface Picture {
   reduced: boolean;
   check?: Pick<Review,"item" | "result">;
   even?: CriterionId[];
+  discussion?: CallComparison;
   evidence?: { id: string; title: string; excerpt: string; check: string };
   answer?: { who: string; question: string; line: string; status: string };
 }
 export function pictureOf(episode: Episode, take: Take, extra: Pick<Picture, "seconds" | "locked" | "reduced" | "currentGuest">): Picture {
+  const pickOnly = (vote?: Ballot) => vote && ({ pick: vote.pick, confidence: vote.confidence, reason: "" });
   const afterPanel = stepOf(take.scene) >= stepOf("panel");
   const afterVerdict = stepOf(take.scene) >= stepOf("verdict");
   const crowd = take.people.filter((p) => p.role === "audience");
@@ -43,7 +46,7 @@ export function pictureOf(episode: Episode, take: Take, extra: Pick<Picture, "se
   return {
     id: episode.id, scene: take.scene, host: take.info.host, ...extra,
     panel: afterPanel ? take.people.filter((p) => p.role !== "audience").map((p) => ({
-      name: p.name, role: p.role, opening: p.opening && { ...p.opening, reason: "" }, final: p.final && { ...p.final, reason: "" },
+      name: p.name, role: p.role, opening: pickOnly(p.opening), final: pickOnly(p.final),
     })) : [],
     audience: afterPanel ? tally(crowd,"final") : undefined,
     beatHost: afterVerdict ? crowd.filter((m) => m.final && points(m.final,result) > points(hostCall,result)).length : undefined,
@@ -189,7 +192,8 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
         <p className="fn-logline" data-long={topic.length > 115}>{topic}</p>
       </div>}
       {scene === "panel" && <Wall episode={episode} picture={picture}/>}
-      {scene === "verdict" && (picture.even ? <Experiment episode={episode} even={picture.even}/> : <Decision episode={episode} picture={picture}/>)}
+      {scene === "verdict" && (picture.even ? <Experiment episode={episode} even={picture.even}/> :
+        picture.discussion ? <Discussion episode={episode} row={picture.discussion}/> : <Decision episode={episode} picture={picture}/>)}
     </div>
     {qr && !picture.check && <div className="fn-audience-code"><QRCodeSVG value={qr} size={120} marginSize={3}/><span>Join the crowd</span></div>}
     {picture.check && <div className="fn-loupe fn-source-poll">

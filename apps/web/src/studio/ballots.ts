@@ -1,11 +1,28 @@
 import { z } from "zod";
+import { criterionIdSchema, type CriterionId } from "@sf-fight-club/schemas/common";
 
 export const seatName = z.string().trim().min(1).max(26);
 export const side = z.enum(["A", "B"]);
+export const judgment = z.enum(["A","B","tie"]);
+export const scorecard = z.partialRecord(criterionIdSchema, judgment);
+export type Scorecard = z.infer<typeof scorecard>;
+export const focusAreas = ["Market","Moat","Execution"] as const;
+export const rubricQuestions: Record<CriterionId,string> = {
+  problem:"Whose customers need a fix sooner?",
+  market:"Who can reach a larger market in five years?",
+  wtp:"Who has a stronger case that buyers will pay?",
+  differentiation:"Who improves most on what people do today?",
+  moat:"Whose advantage is harder to copy?",
+  timing:"Who has a stronger reason to launch now?",
+  gtm:"Who can reach the first 10 buyers, then 1,000?",
+  feasibility:"Who can ship a useful product in six months?",
+  scale:"Who has a stronger path to a billion-dollar business?",
+};
 export const ballot = z.strictObject({
   pick: z.enum(["A", "B", "pass"]),
   confidence: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   reason: z.string().trim().max(160),
+  card: scorecard.optional(),
 });
 export const stage = z.enum(["waiting", "opening", "floor", "final", "panel", "verdict", "rescue", "wrap"]);
 export const prompt = z.strictObject({
@@ -70,9 +87,17 @@ export interface PhoneView {
   stage: Stage;
   me: Member;
   winner?: Side;
+  grades?: Scorecard;
   hostCall?: Ballot;
   check?: { item: Exhibit; mine?: Opinion; result?: Review["result"] };
   questions: (FloorQuestion & { mine: boolean; liked: boolean })[];
+}
+
+export function focusOf(info: Prompt, name: string) {
+  return [...info.guests,info.host].indexOf(name) % 3;
+}
+export function gradeName(grade: "A" | "B" | "tie", fighters: readonly [string,string]) {
+  return grade === "tie" ? "Even" : callName(grade,fighters);
 }
 
 export const sizes = ["S$10k", "S$25k", "S$50k"] as const;

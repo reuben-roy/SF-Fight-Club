@@ -1,7 +1,7 @@
 import { statSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { CRITERION_IDS } from "@sf-fight-club/schemas";
-import { coverage, testVerdict } from "../src/studio/audit.js";
+import { compareCards, coverage, recordedCard, testVerdict } from "../src/studio/audit.js";
 import { features, replays } from "../src/studio/episodes.js";
 import { assessment, exhibit, questionForCall, type Prompt, type Room } from "../src/studio/ballots.js";
 import { checkFor, beatOf, scenes } from "../src/studio/format.js";
@@ -140,6 +140,21 @@ describe("Fight Night recordings", () => {
       questions:[{ name:"New",text:"Can you prove this?",approved:true,id:"q",votes:1,rescue:false }] }, "B");
     expect(stats).toEqual({opening:3, returned:2, switched:1, final:3, panelSwitches:0, panelCalls:2,
       questions:1, inspections:2, sourceVotes:0, sourceMatches:0, panelVerdict:"opposed"});
+  });
+
+  it("counts even calls, excludes abstentions and crowd ballots and keeps cards out of the picture", () => {
+    const people = take.people.map((p) => ({ ...p,final:{ ...call,card:p.role === "guest" ?
+      { problem:"tie" as const, market:"B" as const } : { problem:"A" as const } } }));
+    const grades = recordedCard(feature.record);
+    expect(Object.keys(grades)).toHaveLength(9);
+    expect(grades).toMatchObject({problem:"A",market:"B"});
+    const comparison = compareCards(feature.record,people);
+    expect(comparison).toHaveLength(2);
+    expect(comparison[0]).toMatchObject({criterion:"problem", total:2, matched:1, different:1, votes:{ A:1,B:0,tie:1 }});
+    expect(comparison[1]).toMatchObject({criterion:"market", total:1, matched:1, different:0});
+    const output = pictureOf(feature,{...take,people,scene:"verdict",furthest:"verdict"},
+      {seconds:30,locked:0,reduced:false,currentGuest:"Kai"});
+    expect(JSON.stringify(output)).not.toMatch(/"card"|Private reasoning/);
   });
 
   it("counts only the first reveal and never credits an audience seat", () => {

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { opinion, review, pollStats } from "./ballots.js";
+import { compareCards } from "./audit.js";
 import { type Episode, type Scene, scenes, stageOf, stepOf } from "./format.js";
 import { type Member, type Phase, type Ballot, type HostView, type Prompt, type Room, panel, member, points, prompt, room, tally, majority, side, floorQuestion } from "./ballots.js";
 
@@ -172,6 +173,7 @@ export function recap(episode: Episode, data: Take) {
     audience: { joined: audience.length, first: tally(audience, "opening"), final: crowd,
       votedTwice: both.length, beatHost: audience.filter((p) => p.final && points(p.final, result.winner) > hostScore).length },
     changedPanelCalls: total.switched, pivot: data.pivot,
+    criterionComparisons: compareCards(episode.record,named),
     sourceReview: data.review?.result ? {
       shotId: data.review.item.shotId, evidenceId: data.review.item.evidenceId, model: data.review.result.model,
       panel: pollStats(data.review.result.judges), audience: pollStats(data.review.result.audience),

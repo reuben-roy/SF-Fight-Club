@@ -1,8 +1,35 @@
 import { outcomeFromDelta, signedGap, stabilityOf } from "@sf-fight-club/engine";
 import type { CriterionId } from "@sf-fight-club/schemas";
 import type { FilmShot } from "../data/demo-bundle.js";
-import type { Side } from "./ballots.js";
+import type { Member, Scorecard, Side } from "./ballots.js";
 import type { Recording } from "./recording.js";
+
+function lead(a: number, b: number) {
+  return a === b ? "tie" as const : a > b ? "A" as const : "B" as const;
+}
+export function recordedCard(record: Recording): Scorecard {
+  return Object.fromEntries(record.film.rounds.flatMap((round) => round.criteria.map(({ criterion,scores }) =>
+    [criterion,lead(scores.A.final,scores.B.final)])));
+}
+
+export type CallComparison = ReturnType<typeof compareCards>[number];
+export function compareCards(record: Recording, people: Member[]) {
+  const panel = people.filter((p) => p.role !== "audience");
+  const rows = record.film.rounds.flatMap((r) => r.criteria).map(({ criterion,weight,scores }) => {
+    const votes = { A: 0, B: 0, tie: 0 };
+    for (const p of panel) {
+      const pick = p.final?.card?.[criterion];
+      if (pick) votes[pick]++;
+    }
+    const official = lead(scores.A.final,scores.B.final);
+    const total = votes.A + votes.B + votes.tie;
+    return {
+      criterion, weight, votes, total, matched:votes[official], different:total-votes[official],
+      official, AB:lead(scores.A.AB,scores.B.AB), BA:lead(scores.A.BA,scores.B.BA),
+    };
+  });
+  return rows.filter((row) => row.total).sort((a,b) => b.different-a.different || b.weight-a.weight);
+}
 
 export function testVerdict(record: Recording, even: readonly CriterionId[]) {
   const { resolution, thresholds } = record;

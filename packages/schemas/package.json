@@ -5,6 +5,10 @@
   "type": "module",
   "description": "Zod parsers and Mistral JSON Schema for SF Fight Club contracts.",
   "exports": {
+    "./common": {
+      "types": "./dist/common.d.ts",
+      "import": "./dist/common.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
