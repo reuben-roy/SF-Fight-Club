@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useRef, type RefObject } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { type Ballot, type Member, type Side, callName, majority, points, questionForCall, signed, sizes, tally } from "./ballots.js";
 import { type Episode, type Scene, beatOf, corner, criteria, leadingCriterion, opposite, outcomeText, rounds, score, stepOf, winnerLabel } from "./format.js";
@@ -147,9 +147,6 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
   const vote = scene === "opening" || scene === "final";
   const ring = scene === "questions" || scene === "rescue";
   const curtain = scene === "hook" || wrap;
-  useEffect(() => {
-    if (scene === "film" && !filmRef) void remote.current?.play().catch(() => {});
-  }, [scene, filmRef]);
   if (scene === "film") return <div className="fn-board fn-cinema"><Opening video={filmRef ?? remote} muted={muted} controlled={!!filmRef} onEnd={onEnd}/></div>;
   const player = side ? corner(side) : 0;
   const topic = picture.prompt ?? (scene === "rescue" ? episode.rescue : "What would make you walk away?");

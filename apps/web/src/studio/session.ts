@@ -34,7 +34,8 @@ export function start(episode: Episode, info: Prompt, mode: Mode, room?: Room, f
     pivot: "", openedAt: now, reachedAt: { [scene]: now }, receipts: [], interviews: 0, questions: [], marks: [], checkDismissed: false,
   };
 }
-const sessionKey = "fight-night/session-1";
+export const sessionKey = "fight-night/session-1";
+export const invitationKey = "fight-night/invites";
 export function recover(lineup: Episode[]) {
   try {
     const data = take.parse(JSON.parse(sessionStorage.getItem(sessionKey) || "null"));

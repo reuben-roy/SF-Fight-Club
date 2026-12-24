@@ -14,11 +14,10 @@ import { History, Invite, Lobby, Mark, Pop } from "./Lobby.js";
 import { ScoreBook, SourceFile } from "./Receipt.js";
 import { useScreen } from "./Screen.js";
 import { type Take, type Mode, recover, remember, start, castLocal, canMove, move, withResponse,
-  keepResult, results, clearResults, resumeOnDevice, modes } from "./session.js";
+  keepResult, results, clearResults, resumeOnDevice, modes, invitationKey } from "./session.js";
 import { closeRoom, createRoom, failure, useFloor } from "./useFloor.js";
 import "./studio.css";
 
-const invitationKey = "fight-night/invites";
 const waiting = z.object({ info: prompt, room, episode: z.string() });
 function waitingRoom(choices: Episode[]) {
   try {

@@ -24,6 +24,29 @@ async function playDebate(page: Page) {
   await expect(next(page)).toContainText("Open final ballot");
 }
 
+test("a late projector joins the opening on the paused frame and follows the host", async ({page}) => {
+  await page.goto("/studio");
+  await button(page,/Roll opening/).click();
+  const film = (p: Page) => p.getByLabel("SF Fight Club opening film");
+  const time = (p: Page) => film(p).evaluate((v: HTMLVideoElement) => v.currentTime);
+  await expect.poll(() => time(page)).toBeGreaterThan(.5);
+  await film(page).press("Space");
+  await expect(film(page)).toHaveJSProperty("paused",true);
+  const pause = await time(page);
+  const popup = page.waitForEvent("popup");
+  await button(page,/Audience screen/).click();
+  const screen = await popup;
+  await expect.poll(() => time(screen)).toBeCloseTo(pause,1);
+  await expect(film(screen)).toHaveJSProperty("paused",true);
+  await expect(film(screen)).toHaveJSProperty("muted",true);
+  expect(await screen.evaluate(() => window.opener === null && !sessionStorage.getItem("fight-night/session-1"))).toBe(true);
+  await film(page).press("Space");
+  await expect.poll(() => time(screen)).toBeGreaterThan(pause + .3);
+  await button(page,/Skip film/).click();
+  await expect(board(screen)).toContainText("Both are free.");
+  await screen.close();
+});
+
 test("a host plays the film, reviews an argument and survives a reload without a second prediction", async ({page}) => {
   await page.goto("/");
   await page.getByRole("link",{ name:/Host Fight Night/ }).click();
@@ -127,6 +150,7 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   const screen = await audienceScreen;
   await pitch(page);
   await expect(board(screen)).toContainText("Who gets your check?");
+  expect(await screen.evaluate(() => !sessionStorage.getItem("fight-night/invites"))).toBe(true);
   await expect(screen.getByText("Host desk")).toHaveCount(0);
   expect(await screen.content()).not.toContain(first.split("#")[1]);
   await expect(next(page)).toBeDisabled();
