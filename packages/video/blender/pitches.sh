@@ -16,4 +16,5 @@ for name in "$@"; do
     -i "$src/shot-%04d.png" -frames:v 96 -an -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p \
     -vf scale=1024:576:flags=lanczos -movflags +faststart "$src/pitch.mp4"
   mv "$src/pitch.mp4" "$dest/pitch-$name.mp4"
+  cwebp -quiet -resize 840 0 -q 90 "$src/shot-0072.png" -o "$dest/print-$name.webp"
 done
