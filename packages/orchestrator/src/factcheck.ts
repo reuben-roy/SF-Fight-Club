@@ -9,11 +9,16 @@ export function mergeFactChecks(
   shots: readonly Shot[],
   modelChecks: readonly ShotFactCheck[],
   locker: ReadonlySet<string>,
+  unusable: ReadonlySet<string> = new Set(),
 ): ShotFactCheck[] {
   return shots.map((shot) => {
-    const fromModel = modelChecks.find((check) => check.shotId === shot.id);
+    const rows = modelChecks.filter((check) => check.shotId === shot.id);
+    const fromModel = rows.length === 1 ? rows[0] : undefined;
     const missingIds = [...new Set(mechanicalMissingIds(shot, locker))];
     const perEvidence = [...new Set(shot.evidence)].filter((id) => locker.has(id)).map((evidenceId) => {
+      if (unusable.has(evidenceId)) return {
+        evidenceId, verdict: "unsupported" as const, note: "The excerpt contained no usable evidence after screening.",
+      };
       const matches = fromModel?.perEvidence.filter((item) => item.evidenceId === evidenceId) ?? [];
       return matches.length === 1 ? matches[0]! : {
         evidenceId, verdict: "unsupported" as const, note: "No unique check returned for this citation.",

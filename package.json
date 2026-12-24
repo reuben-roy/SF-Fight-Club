@@ -9,6 +9,7 @@
     "generate:schemas": "pnpm --filter @sf-fight-club/schemas generate",
     "intake": "pnpm --filter @sf-fight-club/intake intake",
     "eval": "pnpm --filter @sf-fight-club/orchestrator exec tsx scripts/evaluate.ts",
-    "eval:live": "pnpm eval --live"
+    "eval:live": "pnpm eval --live",
+    "eval:packets": "pnpm --filter @sf-fight-club/orchestrator exec tsx scripts/evaluate-packets.ts"
   }
 }
