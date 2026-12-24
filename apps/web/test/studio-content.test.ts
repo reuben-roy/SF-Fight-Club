@@ -1,0 +1,132 @@
+import { statSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import { CRITERION_IDS } from "@sf-fight-club/schemas";
+import { coverage, testVerdict } from "../src/studio/audit.js";
+import { features, replays } from "../src/studio/episodes.js";
+import { assessment, exhibit, type Prompt, type Room } from "../src/studio/ballots.js";
+import { checkFor, beatOf, scenes } from "../src/studio/format.js";
+import { pictureOf } from "../src/studio/Board.js";
+import { keepResult, move, recap, start, type Take } from "../src/studio/session.js";
+import { completedState } from "./tournament-fixture.js";
+
+const feature = features[0]!;
+const info: Prompt = { title: feature.title, fighters: feature.names, briefs: feature.briefs, host: "Rae", guests: ["Kai"] };
+const call = { pick: "A" as const, confidence: 3 as const, reason: "Private reasoning" };
+const room: Room = { audienceLink: "http://localhost:3001/#join=secret", guestLinks: ["http://localhost:3001/#seat=guest"], key: "admin" };
+const take: Take = {
+  ...start(feature,info,"Silent",room), scene: "opening", furthest: "opening",
+  people: [{ name: "Rae", role: "host", opening: call, final: call }, { name: "Kai", role: "guest", opening: call, final: call },
+    { name: "Crowd member", role: "audience", opening: call, final: call }],
+};
+
+describe("Fight Night recordings", () => {
+  it("uses one frozen build, completed exhibitions and accessible media", () => {
+    expect(new Set(features.map((e) => e.record.buildHash)).size).toBe(1);
+    expect(new Set(features.map((e) => e.record.matchId)).size).toBe(3);
+    const assets = new Set(["opening.mp4","opening.webm","title.webp","bay.webp","bridge.webp","lights.webp","ring.webp"]);
+    for (const episode of features) {
+      expect(episode.record.buildHash).toBeTruthy();
+      expect(episode.record.status).toBe("complete");
+      for (const scene of scenes) {
+        const { audio } = beatOf(episode,scene);
+        if (audio) assets.add(audio + ".mp3");
+      }
+    }
+    expect([...assets].filter((f) => f.endsWith(".mp3"))).toHaveLength(30);
+    for (const file of assets) expect(statSync(new URL("../public/media/studio/" + file,import.meta.url)).size).toBeGreaterThan(1000);
+  });
+
+  it.each(features)("links each voice beat in $id to an intact argument, citation and both judge passes", (episode) => {
+    const { record, chapters } = episode;
+    expect(chapters).toHaveLength(3);
+    expect(record.notes).toHaveLength(18);
+    const challenge = checkFor(episode)!;
+    expect(exhibit.parse(challenge.item)).toEqual(challenge.item);
+    expect(assessment.parse(challenge.model)).toEqual(challenge.model);
+    for (const shot of record.film.shots) {
+      expect(shot.claim.trim()).toBeTruthy();
+      expect(shot.claim).not.toMatch(/\b(?:placeholder|unused|TBD)\b/i);
+      expect(shot.factCheck?.shotId).toBe(shot.id);
+      for (const id of shot.evidence) {
+        expect(record.film.evidence.find((e) => e.id === id)?.snippet.trim()).toBeTruthy();
+      }
+    }
+    for (const [i,chapter] of chapters.entries()) {
+      expect(chapter.turns).toHaveLength(2);
+      const [a,b] = chapter.turns.map((turn) => turn.shot);
+      expect(a?.fighter).not.toBe(b?.fighter);
+      expect(a?.volley).toBe(1);
+      expect(b?.volley).toBe(2);
+      for (const { shot } of chapter.turns) {
+        expect(shot.round).toBe(i+1);
+        expect(record.research!.fragments).not.toContain(shot.id);
+        expect(shot.evidence.length).toBeGreaterThan(0);
+        expect(record.notes.filter((n) => n.criterion === shot.criterion).map((n) => n.order).sort()).toEqual(["AB","BA"]);
+      }
+    }
+  });
+
+  it("does not show a scheduled, open, locked or live Tower result even if it exists in local memory", () => {
+    const state = completedState();
+    const id = state.completedOrder[0]!;
+    const [entrantA,entrantB] = feature.record.ids;
+    state.results[id] = { ...state.results[id]!, entrantA, entrantB, film: feature.record.film, resolution: feature.record.resolution };
+    state.completedOrder = [id];
+    expect(replays(state)).toHaveLength(1);
+    for (const status of ["scheduled","betting_open","locked","live"] as const) {
+      state.statuses[id] = status;
+      expect(replays(state)).toEqual([]);
+    }
+  });
+
+  it.each(features)("reproduces $id and removes only the selected criteria for every combination", ({ record }) => {
+    const original = JSON.stringify(record);
+    const replay = testVerdict(record,[])!;
+    expect(replay.leader).toBe(record.resolution.winner);
+    expect(replay.outcome).toBe(record.resolution.outcome);
+    expect(replay.gap.final).toBeCloseTo(record.resolution.delta);
+    for (let mask = 0; mask < (1 << CRITERION_IDS.length); mask++) {
+      const even = CRITERION_IDS.filter((_,i) => (mask & (1 << i)));
+      const test = testVerdict(record,even)!;
+      for (const pass of ["AB","BA","final"] as const) {
+        const remaining = record.film.rounds.flatMap((r) => r.criteria).filter((c) => !even.includes(c.criterion));
+        const total = remaining.reduce((s,c) => s + c.weight * (c.scores.A[pass] - c.scores.B[pass]) / 10,0);
+        expect(test.gap[pass]).toBeCloseTo(total);
+      }
+    }
+    expect(testVerdict(record,CRITERION_IDS)?.outcome).toBe("SUDDEN_DEATH");
+    const backfire = { ...record, resolution: { ...record.resolution, delta: record.resolution.delta-1.5 } };
+    expect(testVerdict(backfire,CRITERION_IDS)?.gap.final).toBeCloseTo(-1.5);
+    expect(JSON.stringify(record)).toBe(original);
+    const counts = coverage(record.film.shots,"A");
+    expect(counts.full + counts.partial + counts.unsupported + counts.contradicted).toBe(counts.total);
+  });
+
+  it("keeps the private host, guest invitations, seat reasons and audience identity off the projector", () => {
+    const view = { seconds: 30, locked: 1, reduced: true, currentGuest: "Kai" };
+    const early = pictureOf(feature,take,view);
+    expect(early.panel).toHaveLength(0);
+    expect(early.audience).toBeUndefined();
+    expect(early.qr).toBe(room.audienceLink);
+    const later = pictureOf(feature,{ ...take,scene:"verdict",furthest:"verdict" },view);
+    expect(later.panel).toHaveLength(2);
+    expect(JSON.stringify([early,later])).not.toMatch(/Private reasoning|Crowd member|admin|seat=guest/);
+    expect(move(take,"panel",null,0)).toBe(take);
+    expect(() => recap(feature,take)).toThrow();
+    const notes = recap(feature,{ ...take,scene:"wrap",furthest:"wrap" });
+    expect(JSON.stringify(notes)).not.toMatch(/Crowd member|admin|#seat=|#join=/);
+    expect(notes.panel[0]!.opening?.reason).toBe("Private reasoning");
+  });
+
+  it("counts only the first reveal and never credits an audience seat", () => {
+    const storage = new Map();
+    vi.stubGlobal("localStorage",{ getItem: (key: string) => storage.get(key), setItem: (key: string,value:string) => storage.set(key,value) });
+    try {
+      expect(keepResult(feature,take)).toHaveLength(0);
+      const finished = { ...take,scene:"verdict" as const,furthest:"verdict" as const };
+      const first = keepResult(feature,finished);
+      expect(first[0]?.calls).toHaveLength(2);
+      expect(keepResult(feature,{...finished,people:[]})).toEqual(first);
+    } finally { vi.unstubAllGlobals(); }
+  });
+});

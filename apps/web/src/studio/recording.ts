@@ -9,6 +9,7 @@ export const recording = z.strictObject({
   film: filmDataSchema,
   resolution: matchResolutionSchema,
   buildHash: z.string().min(1).nullable(),
+  thresholds: z.object({ drawMargin: z.number().positive(), koMargin: z.number().positive() }).optional(),
   date: z.iso.datetime().nullable(),
   notes: z.array(z.strictObject({
     order: z.enum(["AB", "BA"]), criterion: z.string(), comparison: z.string(),

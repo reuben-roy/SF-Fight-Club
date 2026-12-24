@@ -5,6 +5,8 @@ import { type Episode, type Scene, beatOf, corner, criteria, leadingCriterion, o
 import { Product } from "./Product.js";
 import type { Review } from "./ballots.js";
 import { Question, Comparison } from "./EvidenceVote.js";
+import { Experiment } from "./Challenge.js";
+import type { CriterionId } from "@sf-fight-club/schemas";
 import type { Take } from "./session.js";
 
 export const assets = "/media/studio/";
@@ -26,6 +28,7 @@ export interface Picture {
   seats: number;
   reduced: boolean;
   check?: Pick<Review,"item" | "result">;
+  even?: CriterionId[];
   evidence?: { id: string; title: string; excerpt: string; check: string };
   answer?: { who: string; question: string; line: string; status: string };
 }
@@ -112,7 +115,7 @@ function Decision({ episode, picture }: { episode: Episode; picture: Picture }) 
   return <div className="fn-verdict">
     <p className="fn-over">{disputed ? "Review advised" : "Blind verdict"}　/　{winnerLabel(result)}</p>
     <h2 data-side={result.winner}>{episode.names[corner(result.winner)]}</h2>
-    <p className="fn-margin">{score(Math.abs(result.delta))} <span>rubric points apart　·　{result.stability} across orders</span></p>
+    <p className="fn-margin">{score(Math.abs(result.delta))} <span>points apart　·　{result.stability} across orders</span></p>
     <div className="fn-order">
       <div><small>{episode.names[0]} shown first</small><b>{outcomeText(AB,episode.names)}</b></div>
       <div><small>{episode.names[1]} shown first</small><b>{outcomeText(BA,episode.names)}</b></div>
@@ -179,7 +182,7 @@ export function Board({ episode, picture, filmRef, onEnd, muted = true }: {
         <p className="fn-logline" data-long={topic.length > 115}>{topic}</p>
       </div>}
       {scene === "panel" && <Wall episode={episode} picture={picture}/>}
-      {scene === "verdict" && <Decision episode={episode} picture={picture}/>}
+      {scene === "verdict" && (picture.even ? <Experiment episode={episode} even={picture.even}/> : <Decision episode={episode} picture={picture}/>)}
     </div>
     {qr && !picture.check && <div className="fn-audience-code"><QRCodeSVG value={qr} size={120} marginSize={3}/><span>Join the crowd</span></div>}
     {picture.check && <div className="fn-loupe fn-source-poll">

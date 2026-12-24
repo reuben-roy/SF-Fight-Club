@@ -408,3 +408,8 @@
   .fn-set .fn-source-poll .fn-check-result span, .fn-set .fn-source-poll .fn-check-result small, .fn-set .fn-source-poll .fn-proof small { font-size: 2.7cqw; }
   .fn-set .fn-source-poll .fn-proof b { font-size: 3.1cqw; }
 }
+.fn .fn-ballots button[aria-pressed=true] { background: #231d2e; color: var(--fn-paper); }
+.fn-ticket .fn-ballots button[aria-pressed=true] small { color: #ffcd8a; }
+.fn-board .fn-example h2 { font-size: 7.9cqw; }
+.fn-board .fn-example .fn-margin { font-size: 3.9cqw; }
+.fn-board .fn-example > p:not(.fn-over,.fn-margin) { font-size: 2.5cqw; }

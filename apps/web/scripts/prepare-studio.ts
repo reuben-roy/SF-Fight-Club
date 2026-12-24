@@ -10,6 +10,7 @@ const [name, file] = process.argv.slice(2);
 if (!name || !/^[a-z][a-z0-9-]{1,40}$/.test(name) || !file) throw new Error("Specify a slug and a complete run:bout export.");
 const run = runExportSchema.extend({
   buildHash: z.string().min(1),
+  rubric: z.object({ thresholds: z.object({ drawMargin: z.number(), koMargin: z.number() }) }),
   calls: z.array(z.object({
     id: z.string(), stepKey: z.string(), ok: z.boolean(), response: z.unknown(), request: z.object({
       research: z.object({ spent: z.number(), receipts: z.array(z.unknown()) }).optional(),
@@ -42,7 +43,7 @@ const fragments = run.events.flatMap((event) => {
 });
 const episode = recording.parse({
   matchId: run.matchId, status: run.status, ids: sides.map((s) => s.id),
-  film, resolution: run.resolution, date: lock.at, buildHash: lock.buildHash,
+  film, resolution: run.resolution, date: lock.at, buildHash: lock.buildHash, thresholds: run.rubric.thresholds,
   notes: judges.flatMap((j) => j.judgment.criteria.map((c) => ({
     order: j.order, criterion: c.criterion, comparison: c.comparison,
   }))),

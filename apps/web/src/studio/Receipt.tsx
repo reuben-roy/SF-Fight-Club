@@ -1,4 +1,6 @@
 import type { FilmShot } from "../data/demo-bundle.js";
+import { useState } from "react";
+import { coverage, needsReview } from "./audit.js";
 import { criteria, corner, score, type Episode } from "./format.js";
 
 export function SourceFile({ episode, shot, revealed, sealed }: { episode: Episode; shot: FilmShot; revealed: boolean; sealed?: string }) {
@@ -37,11 +39,27 @@ export function SourceFile({ episode, shot, revealed, sealed }: { episode: Episo
 export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: (id: string) => void }) {
   const { record, names } = episode;
   const { research, resolution } = record;
+  const [filter, choose] = useState("All");
+  const groups: Record<string, FilmShot[]> = {
+    All: record.film.shots,
+    "Check first": record.film.shots.filter(needsReview),
+    Estimates: record.film.shots.filter((s) => s.estimate),
+    Fragments: record.film.shots.filter((s) => research?.fragments.includes(s.id)),
+  };
+  const results = (["A","B"] as const).map((side) => coverage(record.film.shots,side));
   return <div className="fn-scorebook">
     <h2>How the judges got there</h2>
     <p>Two passes use the same rubric with the speaking order reversed. Each score is out of ten. Weights total 100. The gap includes backfire penalties. Ring health is scaled for the show.</p>
     {research && <p>Scouts made {research.attempts} retrieval attempts, found {research.found} excerpts and kept {research.kept}.
       {" "}Volleys at the word limit　{research.shortened} · Incomplete arguments　{research.fragments.length} · Passes with instruction flags　{research.flags}</p>}
+    <section>
+      <h3>What did the sources establish?</h3>
+      <div className="fn-row fn-over"><span>AI citation checks</span><span>{names[0]}</span><span>{names[1]}</span></div>
+      {([["Full support","full"],["Partial support","partial"],["No support","unsupported"],["Contradicted","contradicted"],
+        ["Missing references","missing"],["Uncited arguments","absent"]] as const).map(([heading,key]) =>
+        <div className="fn-row" key={key}><span>{heading}</span>{results.map((r,i) => <b key={i}>{r[key]}</b>)}</div>)}
+      <small>Each use of an excerpt counts separately. A company page can confirm what the company says. Independently verifying the claim takes more evidence.</small>
+    </section>
     {record.film.rounds.map((r) => <section key={r.round}>
       <h3>Round {r.round}</h3>
       <div className="fn-row fn-over"><span>Criterion</span><span>{names[0]}</span><span>{names[1]}</span></div>
@@ -58,7 +76,10 @@ export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: (id
     </section>)}
     {resolution.tiebreak?.map((row) => <p key={row.strategy}>Tiebreak · {row.strategy.replaceAll("_"," ")} · {row.result}</p>)}
     <h3>Every argument</h3>
-    {record.film.shots.map((shot) => <button className="fn-argument" key={shot.id} onClick={() => inspect(shot.id)}>
+    <div className="fn-tabs">{Object.entries(groups).map(([name,items]) => <button key={name} onClick={() => choose(name)}
+      disabled={!items.length} aria-pressed={name === filter}>{name} · {items.length}</button>)}</div>
+    {filter === "Check first" && <p>These arguments have a missing or contradictory reference, or no single excerpt marked as fully supportive.</p>}
+    {groups[filter]!.map((shot) => <button className="fn-argument" key={shot.id} onClick={() => inspect(shot.id)}>
       <span className="fn-over">{shot.id} / {names[corner(shot.fighter)]}{research?.fragments.includes(shot.id) ? " / Fragment" : ""}</span> {shot.headline} ↗
     </button>)}
     <p className="fn-meta">Recording {record.matchId} · {record.date?.slice(0,10) ?? "Tower replay"}<br/>Build {record.buildHash ?? "unavailable in this replay"}</p>

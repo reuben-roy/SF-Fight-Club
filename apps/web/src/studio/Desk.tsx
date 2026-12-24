@@ -130,9 +130,9 @@ function download(episode: Episode, take: Take) {
   link.href = url; link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export function After({ episode, take, running, seconds, toggle, reset, pivot, scores, history }: {
+export function After({ episode, take, running, seconds, toggle, reset, pivot, scores, history, test }: {
   episode: Episode; take: Take; running: boolean; seconds: number; toggle: () => void; reset: () => void;
-  pivot: (text: string) => void; scores: () => void; history: () => void;
+  pivot: (text: string) => void; scores: () => void; history: () => void; test: () => void;
 }) {
   const { scene, people } = take;
   const loser = episode.names[corner(opposite(episode.record.resolution.winner))];
@@ -141,7 +141,8 @@ export function After({ episode, take, running, seconds, toggle, reset, pivot, s
     <HumanCalls people={people} episode={episode} reveal={false}/></>;
   if (scene === "verdict") return <><h3>Why this decision?</h3><p>{episode.takeaway}</p>
     <button className="fn-dark" onClick={scores}>Open scorecards</button>
-    <small>Both orders use the same model. A match win measures the case presented, not future returns.</small>
+    {episode.record.thresholds && <button className="fn-text" onClick={test}>Challenge the verdict</button>}
+    <small>The same model scored both orders. Stability describes which side led. The exact gap can vary on a repeat. A win measures the case presented here.</small>
     <HumanCalls people={people} episode={episode} reveal/></>;
   if (scene === "rescue") return <><h3>One change for {loser}</h3><p>{episode.rescue}</p>
     <div className="fn-tabs"><button disabled={seconds <= 0 || take.scene !== take.furthest} onClick={toggle}>{running ? "Pause" : seconds === 30 ? "Start 30s" : "Resume"}</button>

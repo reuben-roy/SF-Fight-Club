@@ -1756,6 +1756,10 @@
     "pyrrhic": false
   },
   "buildHash": "5c7828cc98a6d16d1842a43a2750a4e6e3fb9a91a67256674f0c71e29722b352",
+  "thresholds": {
+    "drawMargin": 1.5,
+    "koMargin": 10
+  },
   "date": "2026-12-24T10:46:07.337Z",
   "notes": [
     {

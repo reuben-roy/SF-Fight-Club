@@ -7,6 +7,7 @@ import { useAppState } from "../styles/app-state.js";
 import { type Ballot, type Prompt, type Room, type FloorQuestion, type Opinion, prompt, room } from "./ballots.js";
 import { assets, Board, type Picture, pictureOf } from "./Board.js";
 import { After, Booth, CheckDesk, Mic, PromptCard } from "./Desk.js";
+import { Challenge } from "./Challenge.js";
 import { lineup } from "./episodes.js";
 import { beatOf, checkFor, corner, sceneTitle, scenes, stageOf, stepOf, type Episode, type Scene } from "./format.js";
 import { History, Invite, Lobby, Mark, Pop } from "./Lobby.js";
@@ -58,6 +59,7 @@ export default function Studio() {
   const [receipt, inspect] = useState("");
   const [fromScores, fromBook] = useState(false);
   const [answer, project] = useState<Picture["answer"]>();
+  const [even, callEven] = useState<Picture["even"]>();
   const [auto, playThrough] = useState(false);
   const [speaking, playing] = useState(false);
   const [mutedMedia, unavailable] = useState(false);
@@ -82,6 +84,7 @@ export default function Studio() {
   const sealed = !review?.result && take && stepOf(take.furthest) <= stepOf("questions") &&
     challenge && challenge.item.shotId === shot?.id ? challenge.item.evidenceId : undefined;
   const picture = take ? pictureOf(episode, take, { seconds, locked, reduced: reducedMotion, currentGuest: guest }) : null;
+  if (picture && scene === "verdict" && even) picture.even = even;
   if (picture && checking) picture.check = { item: checking.item, result: checking.result };
   else if (picture && answer) picture.answer = answer;
   if (picture && shot && dialog === "receipt") {
@@ -167,7 +170,7 @@ export default function Studio() {
   }
   function launch(info: Prompt, film: boolean) {
     setHost(info.host); setGuests(info.guests); report("");
-    save(start(episode,info,mode,session,film));
+    save(start(episode,info,mode,session,film)); callEven(undefined);
     setWaiting(null); setSeconds(30); rotate(0); playThrough(false); project(undefined);
     window.scrollTo(0,0);
   }
@@ -202,7 +205,7 @@ export default function Studio() {
         if (!response) return;
         nextTake = withResponse(nextTake,response);
       }
-      save(nextTake); project(undefined); report("");
+      save(nextTake); project(undefined); callEven(undefined); report("");
       if (["opening", "questions", "final", "panel", "verdict", "rescue", "wrap"].includes(next)) playThrough(false);
       if (next === "rescue") setSeconds(30);
       window.scrollTo(0,0);
@@ -324,12 +327,13 @@ export default function Studio() {
           </div>
           <aside className="fn-ticket fn-desk" aria-label="Host controls">
             <div className="fn-stub"><span className="fn-over">Host desk　/　{host}</span><span className="fn-perf" aria-hidden="true"/></div>
-            {checking ? <CheckDesk review={checking} take={take} rate={rate} compare={compare} busy={busy}
+            {scene === "verdict" && even ? <Challenge episode={episode} even={even} change={callEven}/> :
+              checking ? <CheckDesk review={checking} take={take} rate={rate} compare={compare} busy={busy}
               dismiss={() => save({ ...take, checkDismissed: true })}/> :
               voting ? <Booth key={scene} take={take} phase={scene} view={view} cast={cast} busy={busy}/> :
               here >= stepOf("panel") ? <After episode={episode} take={take} seconds={seconds} running={running}
                 toggle={() => run(!running)} reset={() => { run(false); setSeconds(30); }}
-                pivot={(text) => save({ ...take, pivot: text })} scores={() => show("score")} history={history}/> :
+                pivot={(text) => save({ ...take, pivot: text })} scores={() => show("score")} history={history} test={() => callEven([])}/> :
                 <PromptCard episode={episode} take={take} guest={guest} rotate={() => rotate(guestTurn+1)} suggested={promptLine}/>}
             {scene === "questions" && take.scene === take.furthest && challenge && !review &&
               <button className="fn-dark" disabled={busy || !!lost || (!!session && !view)} onClick={present}>Challenge the evidence</button>}
