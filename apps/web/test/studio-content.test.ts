@@ -12,7 +12,7 @@ import { completedState } from "./tournament-fixture.js";
 const feature = features[0]!;
 const info: Prompt = { title: feature.title, fighters: feature.names, briefs: feature.briefs, host: "Rae", guests: ["Kai"] };
 const call = { pick: "A" as const, confidence: 3 as const, reason: "Private reasoning" };
-const room: Room = { audienceLink: "http://localhost:3001/#join=secret", guestLinks: ["http://localhost:3001/#seat=guest"], key: "admin" };
+const room: Room = { bout: 0, audienceLink: "http://localhost:3001/#join=secret", guestLinks: ["http://localhost:3001/#seat=guest"], key: "admin" };
 const take: Take = {
   ...start(feature,info,"Silent",room), scene: "opening", furthest: "opening",
   people: [{ name: "Rae", role: "host", opening: call, final: call }, { name: "Kai", role: "guest", opening: call, final: call },

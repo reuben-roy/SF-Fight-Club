@@ -13,12 +13,13 @@ export function createRoom(info: Prompt, address: string) {
 }
 
 export function closeRoom(session: Room) {
-  return readApi("/api/studio", z.object({ closed: z.literal(true) }), { type: "close", key: session.key });
+  return readApi("/api/studio", z.object({ closed: z.literal(true) }), { type: "close", key: session.key, bout: session.bout });
 }
 export const failure = (e: unknown) => e instanceof Error ? e.message : "The room is unavailable.";
 
 export function useFloor(session: Room | undefined) {
   const key = session?.key;
+  const bout = session?.bout;
   const [latest, setView] = useState<{ key: string; view: HostView }>();
   const [lost, setLost] = useState("");
   const [error, warn] = useState("");
@@ -33,7 +34,7 @@ export function useFloor(session: Room | undefined) {
     async function tick() {
       const token = version.current;
       try {
-        const fresh = await readApi("/api/studio", hostView, { type: "read", key });
+        const fresh = await readApi("/api/studio", hostView, { type: "read", key, bout });
         if (live && version.current === token && key && !active.current) {
           setView({ key, view: fresh });
           setLost("");
@@ -43,18 +44,18 @@ export function useFloor(session: Room | undefined) {
     }
     void tick();
     return () => { live = false; window.clearTimeout(timer); };
-  }, [key]);
+  }, [key,bout]);
   const send = useCallback(async (action: object) => {
     if (!key || active.current) return null;
     active.current = true;
     version.current++;
     warn(""); setBusy(true);
     try {
-      const view = await readApi("/api/studio", hostView, { key, ...action });
+      const view = await readApi("/api/studio", hostView, { key, bout, ...action });
       setView({ key, view }); setLost("");
       return view;
     } catch (e) { warn(failure(e)); return null; }
     finally { active.current = false; version.current++; setBusy(false); }
-  }, [key]);
+  }, [key,bout]);
   return { view: latest?.key === key ? latest?.view ?? null : null, busy, send, lost, error };
 }

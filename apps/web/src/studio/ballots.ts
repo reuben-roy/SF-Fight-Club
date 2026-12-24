@@ -72,7 +72,10 @@ export const hostView = z.strictObject({
   voted: z.strictObject({ opening: z.number(), final: z.number() }),
 });
 const seatUrl = z.url({ protocol: /^http$/ }).refine((url) => /^#(join|seat)=[0-9a-f]{40}$/.test(new URL(url).hash));
-export const room = z.strictObject({ key: z.string().regex(/^[0-9a-f]{40}$/), guestLinks: z.array(seatUrl).max(6), audienceLink: seatUrl });
+export const room = z.strictObject({
+  key: z.string().regex(/^[0-9a-f]{40}$/), guestLinks: z.array(seatUrl).max(6),
+  audienceLink: seatUrl, bout: z.int().nonnegative().default(0),
+});
 export type Side = z.infer<typeof side>;
 export type Ballot = z.infer<typeof ballot>;
 export type Stage = z.infer<typeof stage>;
@@ -83,6 +86,8 @@ export type FloorQuestion = z.infer<typeof floorQuestion>;
 export type HostView = z.infer<typeof hostView>;
 export type Room = z.infer<typeof room>;
 export interface PhoneView {
+  bout: number;
+  night?: { played: number; mine: number; host: number };
   prompt: Prompt;
   stage: Stage;
   me: Member;

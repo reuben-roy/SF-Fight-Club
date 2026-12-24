@@ -24,6 +24,43 @@ function recording() {
 }
 
 describe("Ringside ballots", () => {
+  it("carries seats and personal points through the card without carrying votes, questions or duplicate results", () => {
+    const { floor, seat, viewer } = recording();
+    const second = { ...info,title:"A new matchup",fighters:["M","Z"] as [string,string] };
+    expect(() => floor.next(0,second)).toThrow();
+    floor.advance("floor");
+    floor.phone(viewer,{ type:"ask",text:"First question?" });
+    const finish = (winner: "A"|"B") => {
+      floor.advance("final");
+      for (const name of ["Jo","Maya"]) floor.cast(name,"final",b);
+      floor.cast("Kim","final",a);
+      floor.advance("panel");
+      floor.advance("verdict",winner,{ market:winner });
+      floor.advance("rescue");
+      floor.advance("wrap");
+    };
+    finish("A");
+    expect(() => floor.next(0,{ ...second, guests:["Other","Maya"] })).toThrow();
+    floor.next(0,second);
+    floor.next(0,second);
+    expect(floor.phone(seat,read)).toMatchObject({ bout:1, stage:"waiting", me:{name:"Kim"},
+      night:{ played:1,mine:3,host:-1 }, prompt:second, questions:[] });
+    expect(floor.phone(viewer,read).night).toBeUndefined();
+    expect(floor.phone(seat,read).winner).toBeUndefined();
+    expect(floor.phone(viewer,read).me.opening).toBeUndefined();
+    expect(floor.read().voted).toEqual({ opening:0,final:0 });
+    for (const bout of [1,2]) {
+      floor.advance("opening");
+      expect(() => floor.phone(seat,{ type:"vote",bout:bout-1,stage:"opening",vote:a })).toThrow(/another fight/);
+      floor.phone(seat,{ type:"vote",bout,stage:"opening",vote:a });
+      for (const name of ["Jo","Maya"]) floor.cast(name,"opening",pass);
+      floor.advance("floor");
+      expect(() => floor.phone(viewer,{ type:"ask",bout:0,text:"Stale" })).toThrow(/another fight/);
+      finish("B");
+      expect(floor.phone(seat,read).night).toEqual({ played:2, mine:0, host:0 });
+      floor.next(bout,info);
+    }
+  });
   it("supports an empty panel or six distinct guests, plus a separate audience", () => {
     expect(new Floor({ ...info, guests: [] }).seats).toHaveLength(0);
     expect(new Floor(prompt.parse({ ...info, guests: ["a","b","c","d","e","f"] })).seats).toHaveLength(6);

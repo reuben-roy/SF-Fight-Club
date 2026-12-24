@@ -57,7 +57,7 @@ function Phone() {
     void pull();
     return () => { ok = false; clearTimeout(timer); };
   }, [id]);
-  useEffect(() => { write(""); warn(""); }, [view?.stage]);
+  useEffect(() => { write(""); warn(""); }, [view?.stage,view?.bout]);
 
   async function act(action?: object) {
     if (busy) return;
@@ -69,7 +69,7 @@ function Phone() {
         try { localStorage.setItem(storageKey, joined.id); } catch { /* This tab can still vote. */ }
         enter(joined.id);
       } else {
-        show(await post<PhoneView>("/seat", action!, id));
+        show(await post<PhoneView>("/seat", { ...action, bout:view?.bout }, id));
         if (action && "text" in action) write("");
         reconnect(false);
       }
@@ -121,7 +121,7 @@ function Phone() {
               <div className="mono">Locked · {phase}</div><h2>{callName(vote.pick, view.prompt.fighters)}</h2>
               <p>{vote.reason || "Watch the stage for the next cue."}</p>
             </section>
-          ) : <section className="paper"><CallForm key={phase} phase={phase} name={view.me.name} info={view.prompt}
+          ) : <section className="paper"><CallForm key={view.bout + phase} phase={phase} name={view.me.name} info={view.prompt}
             opening={view.me.opening} busy={busy || offline} onLock={(vote) => void act({ type: "vote", stage: phase, vote })} /></section>)}
           {view.stage === "panel" && (view.me.role === "guest" ?
             <section className="paper">
@@ -165,6 +165,12 @@ function Phone() {
               </article>
             ))}
           </section>}
+          {view.night && (view.bout > 0 || view.stage === "wrap") && <section className="paper">
+            <div className="mono">Tonight · {view.night.played} {view.night.played === 1 ? "fight" : "fights"}</div>
+            <h2>You {signed(view.night.mine)}　/　{view.prompt.host} {signed(view.night.host)}</h2>
+            <small>Points for the first showing of each matchup where you made a final call.</small>
+          </section>}
+          {view.stage === "wrap" && <p>Stay here if your host keeps the room open for another fight.</p>}
           <footer>Play money only · Your call never alters the blind verdict.</footer>
         </>
       )}

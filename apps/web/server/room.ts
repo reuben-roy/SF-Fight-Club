@@ -5,30 +5,33 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { z } from "zod";
 import {
-  assessment, ballot, exhibit, opinion, panel, prompt, scorecard, seatName, side, stage, type Scorecard,
+  assessment, ballot, exhibit, opinion, panel, points, prompt, scorecard, seatName, side, stage, type Scorecard,
   type Assessment, type Exhibit, type Opinion, type Review,
   type Ballot, type FloorQuestion, type HostView, type Member, type Phase, type PhoneView, type Prompt, type Room, type Stage,
 } from "../src/studio/ballots.js";
 
 const token = () => randomBytes(20).toString("hex");
 const voteStage = z.enum(["opening","final"]);
+const bout = z.int().nonnegative().default(0);
+const command = { key: z.string(), bout };
 const phoneAction = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("read") }),
-  z.strictObject({ type: z.literal("vote"), stage: voteStage, vote: ballot }),
-  z.strictObject({ type: z.literal("rate"), choice: opinion }),
-  z.strictObject({ type: z.literal("ask"), text: z.string().trim().min(1).max(220) }),
-  z.strictObject({ type: z.literal("upvote"), id: z.string().max(64) }),
+  z.strictObject({ type: z.literal("vote"), bout, stage: voteStage, vote: ballot }),
+  z.strictObject({ type: z.literal("rate"), bout, choice: opinion }),
+  z.strictObject({ type: z.literal("ask"), bout, text: z.string().trim().min(1).max(220) }),
+  z.strictObject({ type: z.literal("upvote"), bout, id: z.string().max(64) }),
 ]);
 const control = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("create"), prompt, address: z.string() }),
-  z.strictObject({ type: z.literal("read"), key: z.string() }),
-  z.strictObject({ type: z.literal("advance"), key: z.string(), stage, winner: side.optional(), grades: scorecard.optional() }),
-  z.strictObject({ type: z.literal("cast"), key: z.string(), name: seatName, stage: voteStage, vote: ballot }),
-  z.strictObject({ type: z.literal("exhibit"), key: z.string(), item: exhibit }),
-  z.strictObject({ type: z.literal("rate"), key: z.string(), name: seatName, choice: opinion }),
-  z.strictObject({ type: z.literal("compare"), key: z.string(), model: assessment }),
-  z.strictObject({ type: z.literal("moderate"), key: z.string(), id: z.string(), allow: z.boolean() }),
-  z.strictObject({ type: z.literal("close"), key: z.string() }),
+  z.strictObject({ type: z.literal("read"), ...command }),
+  z.strictObject({ type: z.literal("next"), ...command, prompt }),
+  z.strictObject({ type: z.literal("advance"), ...command, stage, winner: side.optional(), grades: scorecard.optional() }),
+  z.strictObject({ type: z.literal("cast"), ...command, name: seatName, stage: voteStage, vote: ballot }),
+  z.strictObject({ type: z.literal("exhibit"), ...command, item: exhibit }),
+  z.strictObject({ type: z.literal("rate"), ...command, name: seatName, choice: opinion }),
+  z.strictObject({ type: z.literal("compare"), ...command, model: assessment }),
+  z.strictObject({ type: z.literal("moderate"), ...command, id: z.string(), allow: z.boolean() }),
+  z.strictObject({ type: z.literal("close"), ...command }),
 ]);
 type Question = Omit<FloorQuestion, "votes"> & { owner: string; likes: Set<string> };
 
@@ -46,12 +49,34 @@ export class Floor {
   private exhibit?: Exhibit;
   private model?: Assessment;
   private opinions = new Map<string, Opinion>();
-  constructor(readonly info: Prompt) {
+  private bout = 0;
+  private counted = new Set<string>();
+  private night = new Map<string, NonNullable<PhoneView["night"]>>();
+  constructor(private info: Prompt) {
     for (const person of panel(info)) {
       const id = person.role === "host" ? this.host : token();
       if (person.role === "guest") this.seats.push(id);
       this.members.set(id, person);
     }
+  }
+  checkBout(expected: number) {
+    if (expected !== this.bout) throw new Error("The room has moved to another fight.");
+  }
+  next(expected: number, info: Prompt) {
+    if (expected === this.bout - 1 && this.stage === "waiting" && JSON.stringify(info) === JSON.stringify(this.info)) return;
+    this.checkBout(expected);
+    if (this.stage !== "wrap" || info.host !== this.info.host ||
+        info.guests.length !== this.info.guests.length || info.guests.some((g,i) => g !== this.info.guests[i]))
+      throw new Error("Finish this fight first and keep the same panel.");
+    for (const [id,{ name,role }] of this.members) this.members.set(id,{ name,role });
+    this.questions.clear();
+    this.submissions.clear();
+    this.opinions.clear();
+    this.connected.clear();
+    this.winner = this.grades = this.model = this.exhibit = undefined;
+    this.info = info;
+    this.stage = "waiting";
+    this.bout++;
   }
   join(code: string, name: string) {
     if (code !== this.audience || this.members.size >= 150 || this.stage === "wrap") throw new Error("Room closed or full.");
@@ -113,6 +138,16 @@ export class Floor {
       if (!winner) throw new Error("Missing verdict.");
       this.grades = grades && scorecard.parse(grades);
       this.winner = winner;
+      const fight = JSON.stringify([this.info.title, ...this.info.fighters]);
+      if (!this.counted.has(fight)) {
+        this.counted.add(fight);
+        const host = points(this.members.get(this.host)?.final, winner);
+        for (const [id,person] of this.members) {
+          if (person.role === "host" || !person.final) continue;
+          const previous = this.night.get(id) ?? { played: 0, mine: 0, host: 0 };
+          this.night.set(id, { played: previous.played + 1, mine: previous.mine + points(person.final,winner), host: previous.host + host });
+        }
+      }
     }
     this.stage = next;
   }
@@ -144,6 +179,7 @@ export class Floor {
     const me = this.members.get(id);
     if (!me || me.role === "host") throw new Error("Invalid seat.");
     const action = phoneAction.parse(input);
+    if (action.type !== "read") this.checkBout(action.bout);
     this.connected.add(id);
     if (action.type === "vote") {
       if (this.stage !== action.stage || me[action.stage]) throw new Error("Voting is closed or your call is already locked.");
@@ -169,6 +205,7 @@ export class Floor {
     }
     const hostCall = this.winner ? this.members.get(this.host)?.final : undefined;
     return {
+      bout: this.bout, night: this.night.get(id),
       check: this.stage === "floor" && this.exhibit
         ? { item: this.exhibit, mine: this.opinions.get(me.name), result: this.review()?.result } : undefined,
       prompt: this.info, stage: this.stage, me: { ...me }, winner: this.winner,
@@ -254,7 +291,7 @@ export function rooms(body: ReadBody, send: Send) {
     const expiry = setTimeout(stop, 4*60*60*1000);
     expiry.unref();
     sessions.set(key,{floor,stop});
-    return { key, guestLinks: floor.seats.map((id) => base + "/#seat=" + id), audienceLink: base + "/#join=" + floor.audience };
+    return { key, bout: 0, guestLinks: floor.seats.map((id) => base + "/#seat=" + id), audienceLink: base + "/#join=" + floor.audience };
   }
   return {
     stop: () => { for (const room of sessions.values()) room.stop(); },
@@ -263,6 +300,8 @@ export function rooms(body: ReadBody, send: Send) {
       if (cmd.type === "create") return create(cmd.prompt, cmd.address);
       const room = sessions.get(cmd.key);
       if (!room) throw new Error("Room expired. Continue on this screen.");
+      if (cmd.type === "next") room.floor.next(cmd.bout,cmd.prompt);
+      else room.floor.checkBout(cmd.bout);
       if (cmd.type === "advance") room.floor.advance(cmd.stage,cmd.winner,cmd.grades);
       if (cmd.type === "cast") room.floor.cast(cmd.name,cmd.stage,cmd.vote);
       if (cmd.type === "exhibit") room.floor.present(cmd.item);

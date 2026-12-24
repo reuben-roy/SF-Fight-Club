@@ -43,6 +43,7 @@ export default function Studio() {
   const [waitingData, setWaiting] = useState(() => waitingRoom(choices));
   const [selected, select] = useState(() => choices.find((e) => e.id === (take?.episodeId ?? waitingData?.episode)) ?? choices[0]!);
   const episode = selected;
+  const following = choices[(choices.indexOf(episode)+1)%choices.length]!;
   const session = take ? take.room : waitingData?.room;
   const [host, setHost] = useState(take?.info.host ?? waitingData?.info.host ?? "Host");
   const [guests, setGuests] = useState<string[]>(take?.info.guests ?? waitingData?.info.guests ?? []);
@@ -182,6 +183,15 @@ export default function Studio() {
     setWaiting(null); setSeconds(30); rotate(0); giveFloor(undefined); playThrough(false); project(undefined);
     window.scrollTo(0,0);
   }
+  async function keepSeats() {
+    if (take?.scene !== "wrap" || !session || busy) return;
+    const info = prompt.parse({ ...take.info, title: following.title, fighters: following.names, briefs: following.briefs });
+    const response = await send({ type: "next", prompt: info });
+    if (!response) return;
+    setWaiting({ info, room: { ...session, bout: session.bout + 1 }, episode: following.id });
+    save(null); select(following); project(undefined); pause(); report("");
+    window.scrollTo(0,0);
+  }
   async function disconnect(end: boolean) {
     if (pending) return;
     report(""); wait(true);
@@ -193,7 +203,7 @@ export default function Studio() {
       setWaiting(null);
       if (end) {
         save(null); project(undefined); pause();
-        if (scene === "wrap") select(choices[(choices.indexOf(episode)+1)%choices.length]!);
+        if (scene === "wrap") select(following);
       } else if (take) save(resumeOnDevice(take));
       pop(null); wait(false); window.scrollTo(0,0);
     }
@@ -220,7 +230,8 @@ export default function Studio() {
     } finally { moving.current = false; }
   }, [take, dialog, busy, canNext, session, view, send, episode]);
   function next() {
-    if (scene === "wrap") void disconnect(true);
+    if (scene === "wrap" && session) void keepSeats();
+    else if (scene === "wrap") void disconnect(true);
     else if (canNext) void jump(scenes[here+1]!);
   }
   useEffect(() => {
@@ -316,7 +327,7 @@ export default function Studio() {
                 if (speaking) player.pause();
                 else { if (player.ended) player.currentTime = 0; void player.play().catch(() => unavailable(true)); }
               }}>{speaking ? "Ⅱ Pause" : "▶ Play line"}</button>}
-              <button className="fn-hot" disabled={!canNext} onClick={next}>{action[scene]} <span>→</span></button>
+              <button className="fn-hot" disabled={!canNext} onClick={next}>{scene === "wrap" && session ? "Next fight · keep seats" : action[scene]} <span>→</span></button>
             </div>
             {mutedMedia && <p className="fn-notice">Playback paused or unavailable. Press play or follow the written lines.</p>}
             <div className="fn-toolrow">
@@ -356,6 +367,11 @@ export default function Studio() {
                 });
               }}/>}
             {view && stage === "floor" && !onMic && <small>{view.questions.filter((q) => !q.rescue).length} questions waiting for cross-examination.</small>}
+            {session && scene === "wrap" && <>
+              <div className="fn-perforation"/>
+              <small>Up next · {following.title}. Keep the same links and points. Votes and questions reset.</small>
+              <button className="fn-text" disabled={busy} onClick={() => show("end")}>End show and close phone room</button>
+            </>}
           </aside>
         </div>
         <div className="fn-foot">Play money only　/　Audience and panel calls never change the recorded result.</div>
