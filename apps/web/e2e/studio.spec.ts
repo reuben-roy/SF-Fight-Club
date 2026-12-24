@@ -27,15 +27,23 @@ async function playDebate(page: Page) {
 test("a silent preview plays each film at its advertised length without starting a show", async ({page}) => {
   await page.goto("/studio");
   await button(page,"Silent").click();
+  const [screen] = await Promise.all([page.waitForEvent("popup"),button(page,/Audience screen/).click()]);
+  await expect(screen.getByRole("region",{name:"Up next"})).toContainText("The first dollar");
   for (const [name,length] of [[/Trailer/,60],[/Opening/,12]] as const) {
     await button(page,name).click();
     const film = page.getByRole("dialog").locator("video");
     await expect(film).toHaveJSProperty("muted",true);
     await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.2);
     await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(length,1);
+    const projected = screen.locator("video");
+    await expect(projected).toHaveJSProperty("muted",true);
+    await expect.poll(() => projected.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.2);
+    await expect.poll(() => projected.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(length,1);
     await button(page,"Close").click();
+    await expect(screen.getByRole("region",{name:"Up next"})).toBeVisible();
     await expect(board(page)).toHaveCount(0);
   }
+  await screen.close();
 });
 
 test("the matchup download contains the same artwork before and after guests are added", async ({page}) => {
@@ -216,6 +224,8 @@ test("two guest phones, a crowd phone and a projector have separate privileges a
   const audienceScreen = page.waitForEvent("popup");
   await button(page,/Audience screen/).click();
   const screen = await audienceScreen;
+  await expect(screen.getByText("Scan to beat the host")).toBeVisible();
+  expect(await screen.content()).not.toContain(first.split("#")[1]);
   await pitch(page);
   await expect(board(screen)).toContainText("Who gets your check?");
   expect(await screen.evaluate(() => !sessionStorage.getItem("fight-night/invites"))).toBe(true);

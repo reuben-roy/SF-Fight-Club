@@ -13,7 +13,7 @@ import { lineup } from "./episodes.js";
 import { beatOf, checkFor, corner, sceneTitle, scenes, stageOf, stepOf, type Episode, type Scene } from "./format.js";
 import { History, Invite, Lobby, Mark, Pop } from "./Lobby.js";
 import { ScoreBook, SourceFile } from "./Receipt.js";
-import { useScreen } from "./Screen.js";
+import { useScreen, type Preview } from "./Screen.js";
 import { type Take, type Mode, recover, remember, start, castLocal, canMove, move, withResponse,
   keepResult, results, clearResults, resumeOnDevice, modes, invitationKey } from "./session.js";
 import { closeRoom, createRoom, failure, useFloor } from "./useFloor.js";
@@ -104,7 +104,10 @@ export default function Studio() {
         check ? check.verdict + ". " + check.note : "No check available.",
     };
   }
-  const display = useScreen(picture, filmNode);
+  const [preview, setPreview] = useState<Preview | null>(null);
+  const display = useScreen(picture ?? {
+    scene:"standby", id:episode.id, reduced:reducedMotion, audience:session?.audienceLink, film:preview?.film,
+  }, take ? filmNode : preview?.player ?? null);
   const canNext = !!take && !busy && canMove(take,view) && !lost;
   const choice = beat.side ? episode.record.ids[corner(beat.side)] : episode.record.ids[0];
   const promptLine = take?.promoted?.text ?? beat.chapter?.question ?? (beat.side && episode.questions?.[corner(beat.side)]) ??
@@ -294,7 +297,7 @@ export default function Studio() {
       {!take || !picture ? <Lobby choices={choices} episode={episode} select={select} host={host} guests={guests} setHost={setHost}
         setGuests={setGuests} mode={mode} setMode={setMode} session={session} view={view} invite={invite}
         create={(info, ip) => void create(info,ip)} launch={launch} screen={display.open} history={history}
-        busy={busy} error={displayedProblem || ""} lost={lost} reduced={reducedMotion}/> : <>
+        project={setPreview} busy={busy} error={displayedProblem || ""} lost={lost} reduced={reducedMotion}/> : <>
         <header className="fn-nav fn-running"><Mark/><span className="fn-over">{episode.title}</span>
           <div className="fn-links">
             <button onClick={display.open}>Audience screen ↗</button>

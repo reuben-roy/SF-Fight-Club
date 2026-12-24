@@ -23,10 +23,14 @@ describe("Fight Night recordings", () => {
   it("uses one frozen build, completed exhibitions and accessible media", () => {
     expect(new Set(features.map((e) => e.record.buildHash)).size).toBe(1);
     expect(new Set(features.map((e) => e.record.matchId)).size).toBe(3);
-    const assets = new Set(["opening.mp4","opening.webm","title.webp","bay.webp","bridge.webp","lights.webp","ring.webp"]);
+    const assets = new Set(["preview.mp4","opening.mp4","opening.webm","title.webp","bay.webp","bridge.webp","lights.webp","ring.webp"]);
     for (const episode of features) {
       expect(episode.record.buildHash).toBeTruthy();
       expect(episode.record.status).toBe("complete");
+      for (const id of episode.record.ids) {
+        assets.add("pitch-" + id + ".mp4");
+        assets.add("print-" + id + ".webp");
+      }
       for (const scene of scenes) {
         const { audio } = beatOf(episode,scene);
         if (audio) assets.add(audio + ".mp3");

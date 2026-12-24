@@ -5,6 +5,7 @@ import { type Room, type Prompt, type HostView, prompt, signed } from "./ballots
 import { type Episode } from "./format.js";
 import { assets, Opening } from "./Board.js";
 import { Poster } from "./Poster.js";
+import type { Preview } from "./Screen.js";
 import { modes, standings, type Result, type Mode } from "./session.js";
 import { failure, networks } from "./useFloor.js";
 
@@ -107,9 +108,16 @@ export function History({ data, onClose, onClear }: { data: Result[]; onClose: (
   </Pop>;
 }
 
-function Trailer({ film, muted, close }: { film: "opening" | "trailer"; muted: boolean; close: () => void }) {
+function Trailer({ film, muted, close, project }: {
+  film: Preview["film"]; muted: boolean; close: () => void; project: (value: Preview | null) => void;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => { void ref.current?.play().catch(() => {}); }, []);
+  useEffect(() => {
+    const player = ref.current!;
+    project({ film, player });
+    void player.play().catch(() => {});
+    return () => { player.pause(); project(null); };
+  }, [film,project]);
   const opening = film === "opening";
   return <Pop title={opening ? "Opening film · 12 seconds" : "The first dollar · 60 seconds"} onClose={close} wide>
     {opening ? <Opening video={ref} muted={muted}/> :
@@ -121,7 +129,8 @@ function Trailer({ film, muted, close }: { film: "opening" | "trailer"; muted: b
 }
 
 export function Lobby({ choices, episode, select, host, guests, setHost, setGuests, mode, setMode, session, view,
-  invite, create, launch, history, screen, busy, error, lost, reduced }: {
+  invite, create, launch, history, screen, busy, error, lost, reduced, project }: {
+  project: (value: Preview | null) => void;
   choices: Episode[]; episode: Episode; select: (e: Episode) => void;
   host: string; guests: string[]; setHost: (name: string) => void; setGuests: (names: string[]) => void;
   mode: Mode; setMode: (mode: Mode) => void; session?: Room; view: HostView | null;
@@ -228,6 +237,6 @@ export function Lobby({ choices, episode, select, host, guests, setHost, setGues
     </div>
     {preview === "poster" ? <Pop title="Matchup poster" onClose={() => show(null)}>
       <Poster title={episode.title} issue={episode.issue} names={episode.names} briefs={episode.briefs} ids={episode.record.ids}/>
-    </Pop> : preview && <Trailer film={preview} muted={mode === "Silent"} close={() => show(null)}/>}
+    </Pop> : preview && <Trailer film={preview} muted={mode === "Silent"} project={project} close={() => show(null)}/>}
   </>;
 }
