@@ -4,6 +4,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { type Room, type Prompt, type HostView, prompt, signed } from "./ballots.js";
 import { type Episode } from "./format.js";
 import { assets, Opening } from "./Board.js";
+import { Poster } from "./Poster.js";
 import { modes, standings, type Result, type Mode } from "./session.js";
 import { failure, networks } from "./useFloor.js";
 
@@ -106,12 +107,16 @@ export function History({ data, onClose, onClear }: { data: Result[]; onClose: (
   </Pop>;
 }
 
-function Trailer({ close }: { close: () => void }) {
+function Trailer({ film, muted, close }: { film: "opening" | "trailer"; muted: boolean; close: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => { void ref.current?.play().catch(() => {}); }, []);
-  return <Pop title="Opening film · 12 seconds" onClose={close} wide>
-    <Opening video={ref} muted={false}/>
-    <small>At sunset, the camera follows the bridge into a rooftop ring. The sign lights up. Two ideas, one winner.</small>
+  const opening = film === "opening";
+  return <Pop title={opening ? "Opening film · 12 seconds" : "The first dollar · 60 seconds"} onClose={close} wide>
+    {opening ? <Opening video={ref} muted={muted}/> :
+      <video ref={ref} className="fn-film" aria-label="The first dollar trailer" src={assets + "preview.mp4"}
+        muted={muted} playsInline controls poster={assets + "bay.webp"}/>}
+    <small>{opening ? "At sunset, the camera follows the bridge into a rooftop ring. The sign lights up. Two ideas, one winner." :
+      "Kanly vs Device. A preview of the first fight, with adapted dialogue and captions. The verdict stays a surprise."}</small>
   </Pop>;
 }
 
@@ -127,7 +132,7 @@ export function Lobby({ choices, episode, select, host, guests, setHost, setGues
   const [addresses, setAddresses] = useState<string[]>([]);
   const [address, bind] = useState("");
   const [problem, report] = useState("");
-  const [trailer, setTrailer] = useState(false);
+  const [preview, show] = useState<"trailer" | "opening" | "poster" | null>(null);
   const info = prompt.safeParse({ title: episode.title, fighters: episode.names, briefs: episode.briefs, host, guests });
   const locked = busy || !!session;
   const joined = view?.seats.filter((s) => s.connected).length ?? 0;
@@ -155,7 +160,10 @@ export function Lobby({ choices, episode, select, host, guests, setHost, setGues
       <div className="fn-bill">
         <div className="fn-poster">
           <img src={assets + "title.webp"} alt="SF Fight Club. Two ideas. One winner."/>
-          <button onClick={() => setTrailer(true)}><span>▶</span> Watch opening　0:12</button>
+          <div className="fn-trailers">
+            <button onClick={() => show("trailer")}><span>▶</span>Trailer　1:00</button>
+            <button onClick={() => show("opening")}><span>▶</span>Opening　0:12</button>
+          </div>
         </div>
         <div className="fn-bill-title"><h1>Tonight’s card</h1><span className="fn-over">{choices.length} fights　/　Choose one</span></div>
         <div className="fn-choices">
@@ -166,6 +174,7 @@ export function Lobby({ choices, episode, select, host, guests, setHost, setGues
           </button>)}
         </div>
         <p className="fn-byline">Real startup launches. Recorded agent debates. Adapted dialogue and illustrated demos. The panel and crowd judge independently.</p>
+        {episode.audio && <button className="fn-print-link" onClick={() => show("poster")}>Matchup poster · {episode.names.join(" vs ")} ↓</button>}
       </div>
       <aside className="fn-ticket">
         <div className="fn-stub"><span className="fn-over">Fight night　/　{episode.audio ? "Exhibition" : "Tower replay"}</span><span className="fn-perf" aria-hidden="true"/></div>
@@ -217,6 +226,8 @@ export function Lobby({ choices, episode, select, host, guests, setHost, setGues
         </div>
       </aside>
     </div>
-    {trailer && <Trailer close={() => setTrailer(false)}/>}
+    {preview === "poster" ? <Pop title="Matchup poster" onClose={() => show(null)}>
+      <Poster title={episode.title} issue={episode.issue} names={episode.names} briefs={episode.briefs} ids={episode.record.ids}/>
+    </Pop> : preview && <Trailer film={preview} muted={mode === "Silent"} close={() => show(null)}/>}
   </>;
 }

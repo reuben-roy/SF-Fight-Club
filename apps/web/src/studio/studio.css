@@ -44,9 +44,13 @@
 .fn-lobby, .fn-show { display: grid; grid-template-columns: minmax(0,1fr) clamp(360px, 31vw, 450px); gap: clamp(24px, 3vw, 48px); align-items: start; }
 .fn-poster { position: relative; aspect-ratio: 2.15; border: 1px solid var(--fn-hair); background: #222; overflow: hidden; border-radius: 9px; }
 .fn-poster img { width: 100%; height: 100%; object-fit: cover; object-position: center 44%; }
-.fn .fn-poster button { position: absolute; left: 18px; bottom: 18px; background: #12111bcb; backdrop-filter: blur(12px); padding: 10px 17px; border: 1px solid #fff4df82; border-radius: 40px; font-size: 13px; font-weight: 650; }
+.fn-trailers { display: flex; gap: 8px; position: absolute; left: 18px; bottom: 18px; }
+.fn .fn-poster button { background: #12111bcb; backdrop-filter: blur(12px); padding: 10px 17px; border: 1px solid #fff4df82; border-radius: 40px; font-size: 13px; font-weight: 650; }
 .fn .fn-poster button span { color: #ff8154; margin-right: 8px; }
 .fn .fn-poster button:hover { background: #12111b; }
+.fn .fn-print-link { color: #ffac89; margin-top: 12px; font-size: 14px; font-weight: 620; }
+.fn .fn-print-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fn-print { width: min(100%, 420px, 45dvh); height: auto; justify-self: center; background: var(--fn-ink); }
 .fn-bill, .fn-set { min-width: 0; }
 .fn-bill-title { justify-content: space-between; margin: 23px 0 15px; gap: 8px; }
 .fn h1, .fn-ticket h2, .fn-pop h2, .fn-board h2, .fn-board h3, .fn-card-head { font: italic 800 42px/.97 var(--fn-type); letter-spacing: -.02em; text-transform: uppercase; }
@@ -347,7 +351,8 @@
   .fn-running .fn-links { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 7px; }
   .fn .fn-links button:last-child, .fn-links select { padding: 7px 9px; }
   .fn-poster { aspect-ratio: 16/9; }
-  .fn .fn-poster button { padding: 6px 11px; bottom: 9px; left: 10px; font-size: 12px; }
+  .fn-trailers { bottom: 9px; left: 10px; gap: 6px; }
+  .fn .fn-poster button { padding: 7px 10px; font-size: 12px; }
   .fn h1 { font-size: 32px; }
   .fn-bill-title .fn-over { font-size: 10px; }
   .fn-choices { display: grid; grid-template-columns: 1fr; }

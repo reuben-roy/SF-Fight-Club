@@ -24,6 +24,42 @@ async function playDebate(page: Page) {
   await expect(next(page)).toContainText("Open final ballot");
 }
 
+test("a silent preview plays each film at its advertised length without starting a show", async ({page}) => {
+  await page.goto("/studio");
+  await button(page,"Silent").click();
+  for (const [name,length] of [[/Trailer/,60],[/Opening/,12]] as const) {
+    await button(page,name).click();
+    const film = page.getByRole("dialog").locator("video");
+    await expect(film).toHaveJSProperty("muted",true);
+    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.2);
+    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(length,1);
+    await button(page,"Close").click();
+    await expect(board(page)).toHaveCount(0);
+  }
+});
+
+test("the matchup download contains the same artwork before and after guests are added", async ({page}) => {
+  await page.setViewportSize({ width:320, height:720 });
+  await page.goto("/studio");
+  const poster = async () => {
+    await button(page,/Matchup poster/).click();
+    const modal = page.getByRole("dialog");
+    expect(await modal.evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true);
+    const [file] = await Promise.all([page.waitForEvent("download"), button(page,/Download PNG/).click()]);
+    const png = await readFile(await file.path());
+    expect([png.readUInt32BE(16),png.readUInt32BE(20)]).toEqual([1080,1350]);
+    await button(page,"Close").click();
+    return png;
+  };
+  const clean = await poster();
+  await page.getByPlaceholder("Your name").fill("New host");
+  await button(page,/Add guest/).click();
+  await page.getByPlaceholder("Guest name").fill("Private guest");
+  expect((await poster()).equals(clean)).toBe(true);
+  await button(page,/The wrong doorway/i).click();
+  expect((await poster()).equals(clean)).toBe(false);
+});
+
 test("a late projector joins the opening on the paused frame and follows the host", async ({page}) => {
   await page.goto("/studio");
   await button(page,/Roll opening/).click();
