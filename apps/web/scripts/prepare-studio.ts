@@ -11,7 +11,7 @@ if (!name || !/^[a-z][a-z0-9-]{1,40}$/.test(name) || !file) throw new Error("Spe
 const run = runExportSchema.extend({
   buildHash: z.string().min(1),
   calls: z.array(z.object({
-    stepKey: z.string(), ok: z.boolean(), request: z.object({
+    id: z.string(), stepKey: z.string(), ok: z.boolean(), response: z.unknown(), request: z.object({
       research: z.object({ spent: z.number(), receipts: z.array(z.unknown()) }).optional(),
     }),
   })),
@@ -31,6 +31,15 @@ const judges = run.events.filter((e) => e.type === "judge.completed");
 const scouts = run.calls.flatMap((c) => c.ok && c.request.research ? [c.request.research] : []);
 if (scouts.length !== 2 || judges.length < 6) throw new Error("Missing scouts or judges.");
 if (film.shots.some((s) => !s.claim.trim() || /\b(?:placeholder|unused|TBD)\b/i.test(s.claim))) throw new Error("Incomplete claim.");
+const rawVolley = z.object({ shots: z.array(z.object({ claim: z.string() })) });
+const fragments = run.events.flatMap((event) => {
+  if (event.type !== "volley.submitted" || !event.volley.truncated || !event.volley.shots.length) return [];
+  const original = rawVolley.parse(run.calls.find((c) => c.ok && c.id === event.callId)?.response);
+  return event.volley.shots.flatMap((shot, i) => {
+    const full = original.shots[i]!.claim.trim().split(/\s+/).join(" ");
+    return full !== shot.claim && full.startsWith(shot.claim) && !/[.!?]["”')\]]*$/.test(shot.claim) ? [shot.id] : [];
+  });
+});
 const episode = recording.parse({
   matchId: run.matchId, status: run.status, ids: sides.map((s) => s.id),
   film, resolution: run.resolution, date: lock.at, buildHash: lock.buildHash,
@@ -39,6 +48,7 @@ const episode = recording.parse({
   }))),
   origins: Object.fromEntries(film.evidence.map((item) => [item.id, sourceKind(item, sides.map((s) => s.productUrl))])),
   research: {
+    fragments,
     attempts: scouts.reduce((sum, s) => sum + s.spent, 0),
     found: scouts.reduce((sum, s) => sum + s.receipts.length, 0),
     kept: film.evidence.filter((e) => e.foundBy.kind === "scouting").length,

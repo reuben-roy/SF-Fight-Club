@@ -1894,6 +1894,10 @@
     }
   ],
   "research": {
+    "fragments": [
+      "r2.v2.A.s4",
+      "r3.v1.A.s4"
+    ],
     "attempts": 4,
     "found": 12,
     "kept": 3,

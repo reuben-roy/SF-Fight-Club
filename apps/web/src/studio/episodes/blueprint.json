@@ -1850,6 +1850,9 @@
     }
   ],
   "research": {
+    "fragments": [
+      "r2.v2.B.s4"
+    ],
     "attempts": 4,
     "found": 12,
     "kept": 6,

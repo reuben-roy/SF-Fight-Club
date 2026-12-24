@@ -7,6 +7,8 @@ export function SourceFile({ episode, shot, revealed, sealed }: { episode: Episo
   return <article className="fn-receipt">
     <p className="fn-over">{episode.names[corner(shot.fighter)]}　/　{criteria[shot.criterion]}　/　{shot.id}</p>
     <h3>{shot.headline}</h3>
+    {record.research?.fragments.includes(shot.id) &&
+      <strong className="fn-flag">The word limit cut this argument short. Only the recorded fragment reached the judges.</strong>}
     <p>{shot.claim}</p>
     <span className="fn-over">{shot.estimate ? "Fighter estimate" : "Fighter claim"}　·　{shot.evidence.length} citation{shot.evidence.length === 1 ? "" : "s"}</span>
     {(!check || check.fabricated || check.numberContradicted) && <strong className="fn-flag">
@@ -38,7 +40,8 @@ export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: (id
   return <div className="fn-scorebook">
     <h2>How the judges got there</h2>
     <p>Two passes use the same rubric with the speaking order reversed. Each score is out of ten. Weights total 100. The gap includes backfire penalties. Ring health is scaled for the show.</p>
-    {research && <p>Scouts made {research.attempts} retrieval attempts, found {research.found} excerpts and kept {research.kept}. {research.shortened} volleys hit a word limit. {research.flags} judge passes flagged an instruction.</p>}
+    {research && <p>Scouts made {research.attempts} retrieval attempts, found {research.found} excerpts and kept {research.kept}.
+      {" "}Volleys at the word limit　{research.shortened} · Incomplete arguments　{research.fragments.length} · Passes with instruction flags　{research.flags}</p>}
     {record.film.rounds.map((r) => <section key={r.round}>
       <h3>Round {r.round}</h3>
       <div className="fn-row fn-over"><span>Criterion</span><span>{names[0]}</span><span>{names[1]}</span></div>
@@ -56,7 +59,7 @@ export function ScoreBook({ episode, inspect }: { episode: Episode; inspect: (id
     {resolution.tiebreak?.map((row) => <p key={row.strategy}>Tiebreak · {row.strategy.replaceAll("_"," ")} · {row.result}</p>)}
     <h3>Every argument</h3>
     {record.film.shots.map((shot) => <button className="fn-argument" key={shot.id} onClick={() => inspect(shot.id)}>
-      <span className="fn-over">{shot.id} / {names[corner(shot.fighter)]}</span> {shot.headline} ↗
+      <span className="fn-over">{shot.id} / {names[corner(shot.fighter)]}{research?.fragments.includes(shot.id) ? " / Fragment" : ""}</span> {shot.headline} ↗
     </button>)}
     <p className="fn-meta">Recording {record.matchId} · {record.date?.slice(0,10) ?? "Tower replay"}<br/>Build {record.buildHash ?? "unavailable in this replay"}</p>
   </div>;

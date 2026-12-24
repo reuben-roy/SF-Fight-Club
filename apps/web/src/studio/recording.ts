@@ -14,6 +14,7 @@ export const recording = z.strictObject({
     order: z.enum(["AB", "BA"]), criterion: z.string(), comparison: z.string(),
   })),
   research: z.object({
+    fragments: z.array(z.string()),
     attempts: z.number().int(), found: z.number().int(), kept: z.number().int(),
     flags: z.number().int(), shortened: z.number().int(),
   }).nullable(),
